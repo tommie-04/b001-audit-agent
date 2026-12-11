@@ -40,3 +40,5 @@
 **两种典型故障如何诊断？** 查 tool_finished 的 ok、error_code、elapsed_ms，定位模型、工具超时或权限错误；再查 run 的 attempt 与 evidence_ready。若视觉工具已成功，比较截图上的原文、识别的 Fact 与规则 cited evidence_ids。线上复核还要区分“定位是否正确”和“这个事实是否足以支持结论”，当前自动证据插件主要量前者。[证据插件](../evals/audit_plugins/evidence.py) · [结论插件](../evals/audit_plugins/conclusion.py)
 
 **为什么两份证据报告的数字不同？** 离线视觉评测要求读完每页，命中 116/116。业务工作流先判断适用性，两单直接结束；这两单包含 12 个可读参考字段。以全部参考字段为分母，工作流的观察覆盖为 104/116。这样能展示预检节省了哪些调用，也保留了可比的分母。[全服务报告](../evals/results/full-stack.json)
+
+**为什么要给小模型短页标识？** 最早两次真实 Qwen 尝试都能检索和列材料，随后因为生成的长材料 ID 不匹配被 MCP 拒绝。现在先把本单经授权的列表映射为 p1、p2，仅允许模型从这个集合选页；宿主还原原 ID、页码和角色，再由 MCP 复核。若模型提前输出文本，宿主最多两次提示未完成事项，沿用原预算和截止时间。正式 API 的双版本轨迹各有四个成功工具调用。这是一个能从复现失败讲到设计取舍的 agent loop 例子。[页标识映射](../services/pi-runtime/src/page-handles.ts) · [实测轨迹](../evals/results/live-90mm.json)

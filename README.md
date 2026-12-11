@@ -2,7 +2,7 @@
 
 **同一份 90 mm 桌面灯申报，为什么换一个规则版本就被驳回？** 棱审面向平台运营，把申报、包装、附签与证明交给可回查的审核流程。Pi 负责取证，Python 按指定规则判定。复核人员可以并排看两个版本，点击证据回到原图，再回放每次工具调用。
 
-[打开在线工作台](https://tommie-04.github.io/b001-audit-agent/) · [简历四条与面试讲解](docs/interview.md) · [开发迭代记录](docs/iterations.md)
+[打开在线工作台](https://tommie-04.github.io/b001-audit-agent/) · [简历版本](docs/resume.md) · [代码与面试讲解](docs/interview.md) · [开发迭代记录](docs/iterations.md)
 
 ![90 mm 案件在本地工作台的双版本实测结果](docs/media/workbench.png)
 
@@ -29,6 +29,8 @@ FastAPI 把 PNG 存入兼容 S3 的 RustFS，在 PostgreSQL 中保存材料摘�
 ![Pi 在受控工具与观察之间循环，证据达到条件后交还 Python](docs/architecture/agent-loop.svg)
 
 Pi 每轮收到上轮工具结果，可查条款、列材料或检查某页。宿主限制工具、预算和超时；Python MCP 校验 run、attempt、租约、材料及页码。字段保留来源和可读状态，同单补证能调整下一页的检查顺序。Worker 复核证据是否覆盖输入页，再执行同标签、编号、证明有效期和冲突规则。明确不适用或适用性未知的单子可以在预检结束。[Pi 循环](services/pi-runtime/src/agent.ts) · [MCP 工具](backend/app/tools/mcp_server.py) · [B001 判定](backend/app/rules/b001.py)
+
+在 Apple Silicon 上也可用 MLX 运行 Qwen2.5-1.5B-Instruct 4-bit。通过正式 API 提交同一份 90 mm 材料，两版各执行一次查规则、一次列材料和两次原图取证，得到预期的通过与驳回。模型只看到本单页标识，Python 保存原材料 ID 与页码。[本机真实模型复现](docs/local-pi.md) · [逐次调用与规则排名](evals/results/live-90mm.json)
 
 ### 3 · 如何评测
 
