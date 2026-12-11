@@ -23,6 +23,18 @@
 
 **Memory 存什么？** 当前进程记录已看页面、事实状态、证据引用和待核实字段，供下一轮选页。较长期的案件状态保存在 PostgreSQL。重启能从 evidence_ready checkpoint 接续；若取证尚未完成，新尝试重新取证。不同运行保留各自的证据，系统没有跨商家的偏好记忆。[运行内记忆](../services/pi-runtime/src/memory.ts) · [数据库事务](../backend/app/persistence.py)
 
+### 用一次真实调用定位源码
+
+| 讲解顺序 | 代码位置 | 对照运行时看什么 |
+|---|---|---|
+| 1. Worker 把取证交给 Pi | [process](../backend/app/worker.py#L17) | 查版本和适用性，选择继续或从 checkpoint 恢复。 |
+| 2. 模型先提出工具动作 | [agent.prompt](../services/pi-runtime/src/agent.ts#L163)、[工具适配器](../services/pi-runtime/src/agent.ts#L50) | 3.1 的第一次成功调用是 search_rules，返回首位为本版 B001.2。 |
+| 3. 工具从本单原图提取证据 | [inspect_material](../backend/app/tools/mcp_server.py#L67) | list_materials 给出可访问页，两次 inspect_material 各返回一个可追踪的证据引用。 |
+| 4. Harness 验收并停止 | [收集完成条件](../services/pi-runtime/src/agent.ts#L179)、[checkpoint](../backend/app/persistence.py#L185) | 模型发结束文本后仍校验必要工具和页覆盖。证据齐全后交给 Python。 |
+| 5. 运营人员看到结论和时间线 | [事件订阅](../services/pi-runtime/src/agent.ts#L150)、[SSE 接口](../backend/app/api.py#L144) | 3.1 的 reason_code 为 carrier_not_allowed；3.0 用同一份材料得到 all_checks_satisfied。 |
+
+把上面五行与[本机 Qwen 双版本逐次记录](../evals/results/live-90mm.json)并排读一次，就能把“Agent、工具、业务规则分别做了什么”讲清楚。
+
 ## 容易被追问的取舍
 
 **为什么让 Python 作最终判断？** “包装最长边严格小于 80 mm”有精确边界，尺寸取申报值；视觉工具擅长读图、字段与位置。把二者分开，可以保持材料摘要不变，只替换冻结规则重跑，也能写 80、90、100 mm 的边界测试。3.0 对应 100 mm，3.1 对应 80 mm。等于阈值时必须在外包装上展示标签。[规则编译](../backend/app/rules/registry.py) · [边界测试](../backend/tests/unit/test_b001.py)

@@ -6,6 +6,7 @@
     "embedding_mode": "local"
   },
   "units": 20,
+  "prediction_sha256": "425f009fd0872998be9ef307187bfa433b220ac3aa9ed14410b570d42c4ee6c0",
   "metrics": {
     "conclusion": {
       "all": 20,
@@ -26,6 +27,18 @@
       "grounded_facts": 104,
       "grounded_recall": 0.896551724137931
     }
+  },
+  "tool_finishes": {
+    "search_rules": 18,
+    "list_materials": 18,
+    "inspect_material": 36
+  },
+  "tool_failures": 0,
+  "api_wall_ms": {
+    "n": 20,
+    "p50": 1355,
+    "p95": 2650,
+    "scope": "case upload through terminal GET, including queue and polling"
   },
   "per_unit": [
     {

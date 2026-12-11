@@ -3,7 +3,6 @@ import argparse
 import json
 import os
 import platform
-import sys
 import time
 from collections import Counter
 from pathlib import Path

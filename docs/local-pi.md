@@ -14,12 +14,10 @@ HF_HUB_OFFLINE=1 local-data/mlx-runtime/bin/mlx_lm.server \
   --model "$PWD/local-data/qwen" --host 127.0.0.1 --port 8189 --temp 0 --max-tokens 512
 ```
 
-在另一个终端完成 [BGE 模型和 ONNX 依赖安装](../evals/retrieval/README.md)，启动 Compose 服务，编译 OCR 并生成开发配置。将 `bundle` 指向题包根目录。用此配置独立启动一次项目服务。
+在另一个终端将 `bundle` 指向题包根目录。启动器会下载并验证 BGE、编译 OCR、启动数据库和项目服务。
 
 ```bash
 bundle=/path/to/student-bundle
-docker compose up -d
-swiftc -O backend/app/tools/native/vision.swift -o local-data/audit-ocr
 cp .env.example local-data/qwen.env
 cat >> local-data/qwen.env <<'ENV'
 AUDIT_MODEL_MODE=live
@@ -28,11 +26,9 @@ PI_MODEL=default_model
 PI_BASE_URL=http://127.0.0.1:8189/v1
 PI_API_KEY=local-development
 AUDIT_VISION_MODE=ocr
-AUDIT_OCR_BIN="$PWD/local-data/audit-ocr"
 AUDIT_EMBEDDING_MODE=local
-AUDIT_EMBEDDING_DIR="$PWD/local-data/bge-small-zh-v1.5"
 ENV
-AUDIT_ENV_FILE=local-data/qwen.env bash scripts/start_pilot.sh "$bundle"
+AUDIT_ENV_FILE=local-data/qwen.env bash scripts/start_local_ocr.sh "$bundle"
 ```
 
 在第三个终端运行双版本案例并保存逐次调用和证据。MLX 的本地接口接受示例配置中的占位 key。
