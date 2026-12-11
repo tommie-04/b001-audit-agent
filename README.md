@@ -4,7 +4,7 @@
 
 [打开在线工作台](https://tommie-04.github.io/b001-audit-agent/) · [简历版本](docs/resume.md) · [代码与面试讲解](docs/interview.md) · [开发迭代记录](docs/iterations.md)
 
-![90 mm 案件在本地工作台的双版本实测结果](docs/media/workbench.png)
+![真实 Qwen 在本地工作台完成 90 mm 案件的双版本审核](docs/media/workbench.png)
 
 在线工作台提供历史案件、证据示意和事件回放，无需账号。本地工作台连接 FastAPI 后支持提交案件、读取原图和触发新运行。商品、证书与规则均为合成练习材料。可执行审核覆盖 **B001 3.0 / 3.1**，**R001–R060** 的全文进入进阶知识检索库。
 
