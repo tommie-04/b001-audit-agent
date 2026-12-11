@@ -1,29 +1,56 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {parseEvent, readStream, watchRun} from '../src/client.js'
+import { parseEvent, readStream, watchRun } from '../src/client.js'
 
-const block = (i, name, data) => `id: ${i}\r\nevent: ${name}\r\ndata: ${JSON.stringify(data)}\r\n\r\n`
+const block = (i, name, data) =>
+  `id: ${i}\r\nevent: ${name}\r\ndata: ${JSON.stringify(data)}\r\n\r\n`
 test('reads UTF-8 and CRLF across every byte boundary', async () => {
-  const bytes = new TextEncoder().encode(block(1,'queued',{reason:'证据'}) + ': keepalive\r\n\r\n' + block(2,'completed',{}))
-  const stream = new ReadableStream({start(c) {for(const b of bytes) c.enqueue(Uint8Array.of(b)); c.close()}})
+  const bytes = new TextEncoder().encode(
+    block(1, 'queued', { reason: '证据' }) +
+      ': keepalive\r\n\r\n' +
+      block(2, 'completed', {}),
+  )
+  const stream = new ReadableStream({
+    start(c) {
+      for (const b of bytes) c.enqueue(Uint8Array.of(b))
+      c.close()
+    },
+  })
   const result = []
-  await readStream(stream, item => result.push(item))
-  assert.deepEqual(result.map(i => i.id), [1,2])
-  assert.equal(result[0].data.reason,'证据')
+  await readStream(stream, (item) => result.push(item))
+  assert.deepEqual(
+    result.map((i) => i.id),
+    [1, 2],
+  )
+  assert.equal(result[0].data.reason, '证据')
   assert.equal(parseEvent(': heartbeat'), undefined)
 })
-test('resumes at last event, drops redelivery and retrieves terminal status', async t => {
-  const cursors = [], seen = [], updates = []
-  t.mock.method(globalThis,'fetch', async (url, options) => {
+test('resumes at last event, drops redelivery and retrieves terminal status', async (t) => {
+  const cursors = [],
+    seen = [],
+    updates = []
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(options.headers.Authorization, 'Bearer session')
     if (url.endsWith('/events')) {
       cursors.push(options.headers['Last-Event-ID'])
-      return new Response(block(1,'queued',{}) + (cursors.length === 2 ? block(2,'completed',{}) : ''))
+      return new Response(
+        block(1, 'queued', {}) +
+          (cursors.length === 2 ? block(2, 'completed', {}) : ''),
+      )
     }
-    return Response.json({state: cursors.length === 2 ? 'completed' : 'collecting'})
+    return Response.json({
+      state: cursors.length === 2 ? 'completed' : 'collecting',
+    })
   })
-  await watchRun({id:'run',token:'session',signal:new AbortController().signal,onEvent:i=>seen.push(i.id),onState:i=>updates.push(i.state),onConnection:()=>{}})
-  assert.deepEqual(cursors,['0','1'])
-  assert.deepEqual(seen,[1,2])
-  assert.deepEqual(updates,['collecting','completed'])
+  await watchRun({
+    id: 'run',
+    token: 'session',
+    signal: new AbortController().signal,
+    onEvent: (i) => seen.push(i.id),
+    onState: (i) => updates.push(i.state),
+    onConnection: () => {},
+  })
+  assert.deepEqual(cursors, ['0', '1'])
+  assert.deepEqual(seen, [1, 2])
+  assert.deepEqual(updates, ['collecting', 'completed'])
 })

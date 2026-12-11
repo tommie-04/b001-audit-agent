@@ -9,6 +9,13 @@
     "test": "node --test tests/client.test.js",
     "test:browser": "playwright test"
   },
-  "dependencies": {"lucide-react": "0.468.0", "react": "19.2.0", "react-dom": "19.2.0"},
-  "devDependencies": {"@playwright/test": "1.56.1", "vite": "7.2.2"}
+  "dependencies": {
+    "lucide-react": "0.468.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "vite": "7.2.2"
+  }
 }

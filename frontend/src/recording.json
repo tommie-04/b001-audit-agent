@@ -11,12 +11,7 @@
         "run_id": "03c7e61610ac42919f96c3d9a9b26dc7",
         "rule_id": "B001",
         "trace_id": "03c7e61610ac42919f96c3d9a9b26dc7",
-        "clause_ids": [
-          "B001.1",
-          "B001.2",
-          "B001.3",
-          "B001.4"
-        ],
+        "clause_ids": ["B001.1", "B001.2", "B001.3", "B001.4"],
         "error_code": null,
         "reason_code": "all_checks_satisfied",
         "evidence_ids": [
@@ -34,12 +29,7 @@
           "run_id": "03c7e61610ac42919f96c3d9a9b26dc7",
           "material_id": "m6f83f5ef9962ad129b652d20409e8bd2",
           "page_index": 1,
-          "bbox": [
-            0.38,
-            0.28,
-            0.92,
-            0.45
-          ],
+          "bbox": [0.38, 0.28, 0.92, 0.45],
           "observation": "独立附签可见在连接线右端，连接线左端与包装相接。附签上有型号和材料编号。"
         },
         {
@@ -47,12 +37,7 @@
           "run_id": "03c7e61610ac42919f96c3d9a9b26dc7",
           "material_id": "mea46a9b7bc28c8286695db47316bd69a",
           "page_index": 1,
-          "bbox": [
-            0.07,
-            0.2,
-            0.8,
-            0.52
-          ],
+          "bbox": [0.07, 0.2, 0.8, 0.52],
           "observation": "证明文件显示材料编号、覆盖型号和有效起止日。"
         }
       ]
@@ -67,14 +52,10 @@
         "run_id": "21718c69247d4b4a92437cf0ce93318b",
         "rule_id": "B001",
         "trace_id": "21718c69247d4b4a92437cf0ce93318b",
-        "clause_ids": [
-          "B001.2"
-        ],
+        "clause_ids": ["B001.2"],
         "error_code": null,
         "reason_code": "carrier_not_allowed",
-        "evidence_ids": [
-          "f19ea59806a74629831a895e53954ae7"
-        ],
+        "evidence_ids": ["f19ea59806a74629831a895e53954ae7"],
         "rule_version": "3.1",
         "applicability": "applicable",
         "policy_sha256": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
@@ -86,12 +67,7 @@
           "run_id": "21718c69247d4b4a92437cf0ce93318b",
           "material_id": "m6f83f5ef9962ad129b652d20409e8bd2",
           "page_index": 1,
-          "bbox": [
-            0.38,
-            0.28,
-            0.92,
-            0.45
-          ],
+          "bbox": [0.38, 0.28, 0.92, 0.45],
           "observation": "独立附签可见在连接线右端，连接线左端与包装相接。附签上有型号和材料编号。"
         },
         {
@@ -99,12 +75,7 @@
           "run_id": "21718c69247d4b4a92437cf0ce93318b",
           "material_id": "mea46a9b7bc28c8286695db47316bd69a",
           "page_index": 1,
-          "bbox": [
-            0.07,
-            0.2,
-            0.8,
-            0.52
-          ],
+          "bbox": [0.07, 0.2, 0.8, 0.52],
           "observation": "证明文件显示材料编号、覆盖型号和有效起止日。"
         }
       ]
