@@ -7,7 +7,8 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/client.test.js",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "pretest:browser": "npm run build -- --base ./"
   },
   "dependencies": {
     "lucide-react": "0.468.0",

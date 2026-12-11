@@ -8,6 +8,8 @@ import {
   ChevronRight,
   Files,
   FolderOpen,
+  BookOpen,
+  ExternalLink,
   LayoutDashboard,
   ListTree,
   LoaderCircle,
@@ -30,6 +32,9 @@ const navs = [
   ['events', '运行记录', ListTree],
 ]
 const sessionKey = 'lensaudit:case'
+const hosted =
+  location.hostname === 'github.io' || location.hostname.endsWith('.github.io')
+const projectUrl = 'https://github.com/tommie-04/b001-audit-agent#readme'
 function read(key) {
   try {
     return sessionStorage.getItem(key)
@@ -55,6 +60,7 @@ function fresh(meta) {
   }
 }
 function recover() {
+  if (hosted) return preview
   try {
     const meta = JSON.parse(read(sessionKey))
     if (meta?.case_id && meta.keys && meta.materials && meta.declaration)
@@ -130,7 +136,7 @@ function Hero({ data, busy, onDemo }) {
             ) : (
               <Play size={15} />
             )}
-            运行 90 mm 示例
+            {hosted ? '在本机运行' : '运行 90 mm 示例'}
           </button>
         ) : (
           <span className="case-id">CASE / {data.case_id}</span>
@@ -162,6 +168,7 @@ function App() {
     [refresh, setRefresh] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
+    if (hosted) return
     fetch('/health', { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw Error()
@@ -180,6 +187,10 @@ function App() {
     setModal(which)
   }
   async function submit(draft, files, chosen) {
+    if (hosted) {
+      show('guide')
+      return
+    }
     if (busy) return
     setBusy(true)
     setError('')
@@ -251,16 +262,18 @@ function App() {
     setError('')
     selectNav('overview')
   }
+  const BookOpenOrSettings = hosted ? BookOpen : Settings2
   const activeVersion = data.runs[version] ? version : Object.keys(data.runs)[0]
   const title = navs.find((n) => n[0] === nav)[1]
   const isOffline = health === 'offline',
-    modelLabel =
-      {
-        loading: '正在连接',
-        scripted: 'Scripted 模式',
-        live: 'Live 模式',
-        offline: '服务离线',
-      }[health] || '服务在线'
+    modelLabel = hosted
+      ? '静态演示'
+      : {
+          loading: '正在连接',
+          scripted: 'Scripted 模式',
+          live: 'Live 模式',
+          offline: '服务离线',
+        }[health] || '服务在线'
   return (
     <div className="shell">
       {!data.preview &&
@@ -300,9 +313,12 @@ function App() {
           ))}
         </nav>
         <div className="rail-bottom">
-          <button className="settings" onClick={() => show('settings')}>
-            <Settings2 size={18} />
-            连接设置
+          <button
+            className="settings"
+            onClick={() => show(hosted ? 'guide' : 'settings')}
+          >
+            <BookOpenOrSettings size={18} />
+            {hosted ? '本地运行指南' : '连接设置'}
           </button>
           <div className="system">
             <i className={isOffline ? 'offline' : ''} />
@@ -320,14 +336,14 @@ function App() {
           </span>
           <button
             className="mobile-settings"
-            aria-label="连接设置"
-            onClick={() => show('settings')}
+            aria-label={hosted ? '本地运行指南' : '连接设置'}
+            onClick={() => show(hosted ? 'guide' : 'settings')}
           >
-            <Settings2 size={17} />
+            <BookOpenOrSettings size={17} />
           </button>
           <span className="top-right">
             <Radio size={14} />
-            本地工作台
+            {hosted ? '公开演示' : '本地工作台'}
           </span>
         </header>
         <main>
@@ -342,15 +358,30 @@ function App() {
                     : '追踪每次审核的执行顺序。'}
               </p>
             </div>
-            <button className="button primary" onClick={() => show('case')}>
-              <Plus size={16} />
-              新建案件
-            </button>
+            {hosted ? (
+              <a
+                className="button primary"
+                href={projectUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <ExternalLink size={15} />
+                项目文档
+              </a>
+            ) : (
+              <button className="button primary" onClick={() => show('case')}>
+                <Plus size={16} />
+                新建案件
+              </button>
+            )}
           </header>
           {error && !modal && (
             <div className="error-banner" role="alert">
               {error}
-              <button className="text-button" onClick={() => show('settings')}>
+              <button
+                className="text-button"
+                onClick={() => show(hosted ? 'guide' : 'settings')}
+              >
                 连接设置
               </button>
             </div>
@@ -435,6 +466,27 @@ function App() {
           }}
           onCreate={submit}
         />
+      )}
+      {modal === 'guide' && (
+        <Modal title="在本机运行审核" onClose={() => setModal(null)}>
+          <p className="guide-copy">
+            公开演示展示一次已保存的 scripted
+            审核。要上传材料、查看授权原图或重新运行两个规则版本，请按项目文档启动本机审核服务。
+          </p>
+          <p className="guide-copy">服务就绪后，在仓库根目录启动工作台。</p>
+          <pre className="guide-command">
+            {'npm ci --prefix frontend\nnpm --prefix frontend run dev'}
+          </pre>
+          <a
+            className="button primary"
+            href={projectUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            打开项目文档
+            <ExternalLink size={14} />
+          </a>
+        </Modal>
       )}
       {modal === 'settings' && (
         <Modal title="连接设置" onClose={() => setModal(null)}>

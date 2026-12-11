@@ -171,3 +171,42 @@ test('runs both rules against the real stack and reads protected evidence', asyn
   await expect(page.locator('.event')).toHaveCount(count, { timeout: 15000 })
   await shot(page, info, 'verified-events')
 })
+
+test('GitHub Pages production subpath previews without requesting an API or credentials', async ({
+  page,
+}) => {
+  const backend = []
+  await page.route('https://audit-qa.github.io/**', async (route) => {
+    const path = new URL(route.request().url()).pathname
+    if (path === '/health' || path.startsWith('/api/')) {
+      backend.push(path)
+      return route.fulfill({ status: 404, body: '' })
+    }
+    const relative = path.slice('/b001-audit-agent/'.length) || 'index.html'
+    if (!/^(index\.html|assets\/[\w.-]+)$/.test(relative))
+      return route.fulfill({ status: 404, body: '' })
+    const type = relative.endsWith('.html')
+      ? 'text/html'
+      : relative.endsWith('.css')
+        ? 'text/css'
+        : 'text/javascript'
+    return route.fulfill({
+      contentType: type,
+      body: readFileSync(new URL('../dist/' + relative, import.meta.url)),
+    })
+  })
+  await page.goto('https://audit-qa.github.io/b001-audit-agent/')
+  await expect(page.getByText('静态演示', { exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: '项目文档' })).toHaveAttribute(
+    'href',
+    /github\.com\/tommie-04/,
+  )
+  await page.getByRole('button', { name: '在本机运行', exact: true }).click()
+  await expect(page.getByRole('dialog')).toContainText(
+    'npm --prefix frontend run dev',
+  )
+  await page.getByRole('button', { name: '关闭' }).click()
+  await nav(page, '材料与证据').click()
+  await expect(page.getByText('示意图', { exact: true })).toBeVisible()
+  expect(backend).toEqual([])
+})

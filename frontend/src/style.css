@@ -1151,3 +1151,20 @@ select {
 .fact-picker span {
   color: #31563b;
 }
+a.button {
+  text-decoration: none;
+}
+.guide-copy {
+  line-height: 1.7;
+  font-size: 14px;
+  color: var(--quiet);
+  margin: 0 0 12px;
+}
+.guide-command {
+  padding: 14px 16px;
+  background: #f1f4ed;
+  border-radius: 6px;
+  line-height: 1.6;
+  color: #294b33;
+  overflow: auto;
+}
