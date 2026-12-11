@@ -1,0 +1,1415 @@
+{
+  "platform": {
+    "OS": "macOS 26.6.2 (25G83)",
+    "architecture": "arm64",
+    "swift": "6.4.2",
+    "vision": "Apple Vision VNRecognizeTextRequest accurate, zh-Hans/en-US, language correction off"
+  },
+  "evaluated_source_commit": "f1c0e35abd2d10e8511d8d52a6352822c89e6580",
+  "native_source_sha256": "1cc4d03f0dcc4b12312ef7dd59b187459df13ee7481e0db29280157cc6289b06",
+  "holdout_pre_measurement_commit": "b25c991",
+  "datasets": {
+    "public": {
+      "source_manifest_sha256": "96ef0116ad40d1e8303c6da4249cbdeebef571ad3ecc1ba49b82daafcac081e5",
+      "reference_sha256": "c1cc05e80d5a9833de21a9dbad016881f75244f32de0fcd8eb85f54c0fbe887f",
+      "metrics": {
+        "ocr-text": {
+          "all": 20,
+          "correct": 11,
+          "accuracy": 0.55,
+          "quality": 0.535,
+          "machine_review_rate": 0.45,
+          "machine_accuracy": 1.0,
+          "error": 0,
+          "invalid": 0,
+          "missing": 0,
+          "readable_fact_recall": {
+            "readable": 116,
+            "matched_text": 114,
+            "matched_text_iou50": 114
+          },
+          "version_correct": {
+            "3.0": 5,
+            "3.1": 6
+          },
+          "paired_scenarios": {
+            "all": 10,
+            "correct_on_all_versions": 5
+          }
+        },
+        "ocr-layout": {
+          "all": 20,
+          "correct": 16,
+          "accuracy": 0.8,
+          "quality": 0.7933333333333332,
+          "machine_review_rate": 0.7,
+          "machine_accuracy": 1.0,
+          "error": 0,
+          "invalid": 0,
+          "missing": 0,
+          "readable_fact_recall": {
+            "readable": 116,
+            "matched_text": 114,
+            "matched_text_iou50": 114
+          },
+          "version_correct": {
+            "3.0": 8,
+            "3.1": 8
+          },
+          "paired_scenarios": {
+            "all": 10,
+            "correct_on_all_versions": 7
+          }
+        },
+        "ocr-completeness": {
+          "all": 20,
+          "correct": 18,
+          "accuracy": 0.9,
+          "quality": 0.8966666666666667,
+          "machine_review_rate": 0.8,
+          "machine_accuracy": 1.0,
+          "error": 0,
+          "invalid": 0,
+          "missing": 0,
+          "readable_fact_recall": {
+            "readable": 116,
+            "matched_text": 114,
+            "matched_text_iou50": 114
+          },
+          "version_correct": {
+            "3.0": 9,
+            "3.1": 9
+          },
+          "paired_scenarios": {
+            "all": 10,
+            "correct_on_all_versions": 8
+          }
+        },
+        "ocr-rules": {
+          "all": 20,
+          "correct": 20,
+          "accuracy": 1.0,
+          "quality": 1.0,
+          "machine_review_rate": 0.9,
+          "machine_accuracy": 1.0,
+          "error": 0,
+          "invalid": 0,
+          "missing": 0,
+          "readable_fact_recall": {
+            "readable": 116,
+            "matched_text": 116,
+            "matched_text_iou50": 116
+          },
+          "version_correct": {
+            "3.0": 10,
+            "3.1": 10
+          },
+          "paired_scenarios": {
+            "all": 10,
+            "correct_on_all_versions": 10
+          }
+        }
+      },
+      "units": [
+        {
+          "unit": "ua9df5148546838d9e1ba5e1f51fd00de",
+          "scenario": "完整单标签与关联证明",
+          "version": "3.0",
+          "expected": [
+            "pass",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-layout": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ],
+            "ocr-completeness": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ],
+            "ocr-rules": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ]
+          }
+        },
+        {
+          "unit": "u30afcc842eaf7f1127eeb334cf9962ce",
+          "scenario": "完整单标签与关联证明",
+          "version": "3.1",
+          "expected": [
+            "pass",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-layout": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ],
+            "ocr-completeness": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ],
+            "ocr-rules": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ]
+          }
+        },
+        {
+          "unit": "u43262e78e45325ad844bb28d7b4613dd",
+          "scenario": "完整区域缺型号",
+          "version": "3.0",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-layout": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-completeness": [
+              "reject",
+              "applicable",
+              "required_field_missing"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "required_field_missing"
+            ]
+          }
+        },
+        {
+          "unit": "u3a3d5fd62ff5da3a356dc0298488938e",
+          "scenario": "完整区域缺型号",
+          "version": "3.1",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-layout": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-completeness": [
+              "reject",
+              "applicable",
+              "required_field_missing"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "required_field_missing"
+            ]
+          }
+        },
+        {
+          "unit": "u3311ff1c32feb6a14602486a5184b104",
+          "scenario": "编号位数不足",
+          "version": "3.0",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "label_number_invalid"
+            ],
+            "ocr-layout": [
+              "reject",
+              "applicable",
+              "label_number_invalid"
+            ],
+            "ocr-completeness": [
+              "reject",
+              "applicable",
+              "label_number_invalid"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "label_number_invalid"
+            ]
+          }
+        },
+        {
+          "unit": "u35a1478f37c0fa360b9c52dc0bffd9ec",
+          "scenario": "编号位数不足",
+          "version": "3.1",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "label_number_invalid"
+            ],
+            "ocr-layout": [
+              "reject",
+              "applicable",
+              "label_number_invalid"
+            ],
+            "ocr-completeness": [
+              "reject",
+              "applicable",
+              "label_number_invalid"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "label_number_invalid"
+            ]
+          }
+        },
+        {
+          "unit": "uf2a3e6a350a73203392741fcddc25a7d",
+          "scenario": "型号区域不可读",
+          "version": "3.0",
+          "expected": [
+            "ambiguous",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-layout": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-completeness": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-rules": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ]
+          }
+        },
+        {
+          "unit": "u5efbbe5106e7225571ac6ab3c4d0664a",
+          "scenario": "型号区域不可读",
+          "version": "3.1",
+          "expected": [
+            "ambiguous",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-layout": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-completeness": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-rules": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ]
+          }
+        },
+        {
+          "unit": "u463143f504a9b3bb8fb5fb712fd216b5",
+          "scenario": "90毫米附签",
+          "version": "3.0",
+          "expected": [
+            "pass",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "carrier_evidence_incomplete"
+            ],
+            "ocr-layout": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-completeness": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-rules": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ]
+          }
+        },
+        {
+          "unit": "uacad3509c7458635ad08e059c417da11",
+          "scenario": "90毫米附签",
+          "version": "3.1",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "carrier_not_allowed"
+            ],
+            "ocr-layout": [
+              "reject",
+              "applicable",
+              "carrier_not_allowed"
+            ],
+            "ocr-completeness": [
+              "reject",
+              "applicable",
+              "carrier_not_allowed"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "carrier_not_allowed"
+            ]
+          }
+        },
+        {
+          "unit": "u9408e5d18fcf94aae8fe74c3b696eaba",
+          "scenario": "79毫米附签",
+          "version": "3.0",
+          "expected": [
+            "pass",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "carrier_evidence_incomplete"
+            ],
+            "ocr-layout": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ],
+            "ocr-completeness": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ],
+            "ocr-rules": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ]
+          }
+        },
+        {
+          "unit": "u589f46ba447ce26938d368c87122871a",
+          "scenario": "79毫米附签",
+          "version": "3.1",
+          "expected": [
+            "pass",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "carrier_evidence_incomplete"
+            ],
+            "ocr-layout": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-completeness": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-rules": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ]
+          }
+        },
+        {
+          "unit": "u1e7f62eb7d9f05912ca7a05a2b4beed8",
+          "scenario": "到期当天",
+          "version": "3.0",
+          "expected": [
+            "pass",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-layout": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ],
+            "ocr-completeness": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ],
+            "ocr-rules": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ]
+          }
+        },
+        {
+          "unit": "udd7ef1fe4f683a85bcfdff9fc74a0074",
+          "scenario": "到期当天",
+          "version": "3.1",
+          "expected": [
+            "pass",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-layout": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ],
+            "ocr-completeness": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ],
+            "ocr-rules": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ]
+          }
+        },
+        {
+          "unit": "u6e8bf232b71ff6e70e628944fbad51ab",
+          "scenario": "非法日期",
+          "version": "3.0",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "certificate_date_invalid"
+            ],
+            "ocr-layout": [
+              "reject",
+              "applicable",
+              "certificate_date_invalid"
+            ],
+            "ocr-completeness": [
+              "reject",
+              "applicable",
+              "certificate_date_invalid"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "certificate_date_invalid"
+            ]
+          }
+        },
+        {
+          "unit": "ud5b9c34d79020154ed1df6b10b81b388",
+          "scenario": "非法日期",
+          "version": "3.1",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "certificate_date_invalid"
+            ],
+            "ocr-layout": [
+              "reject",
+              "applicable",
+              "certificate_date_invalid"
+            ],
+            "ocr-completeness": [
+              "reject",
+              "applicable",
+              "certificate_date_invalid"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "certificate_date_invalid"
+            ]
+          }
+        },
+        {
+          "unit": "uc9368235c802004c3277e4efe11a701b",
+          "scenario": "明确不适用",
+          "version": "3.0",
+          "expected": [
+            "pass",
+            "not_applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "pass",
+              "not_applicable",
+              "rule_not_applicable"
+            ],
+            "ocr-layout": [
+              "pass",
+              "not_applicable",
+              "rule_not_applicable"
+            ],
+            "ocr-completeness": [
+              "pass",
+              "not_applicable",
+              "rule_not_applicable"
+            ],
+            "ocr-rules": [
+              "pass",
+              "not_applicable",
+              "rule_not_applicable"
+            ]
+          }
+        },
+        {
+          "unit": "u154c743f7e20ad7ca7366c608b058d0d",
+          "scenario": "明确不适用",
+          "version": "3.1",
+          "expected": [
+            "pass",
+            "not_applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "pass",
+              "not_applicable",
+              "rule_not_applicable"
+            ],
+            "ocr-layout": [
+              "pass",
+              "not_applicable",
+              "rule_not_applicable"
+            ],
+            "ocr-completeness": [
+              "pass",
+              "not_applicable",
+              "rule_not_applicable"
+            ],
+            "ocr-rules": [
+              "pass",
+              "not_applicable",
+              "rule_not_applicable"
+            ]
+          }
+        },
+        {
+          "unit": "u906c2da6d594aad38b8b41b9974af698",
+          "scenario": "跨源编号不同",
+          "version": "3.0",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ],
+            "ocr-layout": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ],
+            "ocr-completeness": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ]
+          }
+        },
+        {
+          "unit": "uc6adebe94d8dd1bbe360263760a4bdd0",
+          "scenario": "跨源编号不同",
+          "version": "3.1",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ],
+            "ocr-layout": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ],
+            "ocr-completeness": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ]
+          }
+        }
+      ]
+    },
+    "holdout": {
+      "source_manifest_sha256": "b6a124b152e2db4bb2097c7213dece36df6f5ca907ba7fd2495d48f941a444b3",
+      "reference_sha256": "b8823a8e7c995ff97d1c54a270a62e5e08ced3fc4b388d5386167b1794e36691",
+      "metrics": {
+        "ocr-text": {
+          "all": 24,
+          "correct": 15,
+          "accuracy": 0.625,
+          "quality": 0.60625,
+          "machine_review_rate": 0.5416666666666666,
+          "machine_accuracy": 0.6923076923076923,
+          "error": 0,
+          "invalid": 0,
+          "missing": 0,
+          "readable_fact_recall": {
+            "readable": 152,
+            "matched_text": 148,
+            "matched_text_iou50": 144
+          },
+          "version_correct": {
+            "3.0": 7,
+            "3.1": 8
+          },
+          "paired_scenarios": {
+            "all": 12,
+            "correct_on_all_versions": 7
+          }
+        },
+        "ocr-rules": {
+          "all": 24,
+          "correct": 24,
+          "accuracy": 1.0,
+          "quality": 1.0,
+          "machine_review_rate": 0.6666666666666666,
+          "machine_accuracy": 1.0,
+          "error": 0,
+          "invalid": 0,
+          "missing": 0,
+          "readable_fact_recall": {
+            "readable": 152,
+            "matched_text": 152,
+            "matched_text_iou50": 152
+          },
+          "version_correct": {
+            "3.0": 12,
+            "3.1": 12
+          },
+          "paired_scenarios": {
+            "all": 12,
+            "correct_on_all_versions": 12
+          }
+        }
+      },
+      "units": [
+        {
+          "unit": "holdout-00-3.0",
+          "scenario": "normal",
+          "version": "3.0",
+          "expected": [
+            "pass",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-rules": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-00-3.1",
+          "scenario": "normal",
+          "version": "3.1",
+          "expected": [
+            "pass",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-rules": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-01-3.0",
+          "scenario": "boundary80",
+          "version": "3.0",
+          "expected": [
+            "pass",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "carrier_evidence_incomplete"
+            ],
+            "ocr-rules": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-01-3.1",
+          "scenario": "boundary80",
+          "version": "3.1",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "carrier_not_allowed"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "carrier_not_allowed"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-02-3.0",
+          "scenario": "boundary100",
+          "version": "3.0",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "carrier_not_allowed"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "carrier_not_allowed"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-02-3.1",
+          "scenario": "boundary100",
+          "version": "3.1",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "carrier_not_allowed"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "carrier_not_allowed"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-03-3.0",
+          "scenario": "label_conflict_expired",
+          "version": "3.0",
+          "expected": [
+            "ambiguous",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ],
+            "ocr-rules": [
+              "ambiguous",
+              "applicable",
+              "active_label_number_conflict"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-03-3.1",
+          "scenario": "label_conflict_expired",
+          "version": "3.1",
+          "expected": [
+            "ambiguous",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ],
+            "ocr-rules": [
+              "ambiguous",
+              "applicable",
+              "active_label_number_conflict"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-04-3.0",
+          "scenario": "void_label",
+          "version": "3.0",
+          "expected": [
+            "pass",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "only_void_material"
+            ],
+            "ocr-rules": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-04-3.1",
+          "scenario": "void_label",
+          "version": "3.1",
+          "expected": [
+            "pass",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "only_void_material"
+            ],
+            "ocr-rules": [
+              "pass",
+              "applicable",
+              "all_checks_satisfied"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-05-3.0",
+          "scenario": "cert_conflict",
+          "version": "3.0",
+          "expected": [
+            "ambiguous",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "certificate_validity_conflict"
+            ],
+            "ocr-rules": [
+              "ambiguous",
+              "applicable",
+              "certificate_validity_conflict"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-05-3.1",
+          "scenario": "cert_conflict",
+          "version": "3.1",
+          "expected": [
+            "ambiguous",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "certificate_validity_conflict"
+            ],
+            "ocr-rules": [
+              "ambiguous",
+              "applicable",
+              "certificate_validity_conflict"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-06-3.0",
+          "scenario": "separate_fields",
+          "version": "3.0",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "required_field_missing"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-06-3.1",
+          "scenario": "separate_fields",
+          "version": "3.1",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "required_fact_unknown"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "required_field_missing"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-07-3.0",
+          "scenario": "mismatch_masked",
+          "version": "3.0",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-07-3.1",
+          "scenario": "mismatch_masked",
+          "version": "3.1",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "certificate_number_mismatch"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-08-3.0",
+          "scenario": "broken_link",
+          "version": "3.0",
+          "expected": [
+            "ambiguous",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "carrier_evidence_incomplete"
+            ],
+            "ocr-rules": [
+              "ambiguous",
+              "applicable",
+              "carrier_evidence_incomplete"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-08-3.1",
+          "scenario": "broken_link",
+          "version": "3.1",
+          "expected": [
+            "ambiguous",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "applicable",
+              "carrier_evidence_incomplete"
+            ],
+            "ocr-rules": [
+              "ambiguous",
+              "applicable",
+              "carrier_evidence_incomplete"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-09-3.0",
+          "scenario": "missing_proof",
+          "version": "3.0",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "required_material_missing"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "required_material_missing"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-09-3.1",
+          "scenario": "missing_proof",
+          "version": "3.1",
+          "expected": [
+            "reject",
+            "applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "reject",
+              "applicable",
+              "required_material_missing"
+            ],
+            "ocr-rules": [
+              "reject",
+              "applicable",
+              "required_material_missing"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-10-3.0",
+          "scenario": "unknown_market",
+          "version": "3.0",
+          "expected": [
+            "ambiguous",
+            "unknown"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "unknown",
+              "applicability_unknown"
+            ],
+            "ocr-rules": [
+              "ambiguous",
+              "unknown",
+              "applicability_unknown"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-10-3.1",
+          "scenario": "unknown_market",
+          "version": "3.1",
+          "expected": [
+            "ambiguous",
+            "unknown"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "ambiguous",
+              "unknown",
+              "applicability_unknown"
+            ],
+            "ocr-rules": [
+              "ambiguous",
+              "unknown",
+              "applicability_unknown"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-11-3.0",
+          "scenario": "outside_scope",
+          "version": "3.0",
+          "expected": [
+            "pass",
+            "not_applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "pass",
+              "not_applicable",
+              "rule_not_applicable"
+            ],
+            "ocr-rules": [
+              "pass",
+              "not_applicable",
+              "rule_not_applicable"
+            ]
+          }
+        },
+        {
+          "unit": "holdout-11-3.1",
+          "scenario": "outside_scope",
+          "version": "3.1",
+          "expected": [
+            "pass",
+            "not_applicable"
+          ],
+          "predictions": {
+            "ocr-text": [
+              "pass",
+              "not_applicable",
+              "rule_not_applicable"
+            ],
+            "ocr-rules": [
+              "pass",
+              "not_applicable",
+              "rule_not_applicable"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "public_reference_control": 20,
+  "annotation_score": {
+    "correct": 3,
+    "all": 3,
+    "points_of_7": 7.0,
+    "details": [
+      {
+        "annotation_id": "public-annotation-1",
+        "correct": true,
+        "issues": []
+      },
+      {
+        "annotation_id": "public-annotation-2",
+        "correct": true,
+        "issues": []
+      },
+      {
+        "annotation_id": "public-annotation-3",
+        "correct": true,
+        "issues": []
+      }
+    ]
+  },
+  "annotation_predictions": [
+    {
+      "annotation_id": "public-annotation-1",
+      "audit_unit_id": "ua9df5148546838d9e1ba5e1f51fd00de",
+      "material_id": "m3b1c834ad3bf498cc7d110de18fccfc5",
+      "page_index": 1,
+      "value": "型号：EDU-753",
+      "status": "value",
+      "label": "pass",
+      "bbox": [
+        0.11918605045894652,
+        0.19166666665559906,
+        0.2776162771028267,
+        0.21944444443337696
+      ]
+    },
+    {
+      "annotation_id": "public-annotation-2",
+      "audit_unit_id": "uf2a3e6a350a73203392741fcddc25a7d",
+      "material_id": "m81dd90e4bd2f9f50276c7ce1a647f6f1",
+      "page_index": 1,
+      "value": null,
+      "status": "unreadable",
+      "label": "ambiguous",
+      "bbox": [
+        0.11918604662063953,
+        0.18833333333333332,
+        0.27375,
+        0.22333333333333333
+      ]
+    },
+    {
+      "annotation_id": "public-annotation-3",
+      "audit_unit_id": "u3311ff1c32feb6a14602486a5184b104",
+      "material_id": "m5567a84dcf9281ad66fa65375349d2be",
+      "page_index": 1,
+      "value": "材料编号：QLAB-75382",
+      "status": "invalid_value",
+      "label": "reject",
+      "bbox": [
+        0.17500000409722208,
+        0.3111111108333333,
+        0.4208333374305554,
+        0.3499999997222223
+      ]
+    }
+  ],
+  "gates": {
+    "observed": {
+      "baseline_sha256": "ed991930aa23ac982df7bd6d8e543ac8d228bdb00d47de62c71a3aab0f24707d",
+      "candidate_sha256": "bc459f3ecd43ea13d8e73ce0348764d7f84ee62dfb872c56ffc440b468d86376",
+      "negative_control": false,
+      "eligible": true,
+      "input_contracts_valid": true,
+      "new_execution_failures": [],
+      "sets": {
+        "repair": {
+          "total": 4,
+          "baseline_correct": 2,
+          "candidate_correct": 4,
+          "lost_correct_ids": []
+        },
+        "protected": {
+          "total": 16,
+          "baseline_correct": 16,
+          "candidate_correct": 16,
+          "lost_correct_ids": []
+        }
+      }
+    },
+    "protected_regression": {
+      "baseline_sha256": "ed991930aa23ac982df7bd6d8e543ac8d228bdb00d47de62c71a3aab0f24707d",
+      "candidate_sha256": "bc459f3ecd43ea13d8e73ce0348764d7f84ee62dfb872c56ffc440b468d86376",
+      "negative_control": true,
+      "eligible": false,
+      "input_contracts_valid": true,
+      "new_execution_failures": [],
+      "sets": {
+        "repair": {
+          "total": 4,
+          "baseline_correct": 2,
+          "candidate_correct": 4,
+          "lost_correct_ids": []
+        },
+        "protected": {
+          "total": 16,
+          "baseline_correct": 16,
+          "candidate_correct": 15,
+          "lost_correct_ids": [
+            "ua9df5148546838d9e1ba5e1f51fd00de"
+          ]
+        }
+      }
+    }
+  }
+}
