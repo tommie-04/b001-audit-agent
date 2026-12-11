@@ -63,14 +63,15 @@ def health():
 def create_case(
     access: Access,
     case: Annotated[str, Form()],
-    files: Annotated[list[UploadFile], File()],
+    files: Annotated[list[UploadFile] | None, File()] = None,
 ):
     try:
         draft = CaseDraft.model_validate_json(case)
     except ValidationError as exc:
         raise HTTPException(422, "invalid_case") from exc
+    files = files or []
     keys = {(m.material_id, m.page_index) for m in draft.materials}
-    if not 1 <= len(files) <= 8 or len(files) != len(draft.materials) or len(keys) != len(draft.materials):
+    if len(files) > 8 or len(files) != len(draft.materials) or len(keys) != len(draft.materials):
         raise HTTPException(422, "material_count_or_page_mismatch")
 
     images = [uploaded.file.read(MAX_IMAGE_BYTES + 1) for uploaded in files]
@@ -96,7 +97,7 @@ def create_demo_case(access: Access):
         case, images = read_demo(Path(os.environ["AUDIT_RULE_DIR"]).parent)
     except (OSError, StopIteration, KeyError, ValueError) as exc:
         raise HTTPException(503, "demo_bundle_unavailable") from exc
-    return store_case(CaseDraft.model_validate(case), images)
+    return store_case(CaseDraft.model_validate(case), images) | case
 
 
 @app.post("/api/cases/{case_id}/runs", status_code=202)
@@ -119,9 +120,10 @@ def create_run(case_id: str, draft: RunDraft, access: Access, idempotency_key: A
 @app.get("/api/runs/{run_id}")
 def get_run(run_id: str, access: Access):
     run = read_run(run_id)
-    _, evidence = db.load_evidence(run, run["evidence_ids"] or [])
+    facts, evidence = db.load_evidence(run, run["evidence_ids"] or [])
     return {
         "run_id": run_id, "case_id": run["case_id"], "state": run["state"], "result": run["result"],
+        "facts": [fact.model_dump(mode="json") for fact in facts],
         "evidence": [entry.model_dump(mode="json") for entry in evidence],
     }
 

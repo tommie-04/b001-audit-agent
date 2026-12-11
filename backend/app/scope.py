@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 import base64
 import hashlib
 import hmac
@@ -27,6 +29,9 @@ def verify_token(token):
         run = get_run(claims["run_id"])
         if run["attempt"] != claims["attempt"] or run["state"] != "collecting":
             raise ValueError("wrong attempt")
+        lease = run["lease_until"]
+        if lease is None or lease <= datetime.now(timezone.utc):
+            raise ValueError("expired lease")
         return run, claims["exp"]
     except (KeyError, TypeError, ValueError, LookupError) as exc:
         raise ScopeError("scope_forbidden") from exc

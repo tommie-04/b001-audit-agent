@@ -35,7 +35,8 @@ def create_case(case_id, review_date, declaration, materials):
     with engine().begin() as db:
         db.execute(text("INSERT INTO cases VALUES (:id,:workspace,:date,CAST(:declaration AS jsonb))"),
                    {"id": case_id, "workspace": WORKSPACE, "date": review_date, "declaration": as_json(declaration)})
-        db.execute(text("INSERT INTO materials VALUES (:case_id,:material_id,:page_index,:position,:role,:sha256,:object_key)"), materials)
+        if materials:
+            db.execute(text("INSERT INTO materials VALUES (:case_id,:material_id,:page_index,:position,:role,:sha256,:object_key)"), materials)
 
 
 def run_summary(run, materials):

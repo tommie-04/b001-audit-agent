@@ -26,7 +26,7 @@ def process(redis, message_id, fields):
             ids = run["evidence_ids"]
             facts, evidence = db.load_evidence(run, ids)
         else:
-            ids = collect(run, task)
+            ids = collect(run, task) if task.materials else []
             facts, evidence = db.load_evidence(run, ids)
             db.checkpoint(run, ids)
         result = evaluate_b001(task, facts, evidence, policy)
