@@ -12,6 +12,7 @@ from fastapi.responses import Response, StreamingResponse
 from pydantic import ValidationError
 
 from app import persistence as db, storage
+from app.demo_case import read_demo
 from app.contracts import Contract, Declaration, MaterialRole, NonEmpty, PageIndex, RuleVersion
 from app.rules.registry import import_b001_policy
 
@@ -73,6 +74,10 @@ def create_case(
         raise HTTPException(422, "material_count_or_page_mismatch")
 
     images = [uploaded.file.read(MAX_IMAGE_BYTES + 1) for uploaded in files]
+    return store_case(draft, images)
+
+
+def store_case(draft, images):
     if any(not data.startswith(PNG_HEADER) or len(data) > MAX_IMAGE_BYTES for data in images):
         raise HTTPException(422, "invalid_png")
     case_id = uuid4().hex
@@ -83,6 +88,15 @@ def create_case(
         stored.append(item.model_dump() | {"case_id": case_id, "position": position, "sha256": digest, "object_key": key})
     db.create_case(case_id, draft.review_date, draft.declaration.model_dump(mode="json"), stored)
     return {"case_id": case_id, "material_sha256s": [item["sha256"] for item in stored]}
+
+
+@app.post("/api/demo/cases/90mm", status_code=201)
+def create_demo_case(access: Access):
+    try:
+        case, images = read_demo(Path(os.environ["AUDIT_RULE_DIR"]).parent)
+    except (OSError, StopIteration, KeyError, ValueError) as exc:
+        raise HTTPException(503, "demo_bundle_unavailable") from exc
+    return store_case(CaseDraft.model_validate(case), images)
 
 
 @app.post("/api/cases/{case_id}/runs", status_code=202)

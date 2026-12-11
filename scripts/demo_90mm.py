@@ -8,22 +8,12 @@ from uuid import uuid4
 
 import httpx
 
-SOURCE_ID = "u463143f504a9b3bb8fb5fb712fd216b5"
-DECLARATION_FIELDS = ("market", "category", "power_mode", "declared_model", "package_longest_edge_mm")
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
+from app.demo_case import read_demo
+
 EXPECTED = {"3.0": ("pass", "all_checks_satisfied", "100"), "3.1": ("reject", "carrier_not_allowed", "80")}
-
-
-def read_demo(bundle: Path):
-    inputs = bundle / "03_公开开发集" / "inputs"
-    with (inputs / "audit_inputs.jsonl").open(encoding="utf-8") as source:
-        row = next(item for item in map(json.loads, source) if item["audit_unit_id"] == SOURCE_ID)
-    case = {
-        "review_date": row["review_date"],
-        "declaration": {key: row["metadata"][key] for key in DECLARATION_FIELDS},
-        "materials": [{key: material[key] for key in ("material_id", "role", "page_index")} for material in row["materials"]],
-    }
-    images = [(inputs / material["relative_path"]).read_bytes() for material in row["materials"]]
-    return case, images
 
 
 def await_run(client, run_id):
