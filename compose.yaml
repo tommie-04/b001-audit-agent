@@ -1,0 +1,44 @@
+name: b001-audit-agent
+services:
+  postgres:
+    image: postgres:16.13-alpine
+    environment:
+      POSTGRES_DB: audit
+      POSTGRES_USER: audit
+      POSTGRES_PASSWORD: audit-local-only
+    ports: ["127.0.0.1:54327:5432"]
+    volumes: [pg_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U audit -d audit"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4.9-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["127.0.0.1:56379:6379"]
+    volumes: [redis_data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "PING"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  qdrant:
+    image: qdrant/qdrant:v1.16.2
+    ports: ["127.0.0.1:56333:6333"]
+    volumes: [qdrant_data:/qdrant/storage]
+  objects:
+    image: rustfs/rustfs:1.0.0
+    command: ["/data"]
+    environment:
+      RUSTFS_ACCESS_KEY: audit-local
+      RUSTFS_SECRET_KEY: audit-local-only
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ENABLE: "false"
+    ports: ["127.0.0.1:59000:9000"]
+    volumes: [object_data:/data]
+volumes:
+  pg_data:
+  redis_data:
+  qdrant_data:
+  object_data:

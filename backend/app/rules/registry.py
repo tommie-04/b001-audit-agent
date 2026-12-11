@@ -15,6 +15,7 @@ class B001Policy(Contract):
     version: RuleVersion
     tag_threshold_mm: Decimal = Field(gt=0, allow_inf_nan=False)
     source_sha256: Digest
+    reference_sha256s: tuple[Digest, ...] = ()
 
     @property
     def sha256(self) -> str:
@@ -38,4 +39,9 @@ def import_b001_policy(source_path: Path) -> B001Policy:
     return B001Policy(
         version=source["version"], tag_threshold_mm=Decimal(upper[0]),
         source_sha256=hashlib.sha256(source_bytes).hexdigest(),
+        reference_sha256s=tuple(
+            hashlib.sha256(path.read_bytes()).hexdigest()
+            for name in ("规则总则.md", "规则口径补充说明.md")
+            if (path := source_path.with_name(name)).is_file()
+        ),
     )
