@@ -71,7 +71,13 @@ npm --prefix frontend run dev
 | AUDIT_EMBEDDING_MODE=local、AUDIT_EMBEDDING_DIR | 加载带校验和的 BGE-small-zh-v1.5 ONNX 权重，建索引与查询使用同一模型配置。[依赖和下载命令](evals/retrieval/README.md) |
 | AUDIT_ENV_FILE=.env | 服务启动时加载指定文件。可从 .env.example 复制本地配置；示例凭证用于 loopback。 |
 
-要复跑全服务公开审核，先启动 OCR + BGE 配置的服务，再运行下列命令。每次指定新输出目录。预测阶段只读取输入，评分插件随后读取公开参考。
+macOS 可直接运行下面的启动器，它会准备已锁定的依赖、校验模型权重并编译 Swift OCR。请先用 Ctrl+C 停止原服务，以便复用同一组端口。
+
+~~~bash
+bash scripts/start_local_ocr.sh "$PACK"
+~~~
+
+要复跑全服务公开审核，在另一个终端运行下列命令。每次指定新输出目录。预测阶段只读取输入，评分插件随后读取公开参考。
 
 ~~~bash
 export PACK="$HOME/Downloads/O2_AI商品审核官_资料包"
