@@ -102,6 +102,29 @@ func extract(_ data: Data) throws -> Scene {
             refined.append(contentsOf: local)
         }
     }
+    // When the readable header ends in a colon, include the visible ink of any
+    // covered value on the same line, without assigning characters to it.
+    refined = refined.map { line in
+        guard line.text.hasSuffix("：") || line.text.hasSuffix(":") else { return line }
+        let b = line.bbox
+        let cx = Int((b[0]+b[2])*Double(w)/2), cy = Int((b[1]+b[3])*Double(h)/2)
+        let containers = frames.filter { $0[0]<cx && cx<$0[2] && $0[1]<cy && cy<$0[3] }
+        guard let f = containers.min(by: { ($0[2]-$0[0])*($0[3]-$0[1]) < ($1[2]-$1[0])*($1[3]-$1[1]) }) else { return line }
+        let margin = max(1,Int((b[3]-b[1])*Double(h)*0.25))
+        let left = max(f[0]+3,Int(b[0]*Double(w))-margin)
+        let top = max(f[1]+3,Int(b[1]*Double(h))-margin)
+        let bottom = min(f[3]-3,Int(b[3]*Double(h))+margin)
+        guard top<=bottom && left<f[2]-3 else { return line }
+        var ext = [w,h,0,0]
+        for y in top...bottom {
+            for x in left..<f[2]-3 where grey[y*w+x]<195 {
+                ext = [min(ext[0],x),min(ext[1],y),max(ext[2],x+1),max(ext[3],y+1)]
+            }
+        }
+        guard ext[2]>ext[0] else { return line }
+        return Line(text:line.text,bbox:[min(b[0],Double(ext[0])/Double(w)),min(b[1],Double(ext[1])/Double(h)),
+                                        max(b[2],Double(ext[2])/Double(w)),max(b[3],Double(ext[3])/Double(h))])
+    }
     return Scene(lines: lines, refinedLines: refined, frames: frames.map { [Double($0[0])/Double(w),Double($0[1])/Double(h),Double($0[2])/Double(w),Double($0[3])/Double(h)] }, links: links)
 }
 do {

@@ -75,21 +75,22 @@ def read_image(material, image, evidence_id, timeout):
 
 def direct_decision(row, pages, pack, policy, timeout):
     """Single-pass direct VLM control using the same unannotated inputs and rule text."""
-    source = pack/"01_规则包"
-    rule = json.loads((source/f"基础规则B001_{policy.version}.json").read_text())["rule_text"]
+    source = pack / "01_规则包"
+    rule = json.loads((source / f"基础规则B001_{policy.version}.json").read_text())["rule_text"]
     instruction = (
-        (source/"规则总则.md").read_text()+"\n"+rule+"\n"+(source/"规则口径补充说明.md").read_text()
-        +"\n按规则直接判断，仅输出JSON对象，键为label、applicability、reason_code、reason、evidence。"
+        (source / "规则总则.md").read_text() + "\n" + rule + "\n" + (source / "规则口径补充说明.md").read_text()
+        + "\n按规则直接判断，仅输出JSON对象，键为label、applicability、reason_code、reason、evidence。"
         "evidence为数组，各项含material_id、page_index、fact及可选的归一化xyxy bbox。逐字段转写。"
     )
-    content = [{"type":"text","text":json.dumps({"review_date":row["review_date"],"metadata":row["metadata"]},ensure_ascii=False)}]
-    for m,data,_ in pages:
-        content.extend([{"type":"text","text":json.dumps({k:m[k] for k in ("material_id","page_index","role")})},
-                        {"type":"image_url","image_url":{"url":PNG_PREFIX+base64.b64encode(data).decode()}}])
-    res=httpx.post(os.environ["VISION_BASE_URL"].rstrip("/")+"/chat/completions",timeout=timeout,
-                   headers={"Authorization":"Bearer "+os.environ["VISION_API_KEY"]},
-                   json={"model":os.environ["VISION_MODEL"],"response_format":{"type":"json_object"},
-                         "messages":[{"role":"system","content":instruction},{"role":"user","content":content}]})
+    content = [{"type": "text", "text": json.dumps(
+        {"review_date": row["review_date"], "metadata":row["metadata"]}, ensure_ascii=False)}]
+    for m, data, _ in pages:
+        content.extend([{"type": "text", "text": json.dumps({k: m[k] for k in ("material_id", "page_index", "role")})},
+                        {"type": "image_url", "image_url": {"url": PNG_PREFIX + base64.b64encode(data).decode()}}])
+    res = httpx.post(os.environ["VISION_BASE_URL"].rstrip("/") + "/chat/completions", timeout=timeout,
+                     headers={"Authorization": "Bearer " + os.environ["VISION_API_KEY"]},
+                     json={"model": os.environ["VISION_MODEL"], "response_format": {"type": "json_object"},
+                           "messages": [{"role": "system", "content": instruction}, {"role": "user", "content": content}]})
     res.raise_for_status()
-    obj=json.loads(res.json()["choices"][0]["message"]["content"])
-    return {k:obj[k] for k in ("label","applicability","reason_code","reason","evidence")}|{"execution_status":"completed"}
+    obj = json.loads(res.json()["choices"][0]["message"]["content"])
+    return {k: obj[k] for k in ("label", "applicability", "reason_code", "reason", "evidence")} | {"execution_status": "completed"}
