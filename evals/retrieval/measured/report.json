@@ -1,0 +1,81 @@
+{
+  "git_revision": "6df86eda4c13aee6cc4409926705838c28e7d760",
+  "questions_sha256": "a47d100dabaf1faa914c5505f57f567d4d828e7ebd2d7234acd33877ac50f5ee",
+  "query_count": 40,
+  "categories": {
+    "version": 4,
+    "paraphrase": 22,
+    "exact": 7,
+    "general": 7
+  },
+  "multi_gold_count": 14,
+  "collection": "audit_clauses_v2_81d6f2252492",
+  "embedding_mode": "local",
+  "model_profile": "Xenova/bge-small-zh-v1.5@75c43b069aac4d136ba6bc1122f995fedcfd2781:int8:cls:query-prefix",
+  "scopes": {
+    "3.0": {
+      "sha256": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
+      "passages": 36
+    },
+    "3.1": {
+      "sha256": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
+      "passages": 36
+    },
+    "knowledge": {
+      "sha256": "a8cdae1d743cee74f5da21ef22621fcd08e3ec1bf748e9560f255acf9d0961d2",
+      "passages": 89
+    }
+  },
+  "host": {
+    "system": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M2",
+    "logical_cpus": 8,
+    "ram_bytes": 8589934592,
+    "python": "3.12.14",
+    "packages": {
+      "qdrant-client": "1.20.0",
+      "numpy": "2.5.5",
+      "onnxruntime": "1.23.2",
+      "tokenizers": "0.22.1"
+    },
+    "qdrant": "1.16.2"
+  },
+  "quality": {
+    "bm25": {
+      "recall_at_4": 0.8791666666666667,
+      "mrr_at_4": 0.9395833333333334,
+      "wrong_version_hits": 0,
+      "wrong_scope_hits": 0
+    },
+    "dense": {
+      "recall_at_4": 0.8958333333333334,
+      "mrr_at_4": 0.9395833333333334,
+      "wrong_version_hits": 0,
+      "wrong_scope_hits": 0
+    },
+    "hybrid": {
+      "recall_at_4": 0.9,
+      "mrr_at_4": 0.95625,
+      "wrong_version_hits": 0,
+      "wrong_scope_hits": 0
+    }
+  },
+  "latency": {
+    "attempts": 800,
+    "successes": 800,
+    "failures": 0,
+    "warmup_queries": 40,
+    "rounds": 20,
+    "concurrency": 1,
+    "seed": 20261211,
+    "total": {
+      "p50_ms": 6.688542,
+      "p95_ms": 8.383958
+    },
+    "excluding_embedding": {
+      "p50_ms": 2.866793,
+      "p95_ms": 3.949041
+    }
+  }
+}

@@ -1,0 +1,1820 @@
+[
+  {
+    "id": "q01",
+    "scope": "3.0",
+    "gold": [
+      "B001.2"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "B001.2",
+          "B001.scope",
+          "B001.1",
+          "B001.3"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "B001.2",
+          "B001.1",
+          "B001.scope",
+          "B001.3"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "B001.2",
+          "B001.1",
+          "B001.scope",
+          "B001.3"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q02",
+    "scope": "3.1",
+    "gold": [
+      "B001.2"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "B001.2",
+          "B001.scope",
+          "B001.1",
+          "B001.3"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "B001.2",
+          "B001.1",
+          "B001.scope",
+          "B001.3"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "B001.2",
+          "B001.1",
+          "B001.scope",
+          "B001.3"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q03",
+    "scope": "3.0",
+    "gold": [
+      "B001.2"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "B001.2",
+          "B001.scope",
+          "Supplement.note9",
+          "Supplement.note3"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "B001.2",
+          "B001.scope",
+          "Supplement.材料范围",
+          "Supplement.note2"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "B001.2",
+          "B001.scope",
+          "Supplement.note9",
+          "Supplement.材料范围"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q04",
+    "scope": "3.1",
+    "gold": [
+      "B001.2"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "B001.2",
+          "B001.scope",
+          "Supplement.note9",
+          "Supplement.note3"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "B001.2",
+          "Supplement.材料范围",
+          "B001.scope",
+          "Supplement.note2"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "B001.2",
+          "B001.scope",
+          "Supplement.材料范围",
+          "Supplement.note9"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q05",
+    "scope": "3.1",
+    "gold": [
+      "B001.scope",
+      "General.1",
+      "Supplement.申报条件"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "B001.scope",
+          "General.1",
+          "B001.2",
+          "Supplement.note7"
+        ],
+        "recall_at_4": 0.6666666666666666,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "B001.scope",
+          "Supplement.note7",
+          "Supplement.note9",
+          "Supplement.申报条件"
+        ],
+        "recall_at_4": 0.6666666666666666,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "B001.scope",
+          "Supplement.note7",
+          "General.1",
+          "B001.2"
+        ],
+        "recall_at_4": 0.6666666666666666,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q06",
+    "scope": "3.0",
+    "gold": [
+      "B001.1"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "B001.1",
+          "General.3",
+          "B001.3",
+          "B001.5"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "B001.1",
+          "Supplement.note9",
+          "B001.3",
+          "Supplement.note6"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "B001.1",
+          "Supplement.note9",
+          "B001.3",
+          "General.3"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q07",
+    "scope": "3.1",
+    "gold": [
+      "B001.3"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "B001.3",
+          "B001.scope",
+          "B001.6",
+          "Supplement.note7"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "B001.3",
+          "B001.scope",
+          "General.1",
+          "Supplement.内部建议"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "B001.3",
+          "B001.scope",
+          "General.1",
+          "B001.6"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q08",
+    "scope": "3.1",
+    "gold": [
+      "B001.4",
+      "General.3"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "B001.4",
+          "B001.5",
+          "Supplement.note2",
+          "General.1"
+        ],
+        "recall_at_4": 0.5,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "B001.4",
+          "B001.3",
+          "Supplement.未提交",
+          "B001.5"
+        ],
+        "recall_at_4": 0.5,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "B001.4",
+          "B001.5",
+          "B001.3",
+          "Supplement.note2"
+        ],
+        "recall_at_4": 0.5,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q09",
+    "scope": "3.0",
+    "gold": [
+      "B001.5",
+      "B001.6",
+      "General.2"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "B001.5",
+          "Supplement.note2",
+          "Supplement.note7",
+          "Supplement.note10"
+        ],
+        "recall_at_4": 0.3333333333333333,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "B001.5",
+          "Supplement.note2",
+          "B001.3",
+          "Supplement.note9"
+        ],
+        "recall_at_4": 0.3333333333333333,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "B001.5",
+          "Supplement.note2",
+          "B001.3",
+          "B001.4"
+        ],
+        "recall_at_4": 0.3333333333333333,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q10",
+    "scope": "3.1",
+    "gold": [
+      "B001.5",
+      "Supplement.note10"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "Supplement.note10",
+          "B001.2",
+          "B001.5",
+          "Supplement.note2"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "Supplement.note10",
+          "B001.5",
+          "B001.2",
+          "Supplement.note8"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "Supplement.note10",
+          "B001.5",
+          "B001.2",
+          "Supplement.note2"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q11",
+    "scope": "3.0",
+    "gold": [
+      "Supplement.不可读与缺失",
+      "General.2"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "Supplement.note8",
+          "B001.2",
+          "Supplement.不可读与缺失",
+          "General.4"
+        ],
+        "recall_at_4": 0.5,
+        "mrr_at_4": 0.3333333333333333,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "Supplement.不可读与缺失",
+          "Supplement.note10",
+          "Supplement.补充视图",
+          "B001.2"
+        ],
+        "recall_at_4": 0.5,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "Supplement.不可读与缺失",
+          "Supplement.note8",
+          "B001.2",
+          "Supplement.note10"
+        ],
+        "recall_at_4": 0.5,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q12",
+    "scope": "3.1",
+    "gold": [
+      "General.2",
+      "Supplement.下载失败"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "General.2",
+          "Supplement.类型无法确认",
+          "Supplement.下载失败",
+          "B001.4"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "Supplement.类型无法确认",
+          "Supplement.下载失败",
+          "General.2",
+          "Supplement.材料范围"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 0.5,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "Supplement.类型无法确认",
+          "General.2",
+          "Supplement.下载失败",
+          "B001.4"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 0.5,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q13",
+    "scope": "3.0",
+    "gold": [
+      "General.3",
+      "Supplement.文本比较"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "General.3",
+          "B001.1",
+          "Supplement.文本比较",
+          "Supplement.note9"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "B001.1",
+          "Supplement.文本比较",
+          "Supplement.note2",
+          "General.3"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 0.5,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "B001.1",
+          "General.3",
+          "Supplement.文本比较",
+          "Supplement.note2"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 0.5,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q14",
+    "scope": "3.1",
+    "gold": [
+      "General.5"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "General.5",
+          "Supplement.note8",
+          "General.0",
+          "Supplement.note3"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "Supplement.note1",
+          "Supplement.多项要求",
+          "General.5",
+          "Supplement.未提交"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 0.3333333333333333,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "General.5",
+          "Supplement.note1",
+          "Supplement.多项要求",
+          "General.0"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q15",
+    "scope": "3.1",
+    "gold": [
+      "General.4"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "Supplement.note6",
+          "Supplement.类型无法确认",
+          "B001.6",
+          "General.4"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 0.25,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "General.4",
+          "Supplement.note10",
+          "Supplement.note4",
+          "Supplement.note6"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "General.4",
+          "Supplement.note6",
+          "Supplement.类型无法确认",
+          "Supplement.note10"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q16",
+    "scope": "3.0",
+    "gold": [
+      "General.4",
+      "Supplement.内部建议"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "B001.scope",
+          "B001.5",
+          "B001.3",
+          "B001.2"
+        ],
+        "recall_at_4": 0.0,
+        "mrr_at_4": 0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "Supplement.note5",
+          "Supplement.材料范围",
+          "B001.6",
+          "General.4"
+        ],
+        "recall_at_4": 0.5,
+        "mrr_at_4": 0.25,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "Supplement.note5",
+          "B001.scope",
+          "B001.5",
+          "General.4"
+        ],
+        "recall_at_4": 0.5,
+        "mrr_at_4": 0.25,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q17",
+    "scope": "knowledge",
+    "gold": [
+      "R001",
+      "Supplement.note5"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R001",
+          "Supplement.note5",
+          "R059",
+          "R029"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "Supplement.note5",
+          "R001",
+          "R002",
+          "R019"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "Supplement.note5",
+          "R001",
+          "R019",
+          "R002"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q18",
+    "scope": "knowledge",
+    "gold": [
+      "R002"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R002",
+          "R004",
+          "R029",
+          "Supplement.note10"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R002",
+          "R053",
+          "Supplement.note10",
+          "Supplement.补充视图"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R002",
+          "Supplement.note10",
+          "R053",
+          "R004"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q19",
+    "scope": "knowledge",
+    "gold": [
+      "R003",
+      "Supplement.note4"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "Supplement.note4",
+          "R003",
+          "R002",
+          "R043"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R003",
+          "Supplement.note4",
+          "R043",
+          "Supplement.不可读与缺失"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R003",
+          "Supplement.note4",
+          "R043",
+          "Supplement.不可读与缺失"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q20",
+    "scope": "knowledge",
+    "gold": [
+      "R005",
+      "Supplement.note9",
+      "Supplement.note7"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R005",
+          "R021",
+          "Supplement.note10",
+          "Supplement.note2"
+        ],
+        "recall_at_4": 0.3333333333333333,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R005",
+          "Supplement.note10",
+          "Supplement.note7",
+          "Supplement.note8"
+        ],
+        "recall_at_4": 0.6666666666666666,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R005",
+          "Supplement.note10",
+          "Supplement.note7",
+          "R021"
+        ],
+        "recall_at_4": 0.6666666666666666,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q21",
+    "scope": "knowledge",
+    "gold": [
+      "R006"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R006",
+          "R020",
+          "R009",
+          "R053"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R006",
+          "R053",
+          "Supplement.补充视图",
+          "General.4"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R006",
+          "R053",
+          "R020",
+          "General.4"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q22",
+    "scope": "knowledge",
+    "gold": [
+      "R009"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R009",
+          "Supplement.note9",
+          "General.1",
+          "Supplement.note10"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R009",
+          "Supplement.note9",
+          "R020",
+          "Supplement.固定文案"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R009",
+          "Supplement.note9",
+          "R020",
+          "Supplement.note10"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q23",
+    "scope": "knowledge",
+    "gold": [
+      "R010"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R010",
+          "R052",
+          "Supplement.note2",
+          "R019"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R010",
+          "R007",
+          "R019",
+          "Supplement.note5"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R010",
+          "R007",
+          "R019",
+          "R052"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q24",
+    "scope": "knowledge",
+    "gold": [
+      "R013"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R013",
+          "R036",
+          "R016",
+          "R014"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R013",
+          "R051",
+          "R031",
+          "R040"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R013",
+          "R051",
+          "R036",
+          "R031"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q25",
+    "scope": "knowledge",
+    "gold": [
+      "R016"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R016",
+          "R043",
+          "Supplement.note7",
+          "Supplement.note8"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R016",
+          "Supplement.未提交",
+          "Supplement.note9",
+          "R054"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R016",
+          "R043",
+          "Supplement.note7",
+          "Supplement.未提交"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q26",
+    "scope": "knowledge",
+    "gold": [
+      "R021",
+      "Supplement.note10"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "Supplement.note10",
+          "R021",
+          "Supplement.note2",
+          "R022"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "Supplement.note10",
+          "R053",
+          "Supplement.材料范围",
+          "Supplement.note9"
+        ],
+        "recall_at_4": 0.5,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "Supplement.note10",
+          "R021",
+          "R053",
+          "Supplement.note2"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q27",
+    "scope": "knowledge",
+    "gold": [
+      "R023"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R023",
+          "Supplement.文本比较",
+          "Supplement.note10",
+          "R021"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R023",
+          "R025",
+          "Supplement.note9",
+          "Supplement.材料范围"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R023",
+          "R025",
+          "Supplement.note10",
+          "Supplement.文本比较"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q28",
+    "scope": "knowledge",
+    "gold": [
+      "R027"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R027",
+          "R024",
+          "R026",
+          "R030"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R027",
+          "R024",
+          "R025",
+          "R030"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R027",
+          "R024",
+          "R030",
+          "R025"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q29",
+    "scope": "knowledge",
+    "gold": [
+      "R030"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R030",
+          "R024",
+          "Supplement.note8",
+          "Supplement.类型无法确认"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R030",
+          "R053",
+          "Supplement.note8",
+          "Supplement.note2"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R030",
+          "Supplement.note8",
+          "R024",
+          "R053"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q30",
+    "scope": "knowledge",
+    "gold": [
+      "R031"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R031",
+          "R040",
+          "R032",
+          "General.6"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R031",
+          "R013",
+          "R018",
+          "R040"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R031",
+          "R040",
+          "R013",
+          "R032"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q31",
+    "scope": "knowledge",
+    "gold": [
+      "R032"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R032",
+          "General.5",
+          "R035",
+          "General.3"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R032",
+          "R031",
+          "Supplement.note10",
+          "R056"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R032",
+          "R031",
+          "General.5",
+          "Supplement.note10"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q32",
+    "scope": "knowledge",
+    "gold": [
+      "R035"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R035",
+          "R018",
+          "R053",
+          "R010"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R035",
+          "R018",
+          "R032",
+          "R053"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R035",
+          "R018",
+          "R053",
+          "R032"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q33",
+    "scope": "knowledge",
+    "gold": [
+      "R037"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R037",
+          "R039",
+          "R041",
+          "R051"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R037",
+          "Supplement.材料范围",
+          "Supplement.note9",
+          "R039"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R037",
+          "R039",
+          "Supplement.材料范围",
+          "R041"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q34",
+    "scope": "knowledge",
+    "gold": [
+      "R041"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R041",
+          "General.3",
+          "R040",
+          "R015"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R041",
+          "R038",
+          "Supplement.note2",
+          "R040"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R041",
+          "R040",
+          "General.3",
+          "R038"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q35",
+    "scope": "knowledge",
+    "gold": [
+      "R048"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R048",
+          "R044",
+          "R058",
+          "R042"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R048",
+          "R044",
+          "R017",
+          "R046"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R048",
+          "R044",
+          "R046",
+          "R042"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q36",
+    "scope": "knowledge",
+    "gold": [
+      "R049"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R049",
+          "R043",
+          "R052",
+          "R054"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R049",
+          "R057",
+          "R053",
+          "R050"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R049",
+          "R043",
+          "R057",
+          "R053"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q37",
+    "scope": "knowledge",
+    "gold": [
+      "R050"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R050",
+          "R008",
+          "Supplement.note5",
+          "R003"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R050",
+          "R045",
+          "R008",
+          "R007"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R050",
+          "R008",
+          "R045",
+          "Supplement.note5"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q38",
+    "scope": "knowledge",
+    "gold": [
+      "R054"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R054",
+          "Supplement.note2",
+          "Supplement.note10",
+          "Supplement.note9"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R054",
+          "Supplement.note2",
+          "Supplement.note9",
+          "R057"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R054",
+          "Supplement.note2",
+          "Supplement.note9",
+          "Supplement.note10"
+        ],
+        "recall_at_4": 1.0,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q39",
+    "scope": "knowledge",
+    "gold": [
+      "R059",
+      "General.5"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R059",
+          "R060",
+          "Supplement.note1",
+          "Supplement.note7"
+        ],
+        "recall_at_4": 0.5,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R059",
+          "R060",
+          "R029",
+          "Supplement.未提交"
+        ],
+        "recall_at_4": 0.5,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R059",
+          "R060",
+          "R025",
+          "Supplement.note7"
+        ],
+        "recall_at_4": 0.5,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  },
+  {
+    "id": "q40",
+    "scope": "knowledge",
+    "gold": [
+      "R060",
+      "General.5",
+      "Supplement.note2"
+    ],
+    "methods": {
+      "bm25": {
+        "ranked": [
+          "R060",
+          "R051",
+          "R030",
+          "R031"
+        ],
+        "recall_at_4": 0.3333333333333333,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "ranked": [
+          "R060",
+          "R030",
+          "R040",
+          "Supplement.note2"
+        ],
+        "recall_at_4": 0.6666666666666666,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "ranked": [
+          "R060",
+          "R030",
+          "R051",
+          "R040"
+        ],
+        "recall_at_4": 0.3333333333333333,
+        "mrr_at_4": 1.0,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  }
+]

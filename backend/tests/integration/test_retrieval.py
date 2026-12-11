@@ -18,3 +18,15 @@ def test_hybrid_retrieval_stays_in_frozen_version(version, threshold):
     assert {entry["rule_version"] for entry in results} == {version}
     carrier = next(entry for entry in results if entry["clause_id"] == "B001.2")
     assert f"{threshold} 毫米" in carrier["text"]
+
+
+def test_advanced_corpus_is_knowledge_only():
+    from app.retrieval.corpus import knowledge_snapshot
+    from app.retrieval.search import search_knowledge
+
+    rule_dir = Path(os.environ["AUDIT_TEST_BUNDLE"]) / "01_规则包"
+    sha = knowledge_snapshot(rule_dir)
+    rows = search_knowledge(sha, "R060 较小的练习盒未定义尺寸阈值", 4)
+    assert any(row["clause_id"] == "R060" for row in rows)
+    assert all(row["knowledge_sha256"] == sha and row["corpus"] == "knowledge" for row in rows)
+    assert not search_rules(sha, "R060", 4)
