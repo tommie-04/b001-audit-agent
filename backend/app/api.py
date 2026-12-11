@@ -56,7 +56,9 @@ def read_run(run_id):
 
 @app.get("/health")
 def health():
-    return {"model_mode": os.environ.get("AUDIT_MODEL_MODE", "scripted")}
+    mode = os.environ.get("AUDIT_MODEL_MODE", "scripted")
+    return {"model_mode": mode, "vision_mode": os.getenv("AUDIT_VISION_MODE") or mode,
+            "embedding_mode": os.getenv("AUDIT_EMBEDDING_MODE") or mode}
 
 
 @app.post("/api/cases", status_code=201)

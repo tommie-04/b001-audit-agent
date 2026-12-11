@@ -15,7 +15,10 @@ export PYTHONPATH=backend
 python=backend/.venv/bin/python
 
 if [[ "$AUDIT_MODEL_MODE" == "live" ]]; then
-  for key in PI_MODEL PI_API_KEY VISION_MODEL VISION_BASE_URL VISION_API_KEY EMBEDDING_MODEL EMBEDDING_BASE_URL EMBEDDING_API_KEY; do
+  required=(PI_MODEL PI_API_KEY)
+  if [[ "${AUDIT_VISION_MODE:-live}" == "live" ]]; then required+=(VISION_MODEL VISION_BASE_URL VISION_API_KEY); fi
+  if [[ "${AUDIT_EMBEDDING_MODE:-live}" == "live" ]]; then required+=(EMBEDDING_MODEL EMBEDDING_BASE_URL EMBEDDING_API_KEY); fi
+  for key in "${required[@]}"; do
     if [[ -z "${!key:-}" ]]; then echo "Missing configuration: $key" >&2; exit 2; fi
   done
 fi
