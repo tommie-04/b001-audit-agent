@@ -103,4 +103,58 @@ def test_split_labels_do_not_count_as_one(audit_fixture):
     task, facts, evidence, policy = audit_fixture(90, "3.0")
     facts[2] = facts[2].model_copy(update={"subject_id": "a-second-label"})
     result = evaluate_b001(task, facts, evidence, policy)
-    assert (result.execution_status, result.label, result.error_code) == ("error", None, "pilot_scope_unsupported")
+    assert (result.execution_status, result.label) == ("completed", "ambiguous")
+
+
+def test_active_label_conflict_beats_mismatch_and_unknown(audit_fixture):
+    task, facts, evidence, policy = audit_fixture(150, "3.1")
+    other = Fact(kind="label_number",subject_id="label-2",value="QLAB-111111",state="known",evidence_ids=("e-pack",))
+    result = evaluate_b001(task,[*facts,other],evidence,policy)
+    assert (result.label,result.reason_code)==("ambiguous","active_label_number_conflict")
+
+
+def test_void_status_is_per_subject(audit_fixture):
+    task, facts, evidence, policy = audit_fixture(79,"3.1")
+    old = Fact(kind="label_number",subject_id="old",value="QLAB-111111",state="known",evidence_ids=("e-pack",))
+    stamp = Fact(kind="label_void",subject_id="old",value=True,state="known",evidence_ids=("e-pack",))
+    assert evaluate_b001(task,[*facts,old,stamp],evidence,policy).label=="pass"
+    stamp = stamp.model_copy(update={"subject_id":"tag-1"})
+    assert evaluate_b001(task,[*facts,stamp],evidence,policy).reason_code=="only_void_material"
+
+
+def test_same_number_certificates_with_different_dates(audit_fixture):
+    task,facts,evidence,policy=audit_fixture(150,"3.1")
+    extra=[f.model_copy(update={"subject_id":"old-cert"}) for f in facts[4:]]
+    extra[-1]=extra[-1].model_copy(update={"value":"2028-07-12"})
+    assert evaluate_b001(task,facts+extra,evidence,policy).reason_code=="certificate_validity_conflict"
+    stamp=Fact(kind="certificate_void",subject_id="old-cert",value=True,state="known",evidence_ids=("e-cert",))
+    assert evaluate_b001(task,[*facts,*extra,stamp],evidence,policy).reason_code=="carrier_not_allowed"
+
+
+def test_definite_failure_wins_over_unreadable(audit_fixture):
+    task,facts,evidence,policy=audit_fixture(79,"3.1")
+    facts[2]=Fact(kind="label_model",subject_id="tag-1",state="unreadable",evidence_ids=("e-pack",))
+    facts[4]=facts[4].model_copy(update={"value":"QLAB-999999"})
+    assert evaluate_b001(task,facts,evidence,policy).reason_code=="certificate_number_mismatch"
+
+
+def test_missing_material_and_supplemental_roles(audit_fixture):
+    task,facts,evidence,policy=audit_fixture(79,"3.1")
+    task=task.model_copy(update={"materials":task.materials[:1]})
+    assert evaluate_b001(task,facts[:4],evidence[:1],policy).reason_code=="required_material_missing"
+
+
+def test_lone_tag_cannot_establish_connection(audit_fixture):
+    task,facts,evidence,policy=audit_fixture(79,"3.1")
+    tag = task.materials[0].model_copy(update={"role":"tag_photos"})
+    task=task.model_copy(update={"materials":(tag,task.materials[1])})
+    facts[1]=Fact(kind="tag_connected",subject_id="tag-1",state="unreadable",evidence_ids=("e-pack",))
+    assert evaluate_b001(task,facts,evidence,policy).label=="ambiguous"
+
+
+def test_scope_and_unknown_processing(audit_fixture):
+    task,facts,evidence,policy=audit_fixture(79,"3.0")
+    decl=task.declaration.model_copy(update={"power_mode":None})
+    assert evaluate_b001(task.model_copy(update={"declaration":decl}),facts,evidence,policy).applicability=="unknown"
+    decl=decl.model_copy(update={"category":"其他"})
+    assert evaluate_b001(task.model_copy(update={"declaration":decl}),facts,evidence,policy).applicability=="not_applicable"
