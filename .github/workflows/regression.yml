@@ -1,0 +1,25 @@
+name: Audit regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  contracts-and-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --project backend --locked --python 3.12
+      - run: backend/.venv/bin/pytest backend/tests/unit evals/tests -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: services/pi-runtime/package-lock.json
+      - run: npm ci && npm test
+        working-directory: services/pi-runtime

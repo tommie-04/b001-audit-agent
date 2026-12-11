@@ -157,7 +157,7 @@ def run(rule_dir, output, seed):
     for name, value in (("report.json", report), ("rankings.json", rankings)):
         (output/name).write_text(json.dumps(value, ensure_ascii=False, indent=2)+"\n")
     with (output/"latency.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(samples[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(samples[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(samples)
     print(json.dumps(report, ensure_ascii=False, indent=2))
