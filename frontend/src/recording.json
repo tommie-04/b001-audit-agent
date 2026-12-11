@@ -1,0 +1,375 @@
+{
+  "case_id": "13873fa4559e4c93b2d007fa1dc60731",
+  "runs": {
+    "3.0": {
+      "run_id": "03c7e61610ac42919f96c3d9a9b26dc7",
+      "case_id": "13873fa4559e4c93b2d007fa1dc60731",
+      "state": "completed",
+      "result": {
+        "label": "pass",
+        "reason": "标签载体符合 B001 3.0 的 100 mm 阈值要求，型号、编号和证明有效期已核验。",
+        "run_id": "03c7e61610ac42919f96c3d9a9b26dc7",
+        "rule_id": "B001",
+        "trace_id": "03c7e61610ac42919f96c3d9a9b26dc7",
+        "clause_ids": [
+          "B001.1",
+          "B001.2",
+          "B001.3",
+          "B001.4"
+        ],
+        "error_code": null,
+        "reason_code": "all_checks_satisfied",
+        "evidence_ids": [
+          "4d61bbc8ae6743e8a53e42cfe46e45c3",
+          "d41ae26ff8664b2b90c3f4a525b1dda6"
+        ],
+        "rule_version": "3.0",
+        "applicability": "applicable",
+        "policy_sha256": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
+        "execution_status": "completed"
+      },
+      "evidence": [
+        {
+          "evidence_id": "4d61bbc8ae6743e8a53e42cfe46e45c3",
+          "run_id": "03c7e61610ac42919f96c3d9a9b26dc7",
+          "material_id": "m6f83f5ef9962ad129b652d20409e8bd2",
+          "page_index": 1,
+          "bbox": [
+            0.38,
+            0.28,
+            0.92,
+            0.45
+          ],
+          "observation": "独立附签可见在连接线右端，连接线左端与包装相接。附签上有型号和材料编号。"
+        },
+        {
+          "evidence_id": "d41ae26ff8664b2b90c3f4a525b1dda6",
+          "run_id": "03c7e61610ac42919f96c3d9a9b26dc7",
+          "material_id": "mea46a9b7bc28c8286695db47316bd69a",
+          "page_index": 1,
+          "bbox": [
+            0.07,
+            0.2,
+            0.8,
+            0.52
+          ],
+          "observation": "证明文件显示材料编号、覆盖型号和有效起止日。"
+        }
+      ]
+    },
+    "3.1": {
+      "run_id": "21718c69247d4b4a92437cf0ce93318b",
+      "case_id": "13873fa4559e4c93b2d007fa1dc60731",
+      "state": "completed",
+      "result": {
+        "label": "reject",
+        "reason": "申报最长边 90 mm 达到 B001 3.1 的 80 mm 阈值，须使用外包装标签。",
+        "run_id": "21718c69247d4b4a92437cf0ce93318b",
+        "rule_id": "B001",
+        "trace_id": "21718c69247d4b4a92437cf0ce93318b",
+        "clause_ids": [
+          "B001.2"
+        ],
+        "error_code": null,
+        "reason_code": "carrier_not_allowed",
+        "evidence_ids": [
+          "f19ea59806a74629831a895e53954ae7"
+        ],
+        "rule_version": "3.1",
+        "applicability": "applicable",
+        "policy_sha256": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
+        "execution_status": "completed"
+      },
+      "evidence": [
+        {
+          "evidence_id": "f19ea59806a74629831a895e53954ae7",
+          "run_id": "21718c69247d4b4a92437cf0ce93318b",
+          "material_id": "m6f83f5ef9962ad129b652d20409e8bd2",
+          "page_index": 1,
+          "bbox": [
+            0.38,
+            0.28,
+            0.92,
+            0.45
+          ],
+          "observation": "独立附签可见在连接线右端，连接线左端与包装相接。附签上有型号和材料编号。"
+        },
+        {
+          "evidence_id": "62f3819265b04dba8411a80556400894",
+          "run_id": "21718c69247d4b4a92437cf0ce93318b",
+          "material_id": "mea46a9b7bc28c8286695db47316bd69a",
+          "page_index": 1,
+          "bbox": [
+            0.07,
+            0.2,
+            0.8,
+            0.52
+          ],
+          "observation": "证明文件显示材料编号、覆盖型号和有效起止日。"
+        }
+      ]
+    }
+  },
+  "events": {
+    "3.0": [
+      {
+        "id": 1,
+        "event": "queued",
+        "data": {
+          "rule_version": "3.0",
+          "policy_sha256": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478"
+        }
+      },
+      {
+        "id": 2,
+        "event": "attempt_started",
+        "data": {
+          "stage": "collecting",
+          "attempt": 1
+        }
+      },
+      {
+        "id": 3,
+        "event": "tool_started",
+        "data": {
+          "tool": "search_rules",
+          "call_id": "lookup-carrier"
+        }
+      },
+      {
+        "id": 4,
+        "event": "tool_finished",
+        "data": {
+          "ok": true,
+          "tool": "search_rules",
+          "call_id": "lookup-carrier",
+          "clause_refs": [
+            {
+              "clause_id": "B001.2",
+              "rule_version": "3.0",
+              "source_sha256": "ec0e1cc96f396c13eae2e114114095e4549c5baf12e1162dc96d4afe64b5c8c4"
+            },
+            {
+              "clause_id": "B001.scope",
+              "rule_version": "3.0",
+              "source_sha256": "ec0e1cc96f396c13eae2e114114095e4549c5baf12e1162dc96d4afe64b5c8c4"
+            },
+            {
+              "clause_id": "B001.5",
+              "rule_version": "3.0",
+              "source_sha256": "ec0e1cc96f396c13eae2e114114095e4549c5baf12e1162dc96d4afe64b5c8c4"
+            },
+            {
+              "clause_id": "规则总则.md:6",
+              "rule_version": "3.0",
+              "source_sha256": "2068ae055d2dd745e05de8bf41975babe59612c2dbd7e95d4bf9d4dbd94a86f1"
+            }
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "event": "tool_started",
+        "data": {
+          "tool": "list_materials",
+          "call_id": "list-pages"
+        }
+      },
+      {
+        "id": 6,
+        "event": "tool_finished",
+        "data": {
+          "ok": true,
+          "tool": "list_materials",
+          "call_id": "list-pages"
+        }
+      },
+      {
+        "id": 7,
+        "event": "tool_started",
+        "data": {
+          "tool": "inspect_material",
+          "call_id": "read-page-0"
+        }
+      },
+      {
+        "id": 8,
+        "event": "tool_finished",
+        "data": {
+          "ok": true,
+          "tool": "inspect_material",
+          "call_id": "read-page-0",
+          "evidence_id": "4d61bbc8ae6743e8a53e42cfe46e45c3"
+        }
+      },
+      {
+        "id": 9,
+        "event": "tool_started",
+        "data": {
+          "tool": "inspect_material",
+          "call_id": "read-page-1"
+        }
+      },
+      {
+        "id": 10,
+        "event": "tool_finished",
+        "data": {
+          "ok": true,
+          "tool": "inspect_material",
+          "call_id": "read-page-1",
+          "evidence_id": "d41ae26ff8664b2b90c3f4a525b1dda6"
+        }
+      },
+      {
+        "id": 11,
+        "event": "evidence_ready",
+        "data": {
+          "evidence_ids": [
+            "4d61bbc8ae6743e8a53e42cfe46e45c3",
+            "d41ae26ff8664b2b90c3f4a525b1dda6"
+          ]
+        }
+      },
+      {
+        "id": 12,
+        "event": "completed",
+        "data": {
+          "label": "pass",
+          "reason_code": "all_checks_satisfied"
+        }
+      }
+    ],
+    "3.1": [
+      {
+        "id": 1,
+        "event": "queued",
+        "data": {
+          "rule_version": "3.1",
+          "policy_sha256": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7"
+        }
+      },
+      {
+        "id": 2,
+        "event": "attempt_started",
+        "data": {
+          "stage": "collecting",
+          "attempt": 1
+        }
+      },
+      {
+        "id": 3,
+        "event": "tool_started",
+        "data": {
+          "tool": "search_rules",
+          "call_id": "lookup-carrier"
+        }
+      },
+      {
+        "id": 4,
+        "event": "tool_finished",
+        "data": {
+          "ok": true,
+          "tool": "search_rules",
+          "call_id": "lookup-carrier",
+          "clause_refs": [
+            {
+              "clause_id": "B001.2",
+              "rule_version": "3.1",
+              "source_sha256": "a6fefafe56d16b45e9df499b3082826fd8df35453f17142960dbbc34e35ec5ab"
+            },
+            {
+              "clause_id": "B001.scope",
+              "rule_version": "3.1",
+              "source_sha256": "a6fefafe56d16b45e9df499b3082826fd8df35453f17142960dbbc34e35ec5ab"
+            },
+            {
+              "clause_id": "B001.5",
+              "rule_version": "3.1",
+              "source_sha256": "a6fefafe56d16b45e9df499b3082826fd8df35453f17142960dbbc34e35ec5ab"
+            },
+            {
+              "clause_id": "规则口径补充说明.md:0",
+              "rule_version": "3.1",
+              "source_sha256": "9827b79b0bfd600b2b9f086ab541cdc58bc89de6226b3befe3bb1d156d3bf7df"
+            }
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "event": "tool_started",
+        "data": {
+          "tool": "list_materials",
+          "call_id": "list-pages"
+        }
+      },
+      {
+        "id": 6,
+        "event": "tool_finished",
+        "data": {
+          "ok": true,
+          "tool": "list_materials",
+          "call_id": "list-pages"
+        }
+      },
+      {
+        "id": 7,
+        "event": "tool_started",
+        "data": {
+          "tool": "inspect_material",
+          "call_id": "read-page-0"
+        }
+      },
+      {
+        "id": 8,
+        "event": "tool_finished",
+        "data": {
+          "ok": true,
+          "tool": "inspect_material",
+          "call_id": "read-page-0",
+          "evidence_id": "f19ea59806a74629831a895e53954ae7"
+        }
+      },
+      {
+        "id": 9,
+        "event": "tool_started",
+        "data": {
+          "tool": "inspect_material",
+          "call_id": "read-page-1"
+        }
+      },
+      {
+        "id": 10,
+        "event": "tool_finished",
+        "data": {
+          "ok": true,
+          "tool": "inspect_material",
+          "call_id": "read-page-1",
+          "evidence_id": "62f3819265b04dba8411a80556400894"
+        }
+      },
+      {
+        "id": 11,
+        "event": "evidence_ready",
+        "data": {
+          "evidence_ids": [
+            "f19ea59806a74629831a895e53954ae7",
+            "62f3819265b04dba8411a80556400894"
+          ]
+        }
+      },
+      {
+        "id": 12,
+        "event": "completed",
+        "data": {
+          "label": "reject",
+          "reason_code": "carrier_not_allowed"
+        }
+      }
+    ]
+  },
+  "material_sha256s": [
+    "3a3e9eb4bc4a2a10981b23799d4ca30110bb74ae604fcf118f3a25833b8fa68d",
+    "7cd2a74f3c93a9e8ae23c9ca74013cbb673a2f2dc291327cc8d1a34a0e6091cf"
+  ]
+}
