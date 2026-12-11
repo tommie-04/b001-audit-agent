@@ -34,7 +34,7 @@ def model_mode():
 
 def collection_name():
     profile = "scripted" if model_mode() == "scripted" else os.environ["EMBEDDING_MODEL"]
-    return f"audit_b001_{hashlib.sha256(profile.encode()).hexdigest()[:12]}"
+    return f"audit_clauses_v2_{hashlib.sha256(profile.encode()).hexdigest()[:12]}"
 
 
 @lru_cache
@@ -65,9 +65,18 @@ def embed(texts):
 
 
 def search_rules(policy_sha256, query, limit=4):
-    scope = models.Filter(must=[models.FieldCondition(
-        key="policy_sha256", match=models.MatchValue(value=policy_sha256),
-    )])
+    return _search("audit", "policy_sha256", policy_sha256, query, limit)
+
+
+def search_knowledge(knowledge_sha256, query, limit=4):
+    return _search("knowledge", "knowledge_sha256", knowledge_sha256, query, limit)
+
+
+def _search(corpus, scope_key, snapshot, query, limit):
+    scope = models.Filter(must=[
+        models.FieldCondition(key="corpus", match=models.MatchValue(value=corpus)),
+        models.FieldCondition(key=scope_key, match=models.MatchValue(value=snapshot)),
+    ])
     index = collection_name()
     dense = models.Prefetch(query=embed([query])[0], using="dense", filter=scope, limit=20)
     ids = sorted({token_id(term) for term in tokens(query)})
