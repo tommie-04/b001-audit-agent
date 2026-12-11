@@ -5,6 +5,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { Type } from "typebox";
 
+import { callLimit, errorCode } from "./budget.ts";
 import { EvidenceMemory } from "./memory.ts";
 import { scriptedProvider } from "./scripted.ts";
 
@@ -40,6 +41,10 @@ export async function collect(context: Context, token: string, emit: (event: Run
   const mcp = new Client({ name: "b001-pi", version: "0.1.0" });
   const evidence = new Map<string, string>();
   const toolDetails = new Map<string, object>();
+  const started = new Map<string, number>();
+  const callErrors = new Map<string, string>();
+  const required = new Set(["search_rules", "list_materials"]);
+  const budget = callLimit(context.materials.length);
   let calls = 0;
   let failureCode = "collection_incomplete";
 
@@ -48,7 +53,7 @@ export async function collect(context: Context, token: string, emit: (event: Run
       name, label: name, description, parameters,
       execute: async (toolCallId, args, operationSignal) => {
         if (signal.aborted) throw new Error("tool_timeout");
-        if (++calls > 8) throw new Error("tool_budget");
+        if (++calls > budget) throw new Error("tool_budget");
         const inspect = name === "inspect_material";
         const key = inspect ? JSON.stringify([args.material_id, args.page_index]) : null;
         if (key && evidence.has(key)) {
@@ -58,10 +63,15 @@ export async function collect(context: Context, token: string, emit: (event: Run
           { name, arguments: inspect ? { ...args, tool_call_id: toolCallId } : args },
           undefined,
           { signal: operationSignal ? AbortSignal.any([signal, operationSignal]) : signal, timeout: 30_000 },
-        );
+        ).catch((error: unknown) => {
+          failureCode = errorCode(error, signal);
+          callErrors.set(toolCallId, failureCode);
+          throw new Error(failureCode);
+        });
         if (response.isError) {
           const details = JSON.stringify(response.content);
           failureCode = knownToolErrors.find((code) => details.includes(code)) ?? "mcp_tool_failed";
+          callErrors.set(toolCallId, failureCode);
           throw new Error(failureCode);
         }
         const payload = response.structuredContent;
@@ -72,7 +82,10 @@ export async function collect(context: Context, token: string, emit: (event: Run
           });
           toolDetails.set(toolCallId, { evidence_id: payload.evidence_id, memory: memory.snapshot() });
         }
-        if (name === "search_rules" && Array.isArray(payload?.clauses)) {
+        if (name === "list_materials" && Array.isArray(payload?.materials)) required.delete(name);
+        if (name === "search_rules" && Array.isArray(payload?.clauses) && payload.clauses.length &&
+            payload.clauses.every((clause) => clause.rule_version === context.rule_version)) {
+          required.delete(name);
           toolDetails.set(toolCallId, { clause_refs: payload.clauses.map(({ clause_id, rule_version, source_sha256, text }) => ({
             clause_id, rule_version, source_sha256, text,
           })) });
@@ -103,7 +116,7 @@ export async function collect(context: Context, token: string, emit: (event: Run
       })),
     ];
     agent.beforeToolCall = async () => {
-      if (calls >= 8) {
+      if (calls >= budget) {
         failureCode = "tool_budget";
         return { block: true, reason: failureCode, terminate: true };
       }
@@ -111,9 +124,12 @@ export async function collect(context: Context, token: string, emit: (event: Run
     const abort = () => agent.abort();
     const unsubscribe = agent.subscribe((event) => {
       if (event.type === "tool_execution_start") {
+        started.set(event.toolCallId, performance.now());
         emit({ type: "tool_started", tool: event.toolName, call_id: event.toolCallId });
       } else if (event.type === "tool_execution_end") {
-        emit({ type: "tool_finished", tool: event.toolName, call_id: event.toolCallId, ok: !event.isError, ...toolDetails.get(event.toolCallId) });
+        emit({ type: "tool_finished", tool: event.toolName, call_id: event.toolCallId, ok: !event.isError,
+          elapsed_ms: Math.round(performance.now() - (started.get(event.toolCallId) ?? performance.now())),
+          error_code: callErrors.get(event.toolCallId), ...toolDetails.get(event.toolCallId) });
       }
     });
     signal.addEventListener("abort", abort, { once: true });
@@ -122,7 +138,8 @@ export async function collect(context: Context, token: string, emit: (event: Run
       await agent.prompt(`审核单 ${context.run_id} 使用 B001 ${context.rule_version}。请收集可回查的条款和材料事实。`);
       if (signal.aborted) throw new Error("tool_timeout");
       if (agent.state.errorMessage) throw new Error("pi_model_failed");
-      if (context.materials.some((m) => !evidence.has(JSON.stringify([m.material_id, m.page_index])))) {
+      if (failureCode === "tool_budget") throw new Error(failureCode);
+      if (required.size || context.materials.some((m) => !evidence.has(JSON.stringify([m.material_id, m.page_index])))) {
         throw new Error(failureCode);
       }
       emit({ type: "collected", evidence_ids: [...evidence.values()] });
