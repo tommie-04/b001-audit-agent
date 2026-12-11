@@ -1,0 +1,325 @@
+{
+  "dataset": "public B001, ten paired cases",
+  "service_profile": {
+    "model_mode": "live",
+    "vision_mode": "ocr",
+    "embedding_mode": "local"
+  },
+  "units": 20,
+  "prediction_sha256": "51b56b2469bbff580da050bee72f121d6eb6033b74d95ba92eb071524b38780a",
+  "metrics": {
+    "conclusion": {
+      "all": 20,
+      "correct": 20,
+      "accuracy": 1.0,
+      "quality": 1.0,
+      "applicability_accuracy": 1.0,
+      "label_only_accuracy": 1.0,
+      "machine_review_rate": 0.9,
+      "machine_accuracy": 1.0,
+      "error": 0,
+      "invalid": 0,
+      "missing": 0
+    },
+    "evidence": {
+      "readable_facts": 116,
+      "page_text_matches": 104,
+      "grounded_facts": 104,
+      "grounded_recall": 0.896551724137931
+    }
+  },
+  "tool_finishes": {
+    "search_rules": 18,
+    "list_materials": 18,
+    "inspect_material": 36
+  },
+  "tool_failures": 0,
+  "api_wall_ms": {
+    "n": 20,
+    "p50": 11413,
+    "p95": 23253,
+    "scope": "case upload through terminal GET, including queue and polling",
+    "environment_note": "Local worker shared with the two-version browser smoke during part of this batch. Queue time is included."
+  },
+  "per_unit": [
+    {
+      "audit_unit_id": "uc6adebe94d8dd1bbe360263760a4bdd0",
+      "version": "3.1",
+      "state": "completed",
+      "run_id": "f6474eb766444e2499a09025980ef470",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "reject",
+      "reason_code": "certificate_number_mismatch"
+    },
+    {
+      "audit_unit_id": "u6e8bf232b71ff6e70e628944fbad51ab",
+      "version": "3.0",
+      "state": "completed",
+      "run_id": "50c51b31c9bd43179705496d6df0aa4f",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "reject",
+      "reason_code": "certificate_date_invalid"
+    },
+    {
+      "audit_unit_id": "u35a1478f37c0fa360b9c52dc0bffd9ec",
+      "version": "3.1",
+      "state": "completed",
+      "run_id": "f91ee7474005421e9a36bd266fb694f2",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "reject",
+      "reason_code": "label_number_invalid"
+    },
+    {
+      "audit_unit_id": "u5efbbe5106e7225571ac6ab3c4d0664a",
+      "version": "3.1",
+      "state": "completed",
+      "run_id": "37b6a0e91a5f4f82b8a4ac8819dfde88",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "ambiguous",
+      "reason_code": "required_fact_unknown"
+    },
+    {
+      "audit_unit_id": "uacad3509c7458635ad08e059c417da11",
+      "version": "3.1",
+      "state": "completed",
+      "run_id": "66e9516fc71b4143b85a9a34aaabea5d",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "reject",
+      "reason_code": "carrier_not_allowed"
+    },
+    {
+      "audit_unit_id": "u3a3d5fd62ff5da3a356dc0298488938e",
+      "version": "3.1",
+      "state": "completed",
+      "run_id": "ad73369468204731b172ea98e929bd80",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "reject",
+      "reason_code": "required_field_missing"
+    },
+    {
+      "audit_unit_id": "u154c743f7e20ad7ca7366c608b058d0d",
+      "version": "3.1",
+      "state": "completed",
+      "run_id": "877da5d0d026428bb5b1d0476ac6dfc5",
+      "tool_finishes": {},
+      "tool_failures": 0,
+      "result": "pass",
+      "reason_code": "rule_not_applicable"
+    },
+    {
+      "audit_unit_id": "u906c2da6d594aad38b8b41b9974af698",
+      "version": "3.0",
+      "state": "completed",
+      "run_id": "82ae5232b9d346d29b4b645f62144b7d",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "reject",
+      "reason_code": "certificate_number_mismatch"
+    },
+    {
+      "audit_unit_id": "ua9df5148546838d9e1ba5e1f51fd00de",
+      "version": "3.0",
+      "state": "completed",
+      "run_id": "2eeaf9512ae340f8a1fa45adf6925a76",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "pass",
+      "reason_code": "all_checks_satisfied"
+    },
+    {
+      "audit_unit_id": "u43262e78e45325ad844bb28d7b4613dd",
+      "version": "3.0",
+      "state": "completed",
+      "run_id": "47daa0646cb74f88b26a1f1713d23112",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "reject",
+      "reason_code": "required_field_missing"
+    },
+    {
+      "audit_unit_id": "u1e7f62eb7d9f05912ca7a05a2b4beed8",
+      "version": "3.0",
+      "state": "completed",
+      "run_id": "60f4665f6b864b5eabd8b323c2d4f71f",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "pass",
+      "reason_code": "all_checks_satisfied"
+    },
+    {
+      "audit_unit_id": "udd7ef1fe4f683a85bcfdff9fc74a0074",
+      "version": "3.1",
+      "state": "completed",
+      "run_id": "31334c793124411eb4203a928325f530",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "pass",
+      "reason_code": "all_checks_satisfied"
+    },
+    {
+      "audit_unit_id": "u9408e5d18fcf94aae8fe74c3b696eaba",
+      "version": "3.0",
+      "state": "completed",
+      "run_id": "cead342f36274e21bb127222887af5a7",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "pass",
+      "reason_code": "all_checks_satisfied"
+    },
+    {
+      "audit_unit_id": "u3311ff1c32feb6a14602486a5184b104",
+      "version": "3.0",
+      "state": "completed",
+      "run_id": "fd2c17fdad5d4e9eac862f9e1452bc9e",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "reject",
+      "reason_code": "label_number_invalid"
+    },
+    {
+      "audit_unit_id": "uf2a3e6a350a73203392741fcddc25a7d",
+      "version": "3.0",
+      "state": "completed",
+      "run_id": "1f3a902b90b0420981cfa3c6712b7ff2",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "ambiguous",
+      "reason_code": "required_fact_unknown"
+    },
+    {
+      "audit_unit_id": "u463143f504a9b3bb8fb5fb712fd216b5",
+      "version": "3.0",
+      "state": "completed",
+      "run_id": "c0d1262fad694a18ba643527670fd909",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "pass",
+      "reason_code": "all_checks_satisfied"
+    },
+    {
+      "audit_unit_id": "uc9368235c802004c3277e4efe11a701b",
+      "version": "3.0",
+      "state": "completed",
+      "run_id": "64d74cfe624c48108f77cccbbee4fe01",
+      "tool_finishes": {},
+      "tool_failures": 0,
+      "result": "pass",
+      "reason_code": "rule_not_applicable"
+    },
+    {
+      "audit_unit_id": "u589f46ba447ce26938d368c87122871a",
+      "version": "3.1",
+      "state": "completed",
+      "run_id": "840d9b9478b649e4854decbcc54b62d3",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "pass",
+      "reason_code": "all_checks_satisfied"
+    },
+    {
+      "audit_unit_id": "ud5b9c34d79020154ed1df6b10b81b388",
+      "version": "3.1",
+      "state": "completed",
+      "run_id": "b16b401403c949919f9f85d5e73520af",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "reject",
+      "reason_code": "certificate_date_invalid"
+    },
+    {
+      "audit_unit_id": "u30afcc842eaf7f1127eeb334cf9962ce",
+      "version": "3.1",
+      "state": "completed",
+      "run_id": "6bd2b7fa32224a52bdc29772723794ec",
+      "tool_finishes": {
+        "search_rules": 1,
+        "list_materials": 1,
+        "inspect_material": 2
+      },
+      "tool_failures": 0,
+      "result": "pass",
+      "reason_code": "all_checks_satisfied"
+    }
+  ],
+  "model": {
+    "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "pi_api": "openai-completions",
+    "mlx_lm": "0.31.3",
+    "temperature": 0
+  }
+}

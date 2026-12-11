@@ -44,3 +44,5 @@ backend/.venv/bin/python scripts/demo_90mm.py --bundle /path/to/student-bundle \
 ## 实测
 
 在 Apple M2、8 GB 上，从同一份 90 mm 申报和两张原图创建两次独立运行。B001 3.0 得到 `pass / all_checks_satisfied`，耗时 11.54 秒；3.1 得到 `reject / carrier_not_allowed`，耗时 11.20 秒。两次模型各成功发出四个工具调用：一次查规则、一次列材料、两次读取原图。BGE 在各自版本都把 B001.2 排第一。该测量从 worker 领取隔离队列任务开始，到保存运行结果并读取 trace 为止，使用真实 Pi、MCP、Qdrant 和本地 OCR。最初直接向 1.5B 模型提供原始材料 ID 时，两版都在取图时返回 `scope_forbidden`；最终使用短页标识并明确检索问题。两次运行验证的是同一个双版本案例。
+
+随后经标准 FastAPI、Outbox、Redis Streams 与 Worker 路径独立运行了全部 20 个公开单元，联合正确 20/20。两单由适用性预检直接结束，其他 18 单进入 Pi 取证。全批按所有可读参考字段计，源页、文字、IoU 同时合格 104/116。浏览器双版本验收与本批的一部分共享一个本地 worker，报告里的整单耗时包含排队和轮询。[逐单工具记录与评估](../evals/results/full-stack-live.json)

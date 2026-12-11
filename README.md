@@ -41,7 +41,7 @@ Pi 每轮收到上轮工具结果，可查条款、列材料或检查某页。�
 | Hybrid RAG | 40 条冻结查询。BM25 / BGE / RRF 的 Recall@4 分别为 **87.92% / 89.58% / 90.00%**，RRF MRR@4 **0.9563**。三路错版本命中均为 0 | [题目、口径与排名](evals/retrieval/README.md) |
 | 本机检索延迟 | Apple M2、8 GB，Qdrant 1.16.2，预热 40 次、单并发 800 次。包含查询编码，P50 **6.69 ms**、P95 **8.38 ms** | [800 次原始采样](evals/retrieval/measured/latency.csv) |
 | B001 公开审核 | 10 个案例 × 两个版本。在相同 20 单上，整页 OCR → 版面关系 → 完整性 → 区域重读，联合正确数为 **11 → 16 → 18 → 20**。最终 **116/116** 个可读字段同材料、同页、文本匹配且 IoU ≥ 0.5 | [逐例评测和标注](docs/evaluation/b001-visual.md) |
-| 全服务路径 | **20/20** 公开单元联合正确，按全部参考字段计 **104/116** 定位合格。两单由申报直接判定不适用，省去 12 个参考字段的读图。Pi 使用可重复工具策略，MCP 调用真实 Apple Vision 与本地 BGE。结论和证据插件分进程运行 | [运行配置、逐单调用与插件摘要](evals/results/full-stack.json) |
+| 全服务路径 | **20/20** 公开单元联合正确，按全部参考字段计 **104/116** 定位合格。两单由申报直接判定不适用，省去 12 个参考字段的读图。本机 Qwen 真实 tool calling 和可重复工具策略分别运行全部 20 单，均得到上述结果。结论和证据插件分进程运行 | [真实 Qwen 逐单报告](evals/results/full-stack-live.json) · [可重复策略](evals/results/full-stack.json) |
 | 新合成布局 | 12 个自绘场景、两版共 **24 单**，先冻结预期再测。整页 OCR **15/24**，候选 **24/24**。公开保护集 **16/16** 保持正确，注入一次退化后阻止激活 | [留出集生成器](evals/holdout.py) · [逐例记录](evals/results/b001-visual.json) |
 | 工程回归 | **12/12** 个权限、租约、重投及 SSE 场景通过。另有工具重放、同页取证与超时分类测试 | [故障矩阵](backend/tests/integration/test_resilience.py) · [Pi 测试](services/pi-runtime/test) |
 
