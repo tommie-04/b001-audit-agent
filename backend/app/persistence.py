@@ -137,15 +137,35 @@ def append_event(run, name, data):
         _event(db, run["id"], name, data)
 
 
+def _inspection(db, run, tool_call_id, material_id, page_index):
+    row = db.execute(text("""SELECT body,facts FROM evidence WHERE run_id=:run_id AND attempt=:attempt
+                             AND tool_call_id=:tool AND item_no=0"""),
+                     {"run_id": run["id"], "attempt": run["attempt"], "tool": tool_call_id}).mappings().one_or_none()
+    if row is None:
+        return None
+    evidence = Evidence.model_validate(row["body"])
+    if (evidence.material_id, evidence.page_index) != (material_id, page_index):
+        raise ScopeError("tool_call_conflict")
+    return evidence, [Fact.model_validate(entry) for entry in row["facts"]]
+
+
+def previous_inspection(run, tool_call_id, material_id, page_index):
+    with engine().begin() as db:
+        _owned(db, run)
+        return _inspection(db, run, tool_call_id, material_id, page_index)
+
+
 def save_evidence(run, tool_call_id, item: Evidence, facts):
     with engine().begin() as db:
         _owned(db, run)
-        db.execute(text("""INSERT INTO evidence VALUES (:id,:run_id,:attempt,:tool,0,CAST(:body AS jsonb),CAST(:facts AS jsonb))
-                            ON CONFLICT (run_id,attempt,tool_call_id,item_no) DO NOTHING"""),
+        # The run-row lock serializes concurrent completions of the same call.
+        previous = _inspection(db, run, tool_call_id, item.material_id, item.page_index)
+        if previous is not None:
+            return previous
+        db.execute(text("""INSERT INTO evidence VALUES (:id,:run_id,:attempt,:tool,0,CAST(:body AS jsonb),CAST(:facts AS jsonb))"""),
                    {"id": item.evidence_id, "run_id": run["id"], "attempt": run["attempt"], "tool": tool_call_id,
                     "body": item.model_dump_json(), "facts": as_json([fact.model_dump(mode="json") for fact in facts])})
-        return db.execute(text("SELECT id FROM evidence WHERE run_id=:run_id AND attempt=:attempt AND tool_call_id=:tool AND item_no=0"),
-                          {"run_id": run["id"], "attempt": run["attempt"], "tool": tool_call_id}).scalar_one()
+        return item, facts
 
 
 def load_evidence(run, evidence_ids):

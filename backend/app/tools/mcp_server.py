@@ -56,6 +56,13 @@ def list_materials(ctx: Context) -> MaterialsOutput:
     ])
 
 
+def inspection_output(evidence, facts):
+    return InspectionOutput(
+        evidence_id=evidence.evidence_id, observation=evidence.observation,
+        fields=[entry.model_dump(mode="json", exclude={"evidence_ids"}) for entry in facts],
+    )
+
+
 @mcp.tool()
 def inspect_material(
     material_id: Annotated[str, Field(min_length=1, max_length=128)],
@@ -69,6 +76,9 @@ def inspect_material(
     material = db.material_for(run, material_id, page_index)
     if (material["role"] == "certificate_pages") != (focus == "certificate"):
         raise ValueError("focus_role_mismatch")
+    previous = db.previous_inspection(run, tool_call_id, material_id, page_index)
+    if previous is not None:
+        return inspection_output(*previous)
     remaining = deadline - time.time()
     if remaining <= 0:
         raise ValueError("tool_timeout")
@@ -84,11 +94,7 @@ def inspect_material(
         evidence_id=evidence_id, run_id=run["id"], material_id=material_id, page_index=page_index,
         bbox=reading.bbox, observation=reading.observation,
     )
-    stored_id = db.save_evidence(run, tool_call_id, evidence, facts)
-    return InspectionOutput(
-        evidence_id=stored_id, observation=evidence.observation,
-        fields=[entry.model_dump(mode="json", exclude={"evidence_ids"}) for entry in facts],
-    )
+    return inspection_output(*db.save_evidence(run, tool_call_id, evidence, facts))
 
 
 app = mcp.streamable_http_app()
