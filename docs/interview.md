@@ -8,7 +8,7 @@
 |---|---|---|
 | 基于 Pi Agent Core 和 MCP 构建审核取证循环，按任务与尝试次数隔离工具权限，记录调用预算、耗时和错误。12 项权限、恢复与回放用例全部通过。 | [Pi 工具循环](../services/pi-runtime/src/agent.ts)、[令牌与租约](../backend/app/scope.py)、[12 项用例](../backend/tests/integration/test_resilience.py) | 展开同一个 call ID 的开始与结束事件，再展示过期令牌及 stale writer 测试。 |
 | 搭建按版本过滤的 BM25 + BGE 双路召回，Qdrant RRF 融合。40 条冻结查询上，Recall@4 达 90.0%，MRR@4 为 0.956；M2 本机 800 次单并发热检索 P95 为 8.38 ms。 | [稀疏向量与索引](../backend/app/retrieval/index.py)、[过滤与融合](../backend/app/retrieval/search.py)、[逐题排名](../evals/retrieval/measured/rankings.json) | 挑一道多 gold 题，指出前四名漏了哪条，再解释平均召回率。 |
-| 实现包装、附签、证明的字段级取证与版本化规则判定。在 20 个公开 B001 单元上，整页 OCR 基线联合正确 11/20，引入版面、完整性与区域重读后达 20/20；116 个可读参考字段全部匹配到源页、文字及 IoU ≥ 0.5 的区域。 | [视觉提取](../backend/app/tools/ocr.py)、[原生 OCR](../backend/app/tools/native/vision.swift)、[规则引擎](../backend/app/rules/b001.py)、[证据评测](../evals/audit_plugins/evidence.py) | 切换规则版本，比较同一页不同结论；检查一处字段框，再解释判定“未知”的条件。 |
+| 实现包装、附签、证明的字段级取证与版本化规则判定。在 20 个公开 B001 单元上，整页 OCR 基线联合正确 11/20，引入版面、完整性与区域重读后达 20/20；逐页 OCR 评测中 116 个可读参考字段全部匹配到源页、文字及 IoU ≥ 0.5 的区域。 | [视觉提取](../backend/app/tools/ocr.py)、[原生 OCR](../backend/app/tools/native/vision.swift)、[规则引擎](../backend/app/rules/b001.py)、[证据评测](../evals/audit_plugins/evidence.py) | 切换规则版本，比较同一页不同结论；检查一处字段框，再解释判定“未知”的条件。 |
 | 用 PostgreSQL 保存版本、证据、checkpoint 和事件，结合 Outbox、Redis Streams 与租约支持异步投递及故障恢复，在 React 通过 SSE 续读、回放与并排比对。 | [持久化](../backend/app/persistence.py)、[队列](../backend/app/dispatch.py)、[Worker](../backend/app/worker.py)、[React SSE 客户端](../frontend/src/client.js) | 演示取证完成后中断，恢复后仍引用同一条旧 evidence ID；刷新页面继续看记录。 |
 
 ## 为什么这是 Agent loop？workflow 在哪里？
@@ -38,3 +38,5 @@
 **如何回答“20/20 能推广吗”？** 20 个公开单元来自 10 个商品的双版本，调试时已经可见。它们衡量教学案例回归。另看独立布局留出集，以及真正隐藏评测。把检索、OCR、证据定位、规则和模型动作选择分别评估，才能判断新失败来自哪里；同一公开数据上的增益不能说明线上准确率。[审核评测](evaluation/b001-visual.md)
 
 **两种典型故障如何诊断？** 查 tool_finished 的 ok、error_code、elapsed_ms，定位模型、工具超时或权限错误；再查 run 的 attempt 与 evidence_ready。若视觉工具已成功，比较截图上的原文、识别的 Fact 与规则 cited evidence_ids。线上复核还要区分“定位是否正确”和“这个事实是否足以支持结论”，当前自动证据插件主要量前者。[证据插件](../evals/audit_plugins/evidence.py) · [结论插件](../evals/audit_plugins/conclusion.py)
+
+**为什么两份证据报告的数字不同？** 离线视觉评测要求读完每页，命中 116/116。业务工作流先判断适用性，两单直接结束；这两单包含 12 个可读参考字段。以全部参考字段为分母，工作流的观察覆盖为 104/116。这样能展示预检节省了哪些调用，也保留了可比的分母。[全服务报告](../evals/results/full-stack.json)

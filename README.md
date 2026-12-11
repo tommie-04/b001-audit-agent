@@ -1,68 +1,114 @@
-# 商品合规审核 Agent
+# 棱审 · 商品合规审核 Agent
 
-面向平台运营的多模态审核项目。Pi 负责查条款和调用取证工具，Python 按任务指定的 B001 版本核验申报、包装标签、附签和证明文件。审核结果可以追到规则摘要、源图页码及区域，并通过 SSE 回放工具调用。
+**同一份 90 mm 桌面灯申报，为什么换一个规则版本就被驳回？** 棱审面向平台运营，把申报、包装、附签与证明交给可回查的审核流程。Pi 负责取证，Python 按指定规则判定。复核人员可以并排看两个版本，点击证据回到原图，再回放每次工具调用。
 
-```mermaid
-flowchart LR
-  C["CLI / React（后续）"] <-->|"申报、原图、结果、SSE"| API["FastAPI"]
-  API -->|"审核运行 + Outbox"| PG[("PostgreSQL")]
-  API -->|"原图"| S3[("S3 · RustFS")]
-  PG -->|"Outbox 投递"| R[("Redis Streams")]
-  R --> W["Python Worker"]
-  W <-->|"取证请求 / 工具事件"| PI["Pi Agent Core"]
-  PI -->|"MCP 只读工具"| M["Python MCP Server"]
-  M -->|"版本过滤 · BM25 / Dense / RRF"| Q[("Qdrant")]
-  M -->|"授权读图"| S3
-  M -->|"结构化取证"| V["视觉适配器"]
-  W -->|"冻结版本与同单证据"| B["Python · B001 规则"]
-  B -->|"结果、证据、事件"| PG
-```
+[打开在线工作台](https://tommie-04.github.io/b001-audit-agent/) · [简历四条与面试讲解](docs/interview.md) · [开发迭代记录](docs/iterations.md)
 
-## 90 mm 双版本演示
+![90 mm 案件在本地工作台的双版本实测结果](docs/media/workbench.png)
 
-同一份申报与两页源图，分别提交两个 B001 版本。
+在线工作台提供历史案件、证据示意和事件回放，无需账号。本地工作台连接 FastAPI 后支持提交案件、读取原图和触发新运行。商品、证书与规则均为合成练习材料。可执行审核覆盖 **B001 3.0 / 3.1**，**R001–R060** 的全文进入进阶知识检索库。
 
-| 规则版本 | 标签载体阈值 | 结果 |
-| --- | --- | --- |
-| 3.0 | 严格小于 100 mm 时允许固定附签 | `pass / applicable` |
-| 3.1 | 严格小于 80 mm 时允许固定附签 | `reject / applicable` |
+## 从一份材料到两个决定
 
-本地 **scripted** 验收使用真实的 FastAPI、PostgreSQL、Redis、RustFS、Pi 工具循环、MCP 和 Qdrant。图像提取由按原图 SHA256 匹配的固定观测驱动，稠密分支使用固定散列向量。判定、工具权限、检索过滤、事件记录均走应用代码。这个结果衡量服务链路，模型识图与语义检索效果需要 live 模式的实测。
+| 固定附签，其他条件满足 | B001 3.0 | B001 3.1 |
+|---|---|---|
+| 80 mm | 通过 | 驳回 |
+| **90 mm** | **通过** | **驳回** |
+| 100 mm | 驳回 | 驳回 |
 
-## 在本机复现
+尺寸取自申报。3.0 允许最长边严格小于 100 mm 的商品使用可确认固定的附签，3.1 将阈值改为 80 mm。90 mm 示例复用同一 case 和材料 SHA，两次 run 独立绑定规则 SHA。点击 3.1 卡片的“复核证据”，能看到决定性条款 B001.2 及包装源页。[双版本验收脚本](scripts/demo_90mm.py)
 
-需要 Python 3.12、uv、Node.js 24 和 Docker Compose。将题包保存在本机，导入脚本读取公开示例 9 原图与规则。仓库只提交代码及用于 scripted 测试的手工观测。
+### 1 · 业务链路
 
-```bash
+![从申报、绑定版本、异步投递到规则判定和回放](docs/architecture/audit-flow.svg)
+
+FastAPI 把 PNG 存入兼容 S3 的 RustFS，在 PostgreSQL 中保存材料摘要。建单与 Outbox 在同一事务内完成，Dispatcher 投递 Redis Streams。Worker 持有本次 attempt 的租约，完成判定后先提交数据库再确认队列消息。事件按 run 内序号持久化，React 用 Last-Event-ID 续读。[异步 Worker](backend/app/worker.py) · [数据库事务](backend/app/persistence.py)
+
+### 2 · 取证循环
+
+![Pi 在受控工具与观察之间循环，证据达到条件后交还 Python](docs/architecture/agent-loop.svg)
+
+Pi 每轮收到上轮工具结果，可查条款、列材料或检查某页。宿主限制工具、预算和超时；Python MCP 校验 run、attempt、租约、材料及页码。字段保留来源和可读状态，同单补证能调整下一页的检查顺序。Worker 复核证据是否覆盖输入页，再执行同标签、编号、证明有效期和冲突规则。明确不适用或适用性未知的单子可以在预检结束。[Pi 循环](services/pi-runtime/src/agent.ts) · [MCP 工具](backend/app/tools/mcp_server.py) · [B001 判定](backend/app/rules/b001.py)
+
+### 3 · 如何评测
+
+![检索、审核结论、证据定位三个独立评测分母](docs/architecture/eval-flow.svg)
+
+| 验收对象 | 实测结果 | 如何核对 |
+|---|---|---|
+| Hybrid RAG | 40 条冻结查询。BM25 / BGE / RRF 的 Recall@4 分别为 **87.92% / 89.58% / 90.00%**，RRF MRR@4 **0.9563**。三路错版本命中均为 0 | [题目、口径与排名](evals/retrieval/README.md) |
+| 本机检索延迟 | Apple M2、8 GB，Qdrant 1.16.2，预热 40 次、单并发 800 次。包含查询编码，P50 **6.69 ms**、P95 **8.38 ms** | [800 次原始采样](evals/retrieval/measured/latency.csv) |
+| B001 公开审核 | 10 个案例 × 两个版本。在相同 20 单上，整页 OCR → 版面关系 → 完整性 → 区域重读，联合正确数为 **11 → 16 → 18 → 20**。最终 **116/116** 个可读字段同材料、同页、文本匹配且 IoU ≥ 0.5 | [逐例评测和标注](docs/evaluation/b001-visual.md) |
+| 全服务路径 | **20/20** 公开单元联合正确，按全部参考字段计 **104/116** 定位合格。两单由申报直接判定不适用，省去 12 个参考字段的读图。Pi 使用可重复工具策略，MCP 调用真实 Apple Vision 与本地 BGE。结论和证据插件分进程运行 | [运行配置、逐单调用与插件摘要](evals/results/full-stack.json) |
+| 新合成布局 | 12 个自绘场景、两版共 **24 单**，先冻结预期再测。整页 OCR **15/24**，候选 **24/24**。公开保护集 **16/16** 保持正确，注入一次退化后阻止激活 | [留出集生成器](evals/holdout.py) · [逐例记录](evals/results/b001-visual.json) |
+| 工程回归 | **12/12** 个权限、租约、重投及 SSE 场景通过。另有工具重放、同页取证与超时分类测试 | [故障矩阵](backend/tests/integration/test_resilience.py) · [Pi 测试](services/pi-runtime/test) |
+
+公开案例用于开发回归，留出集由项目自建。竞赛隐藏集和真实商家照片的准确率未知。供应商超时等执行错误与材料本身的“不确定”分别记录。
+
+## 本地运行
+
+需要 Python 3.12、uv、Node.js 24、Docker Compose 和解压后的学生资料包。以下命令在仓库根目录执行。只看交互可直接打开在线展示或启动 frontend。
+
+~~~bash
+export PACK="$HOME/Downloads/O2_AI商品审核官_资料包"
 uv sync --project backend --python 3.12 --locked
-npm --prefix services/pi-runtime ci
+npm ci --prefix services/pi-runtime
+npm ci --prefix frontend
 docker compose up -d --wait
-bash scripts/start_pilot.sh "/path/to/O2_AI商品审核官_资料包"
-```
+bash scripts/start_pilot.sh "$PACK"
+~~~
 
-另开终端运行演示。每次为报告指定一个新目录。
+另开终端启动界面，打开 Vite 输出的地址，点击“运行 90 mm 示例”。默认本地配置加载两页按原图 SHA 匹配的固定观测和散列向量，适合验证权限、事件和版本链路。测量识图与语义检索时使用下表的 OCR 和 BGE 配置。
 
-```bash
+~~~bash
+npm --prefix frontend run dev
+~~~
+
+| 配置 | 作用 |
+|---|---|
+| AUDIT_MODEL_MODE=scripted 或 live | 控制 Pi 动作选择。scripted 经真实 Pi 和 MCP 执行可重复策略；live 使用模型 tool call。 |
+| AUDIT_VISION_MODE=ocr、AUDIT_OCR_BIN | 使用本机 Apple Vision 程序提取文字、轮廓和坐标。macOS 编译命令见[视觉复现说明](docs/evaluation/b001-visual.md)。也支持配置在线视觉模型。 |
+| AUDIT_EMBEDDING_MODE=local、AUDIT_EMBEDDING_DIR | 加载带校验和的 BGE-small-zh-v1.5 ONNX 权重，建索引与查询使用同一模型配置。[依赖和下载命令](evals/retrieval/README.md) |
+| AUDIT_ENV_FILE=.env | 服务启动时加载指定文件。可从 .env.example 复制本地配置；示例凭证用于 loopback。 |
+
+要复跑全服务公开审核，先启动 OCR + BGE 配置的服务，再运行下列命令。每次指定新输出目录。预测阶段只读取输入，评分插件随后读取公开参考。
+
+~~~bash
+export PACK="$HOME/Downloads/O2_AI商品审核官_资料包"
+export AUDIT_API_TOKEN=audit-demo-local
+PY=backend/.venv/bin/python
+"$PY" scripts/demo_90mm.py --bundle "$PACK" --mode scripted --out runs/dual-01
+"$PY" scripts/audit_public.py --bundle "$PACK" --out runs/public-01
+"$PY" evals/evaluate.py --bundle "$PACK" \
+  --inputs "$PACK/03_公开开发集/inputs/audit_inputs.jsonl" \
+  --references "$PACK/03_公开开发集/references/audit_gold.jsonl" \
+  --outputs runs/public-01/predictions.jsonl --out runs/public-01/plugins.json
+~~~
+
+### 目录导航
+
+| 路径 | 去这里看什么 |
+|---|---|
+| [backend/app](backend/app) | FastAPI 上传与启动、PostgreSQL 事务、Redis 投递与恢复、SSE 和原图授权 |
+| [backend/app/rules](backend/app/rules) · [contracts.py](backend/app/contracts.py) | 规则编译、版本摘要、证据与事实契约、三态判定 |
+| [backend/app/retrieval](backend/app/retrieval) · [backend/app/tools](backend/app/tools) | 规则分段、BM25 / BGE 索引、Qdrant 过滤与 RRF、MCP 权限与 OCR |
+| [services/pi-runtime/src](services/pi-runtime/src) | Pi Agent Core 的 provider、工具执行、短期任务记忆和截止时间 |
+| [frontend/src](frontend/src) | 案件表单、双版本工作台、原图字段框和事件回放 |
+| [evals](evals) · [scripts](scripts) | 三路检索、视觉消融、独立评估插件、留出集、回归门禁和整链演示 |
+| [架构图](docs/architecture) · [Superpowers 设计与计划](docs/superpowers) | 三张架构图与最初设计决策 |
+
+### 运行测试
+
+在服务就绪后执行。检索集成测试与常驻 MCP 应使用相同的 embedding 配置。关闭服务时在启动终端按 Ctrl+C，然后运行 docker compose stop。
+
+~~~bash
 set -a
 source .env.example
 set +a
-uv run --project backend --locked python scripts/demo_90mm.py \
-  --bundle "/path/to/O2_AI商品审核官_资料包" \
-  --mode scripted --out runs/90mm-scripted
-```
-
-报告保存两个运行的结果、证据和工具事件。切换到 live 模式时，在本机复制 `.env.example` 为 `.env`，设置 `AUDIT_MODEL_MODE=live`，填写 Pi 的 OpenAI Responses 模型、视觉 Chat Completions 服务和 embedding 服务，然后以 `AUDIT_ENV_FILE=.env` 启动。使用 `--mode live` 运行演示。真实模型的输出另存于独立目录。
-
-## 测试与目录
-
-```bash
-uv run --project backend --locked pytest backend/tests/unit -q
+export AUDIT_TEST_BUNDLE="$PACK" AUDIT_RULE_DIR="$PACK/01_规则包"
+export AUDIT_TEST_BASE_URL=http://127.0.0.1:8000
+backend/.venv/bin/pytest backend/tests evals/tests -q
 npm --prefix services/pi-runtime test
-```
-
-运行 API、检索和 MCP 集成测试时，先启动服务、加载 `.env.example`，再设置 `AUDIT_TEST_BASE_URL=http://127.0.0.1:8000` 和指向本地题包的 `AUDIT_TEST_BUNDLE`，执行 `uv run --project backend --locked pytest backend/tests -q`。本阶段支持已确定的单标签、单证明取证路径。B001 的完整冲突规则、正式检索基准与 React 在后续任务交付。
-
-- `backend/app/` 存放契约、规则、服务、检索与 MCP 实现。
-- `services/pi-runtime/` 存放 Pi 的工具循环与 MCP 客户端。
-- `evals/fixtures/` 存放可复现案例的手工观测；实测输出写到本机 `runs/`。
-- [设计文档](docs/superpowers/specs/2026-12-11-b001-audit-design.md) 与 [实施计划](docs/superpowers/plans/2026-12-11-b001-audit-implementation.md) 记录完整交付范围。
+npm --prefix frontend test
+(cd frontend && npx playwright install chromium && AUDIT_E2E=1 npm run test:browser)
+~~~
