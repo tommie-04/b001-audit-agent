@@ -9,7 +9,7 @@ from app import persistence as db
 from app.contracts import AuditResult
 from app.dispatch import GROUP, STREAM, connect
 from app.pi_client import CollectionError, collect
-from app.rules.b001 import evaluate_b001
+from app.rules.b001 import evaluate_b001, preflight_b001
 
 LOGGER = logging.getLogger(__name__)
 
@@ -23,14 +23,16 @@ def process(redis, message_id, fields):
         return
     try:
         task, policy = db.load_input(run)
-        if run["state"] == "evidence_ready":
-            ids = run["evidence_ids"]
-            facts, evidence = db.load_evidence(run, ids)
-        else:
-            ids = collect(run, task) if task.materials else []
-            facts, evidence = db.load_evidence(run, ids)
-            db.checkpoint(run, ids)
-        result = evaluate_b001(task, facts, evidence, policy)
+        result = preflight_b001(task, policy)
+        if result is None:
+            if run["state"] == "evidence_ready":
+                ids = run["evidence_ids"]
+                facts, evidence = db.load_evidence(run, ids)
+            else:
+                ids = collect(run, task) if task.materials else []
+                facts, evidence = db.load_evidence(run, ids)
+                db.checkpoint(run, ids)
+            result = evaluate_b001(task, facts, evidence, policy)
     except db.ScopeError as exc:
         if str(exc) == "stale_attempt":
             return

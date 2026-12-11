@@ -3,6 +3,7 @@ import unicodedata
 from collections import defaultdict
 from collections.abc import Sequence
 from datetime import date
+from functools import partial
 from itertools import combinations
 
 from app.contracts import Applicability, AuditInput, AuditResult, Evidence, Fact, Label
@@ -30,21 +31,22 @@ def _parse_display_date(text: str) -> date:
     return date.fromisoformat(text)
 
 
-def evaluate_b001(
-    audit_input: AuditInput, facts: Sequence[Fact], evidence: Sequence[Evidence], policy: B001Policy,
+def _result(
+    audit_input: AuditInput, label: Label | None, applicability: Applicability | None, code: str, reason: str,
+    clauses: tuple[str, ...] = (), used: Sequence[Fact] = (),
 ) -> AuditResult:
-    def result(
-        label: Label | None, applicability: Applicability | None, code: str, reason: str,
-        clauses: tuple[str, ...] = (), used: Sequence[Fact] = (),
-    ) -> AuditResult:
-        return AuditResult(
-            run_id=audit_input.run_id, rule_id=audit_input.rule_id, rule_version=audit_input.rule_version,
-            policy_sha256=audit_input.policy_sha256, execution_status="completed" if label else "error",
-            label=label, applicability=applicability, reason_code=code, reason=reason,
-            clause_ids=clauses, evidence_ids=tuple(dict.fromkeys(eid for fact in used for eid in fact.evidence_ids)),
-            trace_id=audit_input.run_id, error_code=None if label else code,
-        )
+    return AuditResult(
+        run_id=audit_input.run_id, rule_id=audit_input.rule_id, rule_version=audit_input.rule_version,
+        policy_sha256=audit_input.policy_sha256, execution_status="completed" if label else "error",
+        label=label, applicability=applicability, reason_code=code, reason=reason,
+        clause_ids=clauses, evidence_ids=tuple(dict.fromkeys(eid for fact in used for eid in fact.evidence_ids)),
+        trace_id=audit_input.run_id, error_code=None if label else code,
+    )
 
+
+def preflight_b001(audit_input: AuditInput, policy: B001Policy) -> AuditResult | None:
+    """Return a conclusive declaration-only outcome before evidence collection."""
+    result = partial(_result, audit_input)
     if (audit_input.rule_version, audit_input.policy_sha256) != (policy.version, policy.sha256):
         return result(None, None, "policy_mismatch", "运行绑定的规则版本或产物摘要与所加载策略不一致。")
 
@@ -60,6 +62,17 @@ def evaluate_b001(
     if missing_conditions:
         return result("ambiguous", "unknown", "applicability_unknown", "缺少申报字段 " + ", ".join(missing_conditions), ("B001.scope",))
 
+    return None
+
+
+def evaluate_b001(
+    audit_input: AuditInput, facts: Sequence[Fact], evidence: Sequence[Evidence], policy: B001Policy,
+) -> AuditResult:
+    early = preflight_b001(audit_input, policy)
+    if early is not None:
+        return early
+    result = partial(_result, audit_input)
+    declaration = audit_input.declaration
     pages = {(material.material_id, material.page_index) for material in audit_input.materials}
     observed = {entry.evidence_id: entry for entry in evidence}
     if (
