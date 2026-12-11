@@ -62,7 +62,7 @@ def predict_one(args, row, policy):
             reading = _live(data,material["role"],args.timeout)
         else:
             scene = json.loads((args.cache/(digest+".json")).read_text()) if args.cache else ocr.recognize(data,args.timeout)
-            reading = ocr.extract(scene,material["role"],layout=args.mode!="ocr-text",certify_absence=args.mode=="ocr-rules")
+            reading = ocr.extract(scene,material["role"],layout=args.mode!="ocr-text",certify_absence=args.mode in ("ocr-completeness","ocr-rules"), refine=args.mode=="ocr-rules")
         for n,field in enumerate(reading["fields"]):
             eid=f'{material["material_id"]}:{material["page_index"]}:{n}'
             attrs = dict(evidence_id=eid, run_id=uid, material_id=material["material_id"],page_index=material["page_index"],
@@ -134,7 +134,7 @@ if __name__=="__main__":
     parser.add_argument("command",choices=("observe","predict","score"))
     parser.add_argument("--pack",type=Path,required=True)
     parser.add_argument("--cache",type=Path,help="Apple Vision scenes from observe, indexed by source image hash")
-    parser.add_argument("--mode",choices=("ocr-text","ocr-layout","ocr-rules","direct-vlm","vlm-rules"),default="ocr-rules")
+    parser.add_argument("--mode",choices=("ocr-text","ocr-layout","ocr-completeness","ocr-rules","direct-vlm","vlm-rules"),default="ocr-rules")
     parser.add_argument("--output",type=Path,default=Path("runs/b001.jsonl"))
     parser.add_argument("--timeout",type=float,default=45)
     args=parser.parse_args()

@@ -5,7 +5,6 @@ from pathlib import Path
 
 import httpx
 from app.contracts import Contract, Coordinate, Fact, NonEmpty
-from app.retrieval.search import model_mode
 from app.tools import ocr
 
 PNG_PREFIX = "data:image/png;base64,"
@@ -55,12 +54,15 @@ def _live(image, role, timeout):
 
 
 def read_image(material, image, evidence_id, timeout):
-    if os.environ.get("AUDIT_VISION_MODE") == "ocr":
+    mode = os.environ.get("AUDIT_VISION_MODE") or os.environ.get("AUDIT_MODEL_MODE", "scripted")
+    if mode == "ocr":
         raw = ocr.extract(ocr.recognize(image, timeout), material["role"])
-    elif model_mode() == "scripted":
+    elif mode == "scripted":
         raw = _scripted(material)
-    else:
+    elif mode == "live":
         raw = _live(image, material["role"], timeout)
+    else:
+        raise ValueError("unsupported_vision_mode")
     reading = ImageRead.model_validate(raw)
     facts = [Fact.model_validate(field | {
         "subject_id": f'{material["material_id"]}:{material["page_index"]}:{field["subject_id"]}',

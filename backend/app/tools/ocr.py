@@ -23,13 +23,13 @@ def contains(box, line):
     return x1 < (a+c)/2 < x2 and y1 < (b+d)/2 < y2
 
 
-def extract(scene, role, *, layout=True, certify_absence=True):
+def extract(scene, role, *, layout=True, certify_absence=True, refine=True):
     cert = role == "certificate_pages"
     frames = scene["frames"] if layout else []
     links = {tuple(pair) for pair in scene["links"]} if layout else set()
     subjects = {}
     outer = set()
-    lines = scene["lines"]
+    lines = scene.get("refinedLines", scene["lines"]) if refine else scene["lines"]
     # Prefer the smallest enclosing contour so one void stamp affects only its own label.
     def container(box):
         ids = [i for i, rect in enumerate(frames) if contains(rect, box)]

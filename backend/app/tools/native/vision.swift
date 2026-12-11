@@ -5,7 +5,7 @@ import ImageIO
 import CoreGraphics
 
 struct Line: Encodable { let text: String; let bbox: [Double] }
-struct Scene: Encodable { let lines: [Line]; let frames: [[Double]]; let links: [[Int]] }
+struct Scene: Encodable { let lines: [Line]; let refinedLines: [Line]; let frames: [[Double]]; let links: [[Int]] }
 
 enum ReadError: Error { case image }
 func extract(_ data: Data) throws -> Scene {
@@ -72,7 +72,37 @@ func extract(_ data: Data) throws -> Scene {
             if !ys.isEmpty { links.append([i,j]) }
         }
     }
-    return Scene(lines: lines, frames: frames.map { [Double($0[0])/Double(w),Double($0[1])/Double(h),Double($0[2])/Double(w),Double($0[3])/Double(h)] }, links: links)
+    // A line entering a tag can merge with the first text row during full-page
+    // segmentation. Re-read each bounded panel without its border, map positions
+    // back to source pixels, and keep it only when it recovers field headers.
+    var refined = lines
+    let fieldNames = ["型号", "材料编号", "覆盖型号", "有效起始日", "有效截止日"]
+    func fieldCount(_ list: [Line]) -> Int {
+        list.filter { line in fieldNames.contains { name in
+            line.text.hasPrefix(name+"：") || line.text.hasPrefix(name+":")
+        } }.count
+    }
+    for f in frames {
+        let x = Double(f[0]+2)/Double(w), y = Double(f[1]+2)/Double(h)
+        let dx = Double(f[2]-f[0]-4)/Double(w), dy = Double(f[3]-f[1]-4)/Double(h)
+        guard dx>0, dy>0, let crop = image.cropping(to: CGRect(x:x*Double(image.width), y:y*Double(image.height),
+              width:dx*Double(image.width), height:dy*Double(image.height)).integral) else { continue }
+        func inside(_ line: Line) -> Bool {
+            let cx = (line.bbox[0]+line.bbox[2])/2, cy = (line.bbox[1]+line.bbox[3])/2
+            return cx>x && cx<x+dx && cy>y && cy<y+dy
+        }
+        try VNImageRequestHandler(cgImage: crop).perform([req])
+        let local: [Line] = (req.results ?? []).compactMap { obs in
+            guard let text = obs.topCandidates(1).first?.string else { return nil }
+            let b = obs.boundingBox
+            return Line(text:text, bbox:[x+dx*b.minX, y+dy*(1-b.maxY), x+dx*b.maxX, y+dy*(1-b.minY)])
+        }
+        if fieldCount(local)>fieldCount(refined.filter(inside)) {
+            refined.removeAll(where: inside)
+            refined.append(contentsOf: local)
+        }
+    }
+    return Scene(lines: lines, refinedLines: refined, frames: frames.map { [Double($0[0])/Double(w),Double($0[1])/Double(h),Double($0[2])/Double(w),Double($0[3])/Double(h)] }, links: links)
 }
 do {
     let scene = try extract(FileHandle.standardInput.readDataToEndOfFile())
