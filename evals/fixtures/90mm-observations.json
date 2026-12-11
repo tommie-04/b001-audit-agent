@@ -1,0 +1,22 @@
+{
+  "3a3e9eb4bc4a2a10981b23799d4ca30110bb74ae604fcf118f3a25833b8fa68d": {
+    "observation": "独立附签可见在连接线右端，连接线左端与包装相接。附签上有型号和材料编号。",
+    "bbox": [0.38, 0.28, 0.92, 0.45],
+    "fields": [
+      {"kind":"carrier","subject_id":"label-1","state":"known","value":"attached_tag"},
+      {"kind":"tag_connected","subject_id":"label-1","state":"known","value":true},
+      {"kind":"label_model","subject_id":"label-1","state":"known","value":"EDU-753"},
+      {"kind":"label_number","subject_id":"label-1","state":"known","value":"QLAB-753826"}
+    ]
+  },
+  "7cd2a74f3c93a9e8ae23c9ca74013cbb673a2f2dc291327cc8d1a34a0e6091cf": {
+    "observation": "证明文件显示材料编号、覆盖型号和有效起止日。",
+    "bbox": [0.07, 0.20, 0.80, 0.52],
+    "fields": [
+      {"kind":"certificate_number","subject_id":"certificate-1","state":"known","value":"QLAB-753826"},
+      {"kind":"covered_models","subject_id":"certificate-1","state":"known","value":["EDU-753"]},
+      {"kind":"valid_from","subject_id":"certificate-1","state":"known","value":"2029-01-01"},
+      {"kind":"valid_until","subject_id":"certificate-1","state":"known","value":"2029-07-12"}
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+import logging
+from uuid import uuid4
+
+from redis.exceptions import RedisError, ResponseError
+from sqlalchemy.exc import SQLAlchemyError
+
+from app import persistence as db
+from app.contracts import AuditResult
+from app.dispatch import GROUP, STREAM, connect
+from app.pi_client import CollectionError, collect
+from app.rules.b001 import evaluate_b001
+
+LOGGER = logging.getLogger(__name__)
+
+
+def process(redis, message_id, fields):
+    run_id = fields["run_id"]
+    run = db.claim(run_id)
+    if run is None:
+        if db.get_run(run_id)["state"] in db.TERMINAL:
+            redis.xack(STREAM, GROUP, message_id)
+        return
+    try:
+        task, policy = db.load_input(run)
+        if run["state"] == "evidence_ready":
+            ids = run["evidence_ids"]
+            facts, evidence = db.load_evidence(run, ids)
+        else:
+            ids = collect(run, task)
+            facts, evidence = db.load_evidence(run, ids)
+            db.checkpoint(run, ids)
+        result = evaluate_b001(task, facts, evidence, policy)
+    except db.ScopeError as exc:
+        if str(exc) == "stale_attempt":
+            return
+        result = failed(run, "invalid_evidence")
+    except CollectionError as exc:
+        result = failed(run, str(exc))
+    except (TypeError, ValueError, LookupError):
+        result = failed(run, "audit_execution_error")
+    try:
+        db.finish(run, result)
+    except db.ScopeError:
+        return
+    redis.xack(STREAM, GROUP, message_id)
+
+
+def failed(run, code):
+    return AuditResult(
+        run_id=run["id"], rule_id="B001", rule_version=run["version"], policy_sha256=run["policy_sha256"],
+        execution_status="error", label=None, applicability=None, reason_code=code,
+        reason="审核运行发生执行错误。", trace_id=run["id"], error_code=code,
+    )
+
+
+def main():
+    redis = connect()
+    try:
+        redis.xgroup_create(STREAM, GROUP, id="0", mkstream=True)
+    except ResponseError as exc:
+        if "BUSYGROUP" not in str(exc):
+            raise
+    consumer = uuid4().hex[:12]
+    cursor = "0-0"
+    while True:
+        cursor, recovered, _ = redis.xautoclaim(STREAM, GROUP, consumer, min_idle_time=145_000, start_id=cursor, count=1)
+        if not recovered:
+            batches = redis.xreadgroup(GROUP, consumer, {STREAM: ">"}, count=1, block=1000)
+            recovered = [message for _, messages in batches for message in messages]
+        for message_id, fields in recovered:
+            try:
+                process(redis, message_id, fields)
+            except (RedisError, SQLAlchemyError) as exc:
+                LOGGER.warning("message %s pending after %s", message_id, type(exc).__name__)
+
+
+if __name__ == "__main__":
+    main()
