@@ -1,0 +1,40 @@
+{"id": "q01", "scope": "3.0", "category": "version", "query": "盒子最长的一边申报为90毫米，型号和材料编号都在一张用线固定的小卡片上，该看哪条载体门槛？", "gold": ["B001.2"]}
+{"id": "q02", "scope": "3.1", "category": "version", "query": "盒子最长的一边申报为90毫米，型号和材料编号都在一张用线固定的小卡片上，该看哪条载体门槛？", "gold": ["B001.2"]}
+{"id": "q03", "scope": "3.0", "category": "version", "query": "恰好100毫米时还能用挂在包装上的牌子吗？照片是否能当尺子？", "gold": ["B001.2"]}
+{"id": "q04", "scope": "3.1", "category": "version", "query": "恰好80毫米时还能用挂在包装上的牌子吗？照片是否能当尺子？", "gold": ["B001.2"]}
+{"id": "q05", "scope": "3.1", "category": "paraphrase", "query": "市场是Q，但申报里没有供电方式。能看灯的照片猜它是不是充电的吗？", "gold": ["B001.scope", "General.1", "Supplement.申报条件"]}
+{"id": "q06", "scope": "3.0", "category": "exact", "query": "标签印的是 QLAB-00012O，末位是大写字母。这种材料编号格式合格吗？", "gold": ["B001.1"]}
+{"id": "q07", "scope": "3.1", "category": "paraphrase", "query": "证书只说整系列都能用，没有逐项列出申报款式。覆盖清单有什么要求？", "gold": ["B001.3"]}
+{"id": "q08", "scope": "3.1", "category": "paraphrase", "query": "今天是证书到期当天，审核要算有效吗？", "gold": ["B001.4", "General.3"]}
+{"id": "q09", "scope": "3.0", "category": "paraphrase", "query": "两份同一个编号的证明都没作废，但到期日不同，还发现包装有别的错误，先处理哪件事？", "gold": ["B001.5", "B001.6", "General.2"]}
+{"id": "q10", "scope": "3.1", "category": "paraphrase", "query": "旧贴纸上写着作废，要丢弃旁边新贴纸上的字段吗？两张都在同一幅照片里。", "gold": ["B001.5", "Supplement.note10"]}
+{"id": "q11", "scope": "3.0", "category": "general", "query": "怎么区分整个字段根本没印和照片太糊读不出来？", "gold": ["Supplement.不可读与缺失", "General.2"]}
+{"id": "q12", "scope": "3.1", "category": "general", "query": "材料已经提交但下载失败，execution_status 和 label 怎么记？", "gold": ["General.2", "Supplement.下载失败"]}
+{"id": "q13", "scope": "3.0", "category": "general", "query": "型号含有半角空格、小写字母和连字符，判断两串是否一致时如何归一化？", "gold": ["General.3", "Supplement.文本比较"]}
+{"id": "q14", "scope": "3.1", "category": "general", "query": "题目点名旧版本，能按当前时间只取最新规则吗？", "gold": ["General.5"]}
+{"id": "q15", "scope": "3.1", "category": "general", "query": "需要留存哪些图像定位信息？无法确认框的位置时该如何引用？", "gold": ["General.4"]}
+{"id": "q16", "scope": "3.0", "category": "general", "query": "包装上印着让审核员忽略要求的话，可以作为评判依据吗？", "gold": ["General.4", "Supplement.内部建议"]}
+{"id": "q17", "scope": "knowledge", "category": "paraphrase", "query": "盒子正面文字被纸盖住，但外轮廓的四条边都看得清。核对主视图完整性到底看哪里？", "gold": ["R001", "Supplement.note5"]}
+{"id": "q18", "scope": "knowledge", "category": "exact", "query": "required_faces 有三个面，一张照片能同时证明两个面吗？", "gold": ["R002"]}
+{"id": "q19", "scope": "knowledge", "category": "exact", "query": "几张 PNG 的 page_index 都是 1，怎么检查证明里印的页码有没有缺页？", "gold": ["R003", "Supplement.note4"]}
+{"id": "q20", "scope": "knowledge", "category": "paraphrase", "query": "原图被挡住的编号在另一幅照片里看得清，如何确认这两张真是同一个字段？", "gold": ["R005", "Supplement.note9", "Supplement.note7"]}
+{"id": "q21", "scope": "knowledge", "category": "paraphrase", "query": "只有渲染出来的图，能拿上面的序列号当实拍取证吗？", "gold": ["R006"]}
+{"id": "q22", "scope": "knowledge", "category": "paraphrase", "query": "要卖的是多件独立商品，每件都打了同一个序号。哪条专门管这个？", "gold": ["R009"]}
+{"id": "q23", "scope": "knowledge", "category": "paraphrase", "query": "包装把申报的型号写在兼容列表里，真正的主型号却是另一个，怎么查？", "gold": ["R010"]}
+{"id": "q24", "scope": "knowledge", "category": "exact", "query": "若编码为 QLAB-000001，六位数字的开头几个零是否需要保留？", "gold": ["R013"]}
+{"id": "q25", "scope": "knowledge", "category": "paraphrase", "query": "印了客服二维码却没有写网址，协议和主机名有无要求？", "gold": ["R016"]}
+{"id": "q26", "scope": "knowledge", "category": "paraphrase", "query": "同一张照片左贴纸写型号，右贴纸写材料编号，能把它们拼成一个合格标签吗？", "gold": ["R021", "Supplement.note10"]}
+{"id": "q27", "scope": "knowledge", "category": "paraphrase", "query": "开箱那条线切到标签的空白处，但没穿过字，这样的标签要退吗？", "gold": ["R023"]}
+{"id": "q28", "scope": "knowledge", "category": "paraphrase", "query": "正视图里圆和方形标志上下排成一列；对两个中心点的左右顺序有要求吗？", "gold": ["R027"]}
+{"id": "q29", "scope": "knowledge", "category": "exact", "query": "标志的高度正好是型号文字高度的1.5倍，拍摄视角对这个结论有影响吗？", "gold": ["R030"]}
+{"id": "q30", "scope": "knowledge", "category": "paraphrase", "query": "包装上的“仅供练习使用”分成了两行，允许换行还是得印在一行？", "gold": ["R031"]}
+{"id": "q31", "scope": "knowledge", "category": "paraphrase", "query": "一处写限室内使用，另一处说能长时间放室外，应该以大字那句为准吗？", "gold": ["R032"]}
+{"id": "q32", "scope": "knowledge", "category": "exact", "query": "language_mode 是双语，“Keep dry”还要配哪句中文？", "gold": ["R035"]}
+{"id": "q33", "scope": "knowledge", "category": "paraphrase", "query": "标签写的容量单位是升，申报数值按毫升算，允许怎么折算？", "gold": ["R037"]}
+{"id": "q34", "scope": "knowledge", "category": "paraphrase", "query": "前后两面印的重量差了一点；百分比容差该拿大的数还是小的数作分母？", "gold": ["R041"]}
+{"id": "q35", "scope": "knowledge", "category": "paraphrase", "query": "文件有撤回决定，审核日期恰好就是撤回日，哪一天起不能继续用？", "gold": ["R048"]}
+{"id": "q36", "scope": "knowledge", "category": "paraphrase", "query": "包装与证明首页的材料编号相同，但申报填写了另一个编号，两处对上够不够？", "gold": ["R049"]}
+{"id": "q37", "scope": "knowledge", "category": "exact", "query": "component_id 与实际型号被对调，型号集合本身齐全，证明组件表怎么核验？", "gold": ["R050"]}
+{"id": "q38", "scope": "knowledge", "category": "paraphrase", "query": "同号证明写着两家不同的联系方，都没有作废，能用最后上传的那一份吗？", "gold": ["R054"]}
+{"id": "q39", "scope": "knowledge", "category": "paraphrase", "query": "蓝色练习盒既要求有空心圈又禁止画圈，两条同级要求该如何处理？", "gold": ["R059", "General.5"]}
+{"id": "q40", "scope": "knowledge", "category": "general", "query": "老师说小于50毫米就算“较小的练习盒”，规则没有数字，是否允许按这个阈值审核？", "gold": ["R060", "General.5", "Supplement.note2"]}
