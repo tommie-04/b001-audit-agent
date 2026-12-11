@@ -10,7 +10,7 @@ Applicability = Literal["applicable", "not_applicable", "unknown"]
 MaterialRole = Literal["package_photos", "tag_photos", "certificate_pages"]
 FactKind = Literal[
     "carrier", "tag_connected", "label_model", "label_number",
-    "certificate_number", "covered_models", "valid_from", "valid_until",
+    "certificate_number", "covered_models", "valid_from", "valid_until", "label_void", "certificate_void",
 ]
 Digest = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 NonEmpty = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -62,14 +62,19 @@ class Fact(Contract):
     state: Literal["known", "missing", "unreadable"]
     evidence_ids: tuple[NonEmpty, ...] = ()
 
+    observed_text: NonEmpty | None = None
+    bbox: tuple[Coordinate, Coordinate, Coordinate, Coordinate] | None = None
+
     @model_validator(mode="after")
     def validate_value(self):
+        if self.bbox is not None and not (self.bbox[0] < self.bbox[2] and self.bbox[1] < self.bbox[3]):
+            raise ValueError("bbox must be ordered and have positive area")
         if self.state != "known":
             if self.value is not None:
                 raise ValueError("missing and unreadable facts cannot carry a value")
-        elif self.kind == "tag_connected":
+        elif self.kind in ("tag_connected", "label_void", "certificate_void"):
             if not isinstance(self.value, bool):
-                raise ValueError("connection must be a boolean")
+                raise ValueError("status must be a boolean")
         elif self.kind == "carrier":
             if self.value not in ("outer_package", "attached_tag"):
                 raise ValueError("carrier must identify the label location")
