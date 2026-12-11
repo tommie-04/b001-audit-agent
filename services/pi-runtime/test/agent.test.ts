@@ -25,5 +25,5 @@ test("Pi runs the scripted provider through the registered tool loop", async () 
   }));
   await agent.prompt("按任务版本读取包装证据。");
   assert.deepEqual(calls.map(({ name }) => name), ["search_rules", "list_materials", "inspect_material"]);
-  assert.match(JSON.stringify(calls[0].args), /80 毫米/);
+  assert.match(JSON.stringify(calls[0].args), /3\.1/);
 });

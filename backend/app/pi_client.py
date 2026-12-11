@@ -30,7 +30,7 @@ def collect(run, task):
                 item = json.loads(line)
                 name = item.get("type")
                 if name in ("tool_started", "tool_finished"):
-                    details = {key: item[key] for key in ("tool", "call_id", "ok", "clause_refs", "evidence_id") if key in item}
+                    details = {key: item[key] for key in ("tool", "call_id", "ok", "clause_refs", "evidence_id", "memory", "elapsed_ms", "error_code") if key in item}
                     db.append_event(run, name, details)
                 elif name == "collected":
                     ids = item.get("evidence_ids")

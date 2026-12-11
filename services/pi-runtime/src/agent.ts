@@ -5,6 +5,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { Type } from "typebox";
 
+import { EvidenceMemory } from "./memory.ts";
 import { scriptedProvider } from "./scripted.ts";
 
 export type Context = {
@@ -20,9 +21,10 @@ export async function collect(context: Context, token: string, emit: (event: Run
   const models = createModels();
   const mode = process.env.AUDIT_MODEL_MODE || "scripted";
   if (!["scripted", "live"].includes(mode)) throw new Error("mode_invalid");
+  const memory = new EvidenceMemory(context.materials);
   let model;
   if (mode === "scripted") {
-    const scripted = scriptedProvider(context.materials, context.rule_version);
+    const scripted = scriptedProvider(context.materials, context.rule_version, memory);
     models.setProvider(scripted.provider);
     model = scripted.getModel();
   } else {
@@ -65,11 +67,14 @@ export async function collect(context: Context, token: string, emit: (event: Run
         const payload = response.structuredContent;
         if (key && typeof payload?.evidence_id === "string") {
           evidence.set(key, payload.evidence_id);
-          toolDetails.set(toolCallId, { evidence_id: payload.evidence_id });
+          memory.observe({ material_id: String(args.material_id), page_index: Number(args.page_index) }, {
+            evidence_id: payload.evidence_id, fields: Array.isArray(payload.fields) ? payload.fields : [],
+          });
+          toolDetails.set(toolCallId, { evidence_id: payload.evidence_id, memory: memory.snapshot() });
         }
         if (name === "search_rules" && Array.isArray(payload?.clauses)) {
-          toolDetails.set(toolCallId, { clause_refs: payload.clauses.map(({ clause_id, rule_version, source_sha256 }) => ({
-            clause_id, rule_version, source_sha256,
+          toolDetails.set(toolCallId, { clause_refs: payload.clauses.map(({ clause_id, rule_version, source_sha256, text }) => ({
+            clause_id, rule_version, source_sha256, text,
           })) });
         }
         return { content: [{ type: "text", text: JSON.stringify(payload ?? response.content) }] };
