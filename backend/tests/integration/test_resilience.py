@@ -10,6 +10,7 @@ from sqlalchemy import text
 
 from app import persistence as db, worker
 from app.api import app
+from app.contracts import Evidence, Fact
 from app.dispatch import connect
 from app.rules.registry import import_b001_policy
 from app.scope import issue_token, verify_token
@@ -85,13 +86,28 @@ def delivery(redis, run_id):
 
 def test_checkpoint_recovery_skips_collection(queued, stream, monkeypatch):
     run = db.claim(queued)
-    db.checkpoint(run, [])
+    with db.engine().begin() as conn:
+        conn.execute(text("UPDATE cases SET declaration=CAST(:decl AS jsonb) WHERE id=:case"),
+                     {"case": run["case_id"], "decl": db.as_json({
+                         "market": "Q", "category": "桌面灯", "power_mode": "可充电", "declared_model": "A"})})
+        for position, (material, role) in enumerate((("box", "package_photos"), ("auth", "certificate_pages"))):
+            conn.execute(text("INSERT INTO materials VALUES (:case,:material,1,:position,:role,:sha,'unused')"),
+                         {"case": run["case_id"], "material": material, "position": position, "role": role, "sha": "a"*64})
+    ids = []
+    for material, kind, value in (("box", "label_model", "WRONG"), ("auth", "certificate_number", "QLAB-000001")):
+        eid = uuid4().hex
+        item = Evidence(evidence_id=eid, run_id=queued, material_id=material, page_index=1, observation="已核对字段")
+        fact = Fact(kind=kind, state="known", subject_id=material, value=value, evidence_ids=(eid,))
+        db.save_evidence(run, f"inspect-{material}", item, [fact])
+        ids.append(eid)
+    db.checkpoint(run, ids)
     expire(run)
-    # A claimed checkpoint must be loaded even when the extraction provider is down.
     monkeypatch.setattr(worker, "collect", lambda *_: pytest.fail("collector called during recovery"))
     worker.process(stream, *delivery(stream, queued))
     state = db.get_run(queued)
-    assert (state["attempt"], state["result"]["applicability"]) == (2, "not_applicable")
+    assert state["attempt"] == 2
+    assert (state["result"]["label"], state["result"]["reason_code"]) == ("reject", "label_model_mismatch")
+    assert state["result"]["evidence_ids"] == [ids[0]]
     assert [e["event"] for e in db.read_events(queued, 0)].count("evidence_ready") == 1
 
 
