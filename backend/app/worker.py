@@ -25,12 +25,17 @@ def process(redis, message_id, fields):
         task, policy = db.load_input(run)
         result = preflight_b001(task, policy)
         if result is None:
-            if run["state"] == "evidence_ready":
+            resuming = run["state"] == "evidence_ready"
+            if resuming:
                 ids = run["evidence_ids"]
-                facts, evidence = db.load_evidence(run, ids)
             else:
                 ids = collect(run, task) if task.materials else []
-                facts, evidence = db.load_evidence(run, ids)
+            facts, evidence = db.load_evidence(run, ids)
+            expected_pages = {(item.material_id, item.page_index) for item in task.materials}
+            observed_pages = {(item.material_id, item.page_index) for item in evidence}
+            if expected_pages != observed_pages:
+                raise CollectionError("collection_incomplete")
+            if not resuming:
                 db.checkpoint(run, ids)
             result = evaluate_b001(task, facts, evidence, policy)
     except db.ScopeError as exc:
