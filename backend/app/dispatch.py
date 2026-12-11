@@ -1,7 +1,10 @@
+import logging
 import os
 import time
 
 from redis import Redis
+from redis.exceptions import ConnectionError as RedisConnectionError, TimeoutError as RedisTimeoutError
+from sqlalchemy.exc import OperationalError
 from sqlalchemy import text
 
 from app.persistence import engine
@@ -28,8 +31,12 @@ def publish_one(redis):
 def main():
     redis = connect()
     while True:
-        if not publish_one(redis):
-            time.sleep(0.2)
+        try:
+            if not publish_one(redis):
+                time.sleep(0.2)
+        except (RedisConnectionError, RedisTimeoutError, OperationalError) as exc:
+            logging.warning("Outbox pending after %s", type(exc).__name__)
+            time.sleep(1)
 
 
 if __name__ == "__main__":

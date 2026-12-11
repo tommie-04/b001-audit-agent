@@ -1,7 +1,8 @@
 import logging
+import time
 from uuid import uuid4
 
-from redis.exceptions import RedisError, ResponseError
+from redis.exceptions import ConnectionError as RedisConnectionError, TimeoutError as RedisTimeoutError, RedisError, ResponseError
 from sqlalchemy.exc import SQLAlchemyError
 
 from app import persistence as db
@@ -53,20 +54,37 @@ def failed(run, code):
     )
 
 
-def main():
-    redis = connect()
+def ensure_group(redis):
     try:
         redis.xgroup_create(STREAM, GROUP, id="0", mkstream=True)
     except ResponseError as exc:
         if "BUSYGROUP" not in str(exc):
             raise
+
+
+def main():
+    redis = connect()
     consumer = uuid4().hex[:12]
+    ready = False
     cursor = "0-0"
     while True:
-        cursor, recovered, _ = redis.xautoclaim(STREAM, GROUP, consumer, min_idle_time=145_000, start_id=cursor, count=1)
-        if not recovered:
-            batches = redis.xreadgroup(GROUP, consumer, {STREAM: ">"}, count=1, block=1000)
-            recovered = [message for _, messages in batches for message in messages]
+        try:
+            if not ready:
+                ensure_group(redis)
+                ready = True
+            cursor, recovered, _ = redis.xautoclaim(STREAM, GROUP, consumer, min_idle_time=145_000, start_id=cursor, count=1)
+            if not recovered:
+                batches = redis.xreadgroup(GROUP, consumer, {STREAM: ">"}, count=1, block=1000)
+                recovered = [message for _, messages in batches for message in messages]
+        except (RedisConnectionError, RedisTimeoutError) as exc:
+            LOGGER.warning("Redis consumer reconnecting after %s", type(exc).__name__)
+            time.sleep(1)
+            continue
+        except ResponseError as exc:
+            if "NOGROUP" not in str(exc):
+                raise
+            ready, cursor = False, "0-0"
+            continue
         for message_id, fields in recovered:
             try:
                 process(redis, message_id, fields)
