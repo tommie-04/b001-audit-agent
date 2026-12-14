@@ -216,6 +216,9 @@ test('GitHub Pages production subpath previews without requesting an API or cred
     'href',
     /github\.com\/tommie-04/,
   )
+  await page.getByRole('button', { name: '评测快照', exact: true }).click()
+  await expect(page.getByRole('dialog')).toContainText('已测 20 / 20')
+  await page.keyboard.press('Escape')
   await page.getByRole('button', { name: '在本机运行', exact: true }).click()
   await expect(page.getByRole('dialog')).toContainText(
     'npm --prefix frontend run dev',

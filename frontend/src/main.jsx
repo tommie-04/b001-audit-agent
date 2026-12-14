@@ -379,15 +379,20 @@ function App() {
               </p>
             </div>
             {hosted ? (
-              <a
-                className="button primary"
-                href={projectUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <ExternalLink size={15} />
-                项目文档
-              </a>
+              <div className="actions">
+                <button className="button" onClick={() => show('evaluation')}>
+                  评测快照
+                </button>
+                <a
+                  className="button primary"
+                  href={projectUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <ExternalLink size={15} />
+                  项目文档
+                </a>
+              </div>
             ) : (
               <div className="actions">
                 <button
