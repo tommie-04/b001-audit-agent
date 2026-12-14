@@ -1,4 +1,5 @@
 """Failure matrix exercising real PostgreSQL leases and a private Redis consumer group."""
+import json
 import os
 import time
 from datetime import date
@@ -109,6 +110,11 @@ def test_checkpoint_recovery_skips_collection(queued, stream, monkeypatch):
     assert (state["result"]["label"], state["result"]["reason_code"]) == ("reject", "label_model_mismatch")
     assert state["result"]["evidence_ids"] == [ids[0]]
     assert [e["event"] for e in db.read_events(queued, 0)].count("evidence_ready") == 1
+    events = [e['data'] for e in db.read_events(queued,0)]
+    restored = next(e for e in events if e['event_type']=='checkpoint_restored')
+    assert restored['source_attempt']==1 and restored['attempt']==2 and restored['evidence_ids']==ids
+    assert next(e for e in events if e['event_type']=='attempt_interrupted')['attempt']==1
+    assert all(e['stage'] not in ('model','vision') for e in events)
 
 
 def test_commit_before_ack_redelivery(queued, stream):
@@ -140,3 +146,26 @@ def test_resume_sse_reads_only_after_cursor(queued, stream):
 
 def test_unauthenticated_replay_is_denied(queued):
     assert TestClient(app).get(f"/api/runs/{queued}/events").status_code == 401
+    assert TestClient(app).get(f"/api/runs/{queued}/trace?download=true").status_code == 401
+
+
+def test_trace_export_filters_sse_equivalence_and_workspace(queued, stream, monkeypatch):
+    worker.process(stream, *delivery(stream, queued))
+    client = TestClient(app, headers={'Authorization':'Bearer '+os.environ['AUDIT_API_TOKEN']})
+    path = '/api/runs/'+queued
+    result = client.get(path+'/trace?download=true')
+    assert 'attachment' in result.headers['content-disposition']
+    report = result.json()
+    assert report['prediction']['applicability']=='not_applicable'
+    assert report['summary']['tool_calls']==0 and report['summary']['model_calls']==0
+    assert report['summary']['duration_ms'] is not None and report['summary']['total_tokens'] is None
+    events = report['events']
+    assert events[-1]['seq']==report['last_seq']
+    resumed = client.get(path+'/events',headers={'Last-Event-ID':'1'}).text
+    assert [json.loads(line[6:]) for line in resumed.splitlines() if line.startswith('data: ')] == events[1:]
+    subset = client.get(path+'/trace?attempt=1&stage=rule&status=ok&event_type=rule_decided').json()
+    assert len(subset['events'])==1 and subset['events'][0]['event_type']=='rule_decided'
+    assert client.get(path+'/trace?attempt=9').json()['events']==[]
+    monkeypatch.setattr(db,'WORKSPACE','other')
+    assert client.get(path+'/trace').status_code==404
+    assert client.get(path+'/events').status_code==404

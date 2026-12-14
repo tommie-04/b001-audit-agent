@@ -1,11 +1,6 @@
 import http from "node:http";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { collect, type Context, type RunEvent } from "./agent.ts";
-
-const publicErrors = new Set([
-  "pi_model_not_configured", "pi_model_failed", "collection_incomplete", "tool_budget",
-  "scope_forbidden", "tool_timeout", "vision_provider_failed", "mode_invalid", "mcp_tool_failed",
-]);
+import { collect, publicErrors, type Context, type RunEvent } from "./agent.ts";
 
 function authorized(auth: string, runId: string) {
   if (!auth.startsWith("Bearer ")) return false;
@@ -50,6 +45,11 @@ const server = http.createServer(async (request, response) => {
     const body = JSON.parse(raw) as Context;
     if (body.run_id !== route[1] || !Array.isArray(body.materials) || !["3.0", "3.1"].includes(body.rule_version)) {
       response.writeHead(422).end();
+      return;
+    }
+    if ((body.model_mode ?? "scripted") !== (process.env.AUDIT_MODEL_MODE || "scripted")) {
+      response.writeHead(200, { "Content-Type": "application/x-ndjson" });
+      emit({type:"run_error",code:"model_profile_changed"});
       return;
     }
     response.writeHead(200, { "Content-Type": "application/x-ndjson", "Cache-Control": "no-store" });

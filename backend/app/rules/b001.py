@@ -5,8 +5,9 @@ from collections.abc import Sequence
 from datetime import date
 from functools import partial
 from itertools import combinations
+from typing import get_args
 
-from app.contracts import Applicability, AuditInput, AuditResult, Evidence, Fact, Label
+from app.contracts import Applicability, AuditInput, AuditResult, Evidence, Fact, Label, SupplementalKind
 from app.rules.registry import B001Policy
 
 LABEL_FIELDS = ("carrier", "tag_connected", "label_model", "label_number")
@@ -85,6 +86,9 @@ def evaluate_b001(
     roles = {(m.material_id,m.page_index):m.role for m in audit_input.materials}
     labels, certs = defaultdict(dict), defaultdict(dict)
     for fact in facts:
+        # Descriptive/quality observations cannot create or satisfy a policy subject.
+        if fact.kind in get_args(SupplementalKind):
+            continue
         is_cert = fact.kind in (*CERTIFICATE_FIELDS, "certificate_void")
         for eid in fact.evidence_ids:
             entry = observed[eid]
@@ -156,6 +160,9 @@ def evaluate_b001(
         issue(gaps,"declared_model_unknown","缺少申报型号，无法比对。","B001.1")
     for group in active_labels:
         carrier = require(group,"carrier","B001.2")
+        if carrier == "outer_package" and known(group, "tag_connected") is True:
+            issue(gaps, "carrier_conflict", "同一标签同时被识别为外包装和已连接的附签，请复核型号与编号所在区域。",
+                  "B001.2", group["carrier"], group["tag_connected"])
         if carrier=="attached_tag":
             if size is not None and size >= policy.tag_threshold_mm:
                 issue(failures,"carrier_not_allowed",f"申报最长边 {size} mm 达到 B001 {policy.version} 的 {policy.tag_threshold_mm} mm 阈值，应使用外包装标签。","B001.2",group["carrier"])

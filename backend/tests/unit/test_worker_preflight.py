@@ -8,12 +8,19 @@ from app.contracts import AuditInput
 from app.rules.registry import B001Policy
 
 
+@pytest.fixture(autouse=True)
+def trace_log(monkeypatch):
+    log = Mock()
+    monkeypatch.setattr(worker.db, "append_event", log)
+    return log
+
+
 @pytest.mark.parametrize(("market", "power", "digest_ok", "code", "label"), [
     ("R", None, True, "rule_not_applicable", "pass"),
     ("Q", None, True, "applicability_unknown", "ambiguous"),
     ("R", None, False, "policy_mismatch", None),
 ])
-def test_worker_settles_scope_before_reading_materials(monkeypatch, market, power, digest_ok, code, label):
+def test_worker_settles_scope_before_reading_materials(monkeypatch, trace_log, market, power, digest_ok, code, label):
     policy = B001Policy(version="3.0", source_sha256="a"*64, tag_threshold_mm=100)
     task = AuditInput(case_id="c", run_id="r", rule_id="B001", rule_version="3.0",
                       policy_sha256=policy.sha256 if digest_ok else "b"*64, review_date=date(2029,1,1),
@@ -30,6 +37,7 @@ def test_worker_settles_scope_before_reading_materials(monkeypatch, market, powe
     worker.process(redis, "stream-id", {"run_id":"r"})
     result = finish.call_args.args[1]
     assert (result.reason_code, result.label, result.evidence_ids) == (code, label, ())
+    assert [c.args[1] for c in trace_log.call_args_list] == ["preflight_finished", "rule_decided"]
     redis.xack.assert_called_once_with(worker.STREAM,worker.GROUP,"stream-id")
 
 

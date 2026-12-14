@@ -1,4 +1,5 @@
 import hmac
+import logging
 import json
 import os
 import time
@@ -7,18 +8,19 @@ from pathlib import Path
 from typing import Annotated, Literal
 from uuid import uuid4
 
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.responses import Response, StreamingResponse
 from pydantic import ValidationError
 
-from app import persistence as db, storage
+from app import persistence as db, storage, trace
 from app.demo_case import read_demo
+from app.tools import vlm
+from app.png import valid_png, MAX_BYTES as MAX_IMAGE_BYTES
 from app.contracts import Contract, Declaration, MaterialRole, NonEmpty, PageIndex, RuleVersion
 from app.rules.registry import import_b001_policy
 
 app = FastAPI()
-PNG_HEADER = b"\x89PNG\r\n\x1a\n"
-MAX_IMAGE_BYTES = 10 * 1024 * 1024
+log = logging.getLogger(__name__)
 
 
 class CaseMaterial(Contract):
@@ -57,8 +59,33 @@ def read_run(run_id):
 @app.get("/health")
 def health():
     mode = os.environ.get("AUDIT_MODEL_MODE", "scripted")
-    return {"model_mode": mode, "vision_mode": os.getenv("AUDIT_VISION_MODE") or mode,
+    return {"model_mode": mode, "vision_mode": os.getenv("AUDIT_VISION_MODE") or "scripted",
             "embedding_mode": os.getenv("AUDIT_EMBEDDING_MODE") or mode}
+
+
+@app.get('/api/cases')
+def list_cases(access: Access, page: int = Query(1, ge=1, le=1000000), size: int = Query(20, ge=1, le=100)):
+    return db.case_history(page=page, size=size)
+
+
+@app.get('/api/cases/{case_id}')
+def case_detail(case_id: str, access: Access):
+    try:
+        return db.case_history(case_id)
+    except LookupError as exc:
+        raise HTTPException(404, 'case_not_found') from exc
+
+
+def require_upload_vision():
+    if os.getenv('AUDIT_VISION_MODE') == 'live':
+        try:
+            vlm.settings()
+        except vlm.VisionError as exc:
+            raise HTTPException(503, str(exc)) from None
+        return
+    binary = Path(os.getenv('AUDIT_OCR_BIN', ''))
+    if os.getenv('AUDIT_VISION_MODE') != 'ocr' or not binary.is_file() or not os.access(binary, os.X_OK):
+        raise HTTPException(503, 'local_ocr_required')
 
 
 @app.post("/api/cases", status_code=201)
@@ -72,24 +99,49 @@ def create_case(
     except ValidationError as exc:
         raise HTTPException(422, "invalid_case") from exc
     files = files or []
-    keys = {(m.material_id, m.page_index) for m in draft.materials}
-    if len(files) > 8 or len(files) != len(draft.materials) or len(keys) != len(draft.materials):
-        raise HTTPException(422, "material_count_or_page_mismatch")
+    if not 1 <= len(files) <= 8 or len(files) != len(draft.materials):
+        raise HTTPException(422, 'material_count_or_page_mismatch')
+    roles, pages = {}, set()
+    for item in draft.materials:
+        mid = item.material_id
+        page = (mid, item.page_index)
+        if (len(mid) > 128 or '/' in mid or mid in ('.', '..') or item.page_index > 2147483647
+                or page in pages or roles.setdefault(mid, item.role) != item.role):
+            raise HTTPException(422, 'material_count_or_page_mismatch')
+        pages.add(page)
 
     images = [uploaded.file.read(MAX_IMAGE_BYTES + 1) for uploaded in files]
-    return store_case(draft, images)
+    return store_case(draft, images, 'upload')
 
 
-def store_case(draft, images):
-    if any(not data.startswith(PNG_HEADER) or len(data) > MAX_IMAGE_BYTES for data in images):
+def store_case(draft, images, source):
+    if any(not valid_png(data) for data in images):
         raise HTTPException(422, "invalid_png")
+    if source == 'upload':
+        require_upload_vision()
     case_id = uuid4().hex
-    storage.ensure_bucket()
-    stored = []
-    for position, (item, data) in enumerate(zip(draft.materials, images, strict=True)):
-        digest, key = storage.put_png(case_id, data)
-        stored.append(item.model_dump() | {"case_id": case_id, "position": position, "sha256": digest, "object_key": key})
-    db.create_case(case_id, draft.review_date, draft.declaration.model_dump(mode="json"), stored)
+    stored, attempted = [], set()
+    writing_case = False
+    try:
+        storage.ensure_bucket()
+        for position, (item, data) in enumerate(zip(draft.materials, images, strict=True)):
+            attempted.add(storage.png_key(case_id, data))
+            digest, key = storage.put_png(case_id, data)
+            stored.append(item.model_dump() | {'case_id': case_id, 'position': position, 'sha256': digest, 'object_key': key})
+        writing_case = True
+        db.create_case(case_id, draft.review_date, draft.declaration.model_dump(mode='json'), stored, source)
+    except Exception as exc:
+        # A lost commit acknowledgement is not proof of rollback. Fail closed.
+        try:
+            unused = db.unused_objects(attempted) if writing_case else attempted
+            for key in unused:
+                try:
+                    storage.remove_png(key)
+                except Exception:
+                    log.warning('Failed to clean an upload for case %s', case_id)
+        except Exception:
+            log.warning('Upload cleanup incomplete for case %s', case_id)
+        raise HTTPException(503, 'case_storage_failed') from exc
     return {"case_id": case_id, "material_sha256s": [item["sha256"] for item in stored]}
 
 
@@ -99,11 +151,13 @@ def create_demo_case(access: Access):
         case, images = read_demo(Path(os.environ["AUDIT_RULE_DIR"]).parent)
     except (OSError, StopIteration, KeyError, ValueError) as exc:
         raise HTTPException(503, "demo_bundle_unavailable") from exc
-    return store_case(CaseDraft.model_validate(case), images) | case
+    return store_case(CaseDraft.model_validate(case), images, 'demo') | case
 
 
 @app.post("/api/cases/{case_id}/runs", status_code=202)
 def create_run(case_id: str, draft: RunDraft, access: Access, idempotency_key: Annotated[str, Header(min_length=1, max_length=128)]):
+    if db.case_source(case_id) == 'upload' or os.getenv('AUDIT_VISION_MODE') == 'live':
+        require_upload_vision()
     path = Path(os.environ["AUDIT_RULE_DIR"]) / f"基础规则B001_{draft.rule_version}.json"
     try:
         policy = import_b001_policy(path)
@@ -140,6 +194,26 @@ def get_material(run_id: str, material_id: str, access: Access, page_index: int 
     return Response(storage.read_png(material), media_type="image/png")
 
 
+@app.get('/api/runs/{run_id}/trace')
+def get_trace(run_id: str, access: Access, response: Response, event_type: str | None = None,
+              stage: str | None = None, status: str | None = None,
+              attempt: int | None = Query(None, ge=0), download: bool = False):
+    run = read_run(run_id)
+    events = [trace.public_event(run_id, row) for row in db.trace_rows(run)]
+    filters = dict(event_type=event_type, stage=stage, status=status, attempt=attempt)
+    selected = [e for e in events if all(v is None or e[k] == v for k,v in filters.items())]
+    case = db.case_history(run['case_id'])
+    response.headers['Cache-Control'] = 'private, no-store'
+    if download:
+        response.headers['Content-Disposition'] = f'attachment; filename="trace-{trace.identifier(run_id)}.json"'
+    return dict(schema_version=2, trace_id=run_id, run_id=run_id, case_id=run['case_id'],
+                input={'review_date':case['review_date'], 'source':case['source'],
+                       'materials':[dict(m, material_id=trace.identifier(m['material_id'])) for m in case['materials']]},
+                rule_id='B001', rule_version=run['version'], policy_sha256=run['policy_sha256'],
+                state=run['state'], prediction=trace.safe(run['result']) if run['result'] else None,
+                summary=trace.summary(events), events=selected, last_seq=run['next_seq'])
+
+
 @app.get("/api/runs/{run_id}/events")
 def get_events(run_id: str, access: Access, last_event_id: Annotated[int, Header(ge=0)] = 0):
     read_run(run_id)
@@ -149,7 +223,7 @@ def get_events(run_id: str, access: Access, last_event_id: Annotated[int, Header
         while True:
             for row in db.read_events(run_id, after):
                 after = row["seq"]
-                data = json.dumps(row["data"], ensure_ascii=False)
+                data = json.dumps(trace.public_event(run_id, row), ensure_ascii=False)
                 yield f"id: {after}\nevent: {row['event']}\ndata: {data}\n\n"
             current = read_run(run_id)
             if current["state"] in db.TERMINAL and after >= current["next_seq"]:

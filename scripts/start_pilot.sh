@@ -14,11 +14,26 @@ export AUDIT_RULE_DIR="$bundle/01_规则包"
 export PYTHONPATH=backend
 python=backend/.venv/bin/python
 
-if [[ "$AUDIT_MODEL_MODE" == "live" ]]; then
-  required=(PI_MODEL PI_API_KEY)
-  if [[ "${AUDIT_VISION_MODE:-live}" == "live" ]]; then required+=(VISION_MODEL VISION_BASE_URL VISION_API_KEY); fi
-  if [[ "${AUDIT_EMBEDDING_MODE:-live}" == "live" ]]; then required+=(EMBEDDING_MODEL EMBEDDING_BASE_URL EMBEDDING_API_KEY); fi
-  for key in "${required[@]}"; do
+if [[ "${AUDIT_MODEL_MODE:-scripted}" == "live" ]]; then
+  node --experimental-strip-types --input-type=module - <<'JS'
+import { liveSettings } from "./services/pi-runtime/src/live-model.ts";
+try { liveSettings(process.env) } catch { console.error("pi_model_not_configured"); process.exit(2) }
+JS
+  if [[ -z "${AUDIT_VISION_MODE:-}" ]]; then
+    echo "Set AUDIT_VISION_MODE explicitly (ocr, scripted or live)" >&2; exit 2
+  fi
+fi
+if [[ "${AUDIT_VISION_MODE:-}" == "live" ]]; then
+  "$python" - <<'PY'
+from app.tools.vlm import settings, VisionError
+try:
+    settings()
+except VisionError as exc:
+    raise SystemExit(str(exc))
+PY
+fi
+if [[ "${AUDIT_EMBEDDING_MODE:-${AUDIT_MODEL_MODE:-scripted}}" == "live" ]]; then
+  for key in EMBEDDING_MODEL EMBEDDING_BASE_URL EMBEDDING_API_KEY; do
     if [[ -z "${!key:-}" ]]; then echo "Missing configuration: $key" >&2; exit 2; fi
   done
 fi

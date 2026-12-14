@@ -22,6 +22,9 @@ def test_same_materials_are_bound_to_two_distinct_policy_versions():
             }
             uploads = [("files", ("material.png", (base / item["relative_path"]).read_bytes(), "image/png")) for item in row["materials"]]
         response = client.post("/api/cases", data={"case": json.dumps(case)}, files=uploads)
+        if client.get('/health').json()['vision_mode'] != 'ocr':
+            assert response.status_code == 503 and response.json()['detail'] == 'local_ocr_required'
+            response = client.post('/api/demo/cases/90mm')
         assert response.status_code == 201, response.text
         key = uuid4().hex
         case_id = response.json()["case_id"]
@@ -37,3 +40,8 @@ def test_same_materials_are_bound_to_two_distinct_policy_versions():
         assert first.json()["run_id"] != second.json()["run_id"]
         assert first.json()["policy_sha256"] != second.json()["policy_sha256"]
         assert first.json()["material_sha256s"] == second.json()["material_sha256s"]
+        for _ in range(2):
+            detail = client.get(f'/api/cases/{case_id}').raise_for_status().json()
+            assert [r['run_id'] for r in detail['runs']] == [first.json()['run_id'], second.json()['run_id']]
+            assert [m['sha256'] for m in detail['materials']] == first.json()['material_sha256s']
+            assert 'object_key' not in str(detail)

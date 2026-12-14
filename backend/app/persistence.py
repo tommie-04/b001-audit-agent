@@ -5,6 +5,8 @@ from uuid import uuid4
 
 from sqlalchemy import create_engine, text
 
+from app import trace
+from app.tools import vlm
 from app.contracts import AuditInput, Evidence, Fact
 from app.rules.registry import B001Policy
 
@@ -26,15 +28,58 @@ def engine():
 
 
 def _event(db, run_id, name, data):
-    seq = db.execute(text("UPDATE audit_runs SET next_seq=next_seq+1 WHERE id=:id RETURNING next_seq"), {"id": run_id}).scalar_one()
+    seq, attempt, stamp, created = db.execute(text("""UPDATE audit_runs SET next_seq=next_seq+1 WHERE id=:id
+        RETURNING next_seq,attempt,clock_timestamp(),created_at"""), {"id": run_id}).one()
+    elapsed = round((stamp-created).total_seconds()*1000, 3) if created else None
+    if name == 'attempt_interrupted':
+        attempt -= 1
+    data = trace.event(run_id, seq, name, data, attempt, stamp, elapsed)
     db.execute(text("INSERT INTO run_events VALUES (:id,:seq,:event,CAST(:data AS jsonb))"),
                {"id": run_id, "seq": seq, "event": name, "data": as_json(data)})
 
 
-def create_case(case_id, review_date, declaration, materials):
+def case_history(case_id=None, page=1, size=20):
+    params = dict(workspace=WORKSPACE, id=case_id, limit=size+1, offset=(page-1)*size)
+    with engine().connect() as db:
+        rows = db.execute(text('''
+            SELECT id AS case_id, created_at, review_date, declaration, source
+            FROM cases WHERE workspace=:workspace AND (CAST(:id AS text) IS NULL OR id=:id)
+            ORDER BY created_at DESC NULLS LAST, id DESC LIMIT :limit OFFSET :offset
+        '''), params).mappings().all()
+        items = {r['case_id']: dict(r, runs=[]) for r in rows[:size]}
+        if items:
+            runs = db.execute(text('''
+                SELECT case_id, id AS run_id, version AS rule_version, state, policy_sha256, created_at
+                FROM audit_runs WHERE workspace=:workspace AND case_id=ANY(:ids)
+                ORDER BY version, created_at DESC NULLS LAST, id DESC
+            '''), dict(workspace=WORKSPACE, ids=list(items))).mappings()
+            for run in runs:
+                items[run['case_id']]['runs'].append(dict(run))
+        if case_id is not None:
+            if not items:
+                raise LookupError('case_not_found')
+            materials = _materials(db, case_id)
+            return dict(items[case_id], materials=[{k: m[k] for k in ('material_id', 'role', 'page_index', 'sha256')} for m in materials])
+        return dict(items=list(items.values()), page=page, has_more=len(rows)>size)
+
+
+def case_source(case_id):
+    with engine().connect() as db:
+        return db.execute(text('SELECT source FROM cases WHERE id=:id AND workspace=:workspace'),
+                          dict(id=case_id, workspace=WORKSPACE)).scalar_one_or_none()
+
+
+def unused_objects(keys):
+    with engine().connect() as db:
+        used = db.execute(text('SELECT object_key FROM materials WHERE object_key=ANY(:keys)'),
+                          dict(keys=list(keys))).scalars()
+        return keys.difference(used)
+
+
+def create_case(case_id, review_date, declaration, materials, source=None):
     with engine().begin() as db:
-        db.execute(text("INSERT INTO cases VALUES (:id,:workspace,:date,CAST(:declaration AS jsonb))"),
-                   {"id": case_id, "workspace": WORKSPACE, "date": review_date, "declaration": as_json(declaration)})
+        db.execute(text("INSERT INTO cases (id,workspace,review_date,declaration,source) VALUES (:id,:workspace,:date,CAST(:declaration AS jsonb),:source)"),
+                   {"id": case_id, "source": source, "workspace": WORKSPACE, "date": review_date, "declaration": as_json(declaration)})
         if materials:
             db.execute(text("INSERT INTO materials VALUES (:case_id,:material_id,:page_index,:position,:role,:sha256,:object_key)"), materials)
 
@@ -66,6 +111,12 @@ def create_run(case_id, idem_key, policy):
                 raise ScopeError("idempotency_conflict")
         else:
             db.execute(text("INSERT INTO outbox (run_id) VALUES (:id)"), {"id": run["id"]})
+            mode = os.getenv('AUDIT_VISION_MODE') or 'scripted'
+            _event(db, run["id"], "run_created", {
+                "rule_version": policy.version, "policy_sha256": policy.sha256, "vision_mode": mode,
+                "vision_profile_sha256": vlm.profile() if mode == 'live' else None,
+                "model_mode": os.getenv("AUDIT_MODEL_MODE", "scripted"),
+            })
             _event(db, run["id"], "queued", {"rule_version": policy.version, "policy_sha256": policy.sha256})
         return run_summary(run, _materials(db, case_id))
 
@@ -112,6 +163,18 @@ def read_events(run_id, after):
                           {"id": run_id, "seq": after}).mappings().all()
 
 
+def launch_profile(run):
+    with engine().connect() as db:
+        return db.execute(text("""SELECT data FROM run_events WHERE run_id=:id AND seq=1
+                                 AND event='run_created'"""), {"id": run["id"]}).scalar() or {}
+
+
+def trace_rows(run):
+    with engine().connect() as db:
+        return db.execute(text("""SELECT seq,event,data FROM run_events WHERE run_id=:id AND seq<=:seq
+                                ORDER BY seq"""), {'id':run['id'],'seq':run['next_seq']}).mappings().all()
+
+
 def claim(run_id):
     with engine().begin() as db:
         run = db.execute(text("""UPDATE audit_runs SET attempt=attempt+1,
@@ -120,7 +183,17 @@ def claim(run_id):
             WHERE id=:id AND state NOT IN ('completed','error')
               AND (lease_until IS NULL OR lease_until<now()) RETURNING *"""), {"id": run_id}).mappings().one_or_none()
         if run:
-            _event(db, run_id, "attempt_started", {"attempt": run["attempt"], "stage": run["state"]})
+            if run['attempt'] > 1:
+                _event(db, run_id, 'attempt_interrupted', {'error_code':'lease_expired'})
+            _event(db, run_id, 'attempt_started', {'stage':run['state'], 'rule_version':run['version'],
+                'policy_sha256':run['policy_sha256'], 'model_mode':os.getenv('AUDIT_MODEL_MODE','scripted'),
+                'vision_mode':os.getenv('AUDIT_VISION_MODE') or 'scripted',
+                'embedding_mode':os.getenv('AUDIT_EMBEDDING_MODE') or os.getenv('AUDIT_MODEL_MODE','scripted')})
+            if run['state'] == 'evidence_ready':
+                source = db.execute(text('SELECT max(attempt) FROM evidence WHERE run_id=:id AND id=ANY(:ids)'),
+                                    {'id':run_id,'ids':run['evidence_ids']}).scalar()
+                _event(db, run_id, 'checkpoint_restored', {'source':'checkpoint','source_attempt':source,
+                                                           'evidence_ids':run['evidence_ids']})
         return dict(run) if run else None
 
 
@@ -195,4 +268,4 @@ def finish(run, result):
         _owned(db, run)
         db.execute(text("UPDATE audit_runs SET state=:state,result=CAST(:result AS jsonb),lease_until=NULL WHERE id=:id"),
                    {"state": result.execution_status, "result": result.model_dump_json(), "id": run["id"]})
-        _event(db, run["id"], result.execution_status, {"label": result.label, "reason_code": result.reason_code})
+        _event(db, run["id"], result.execution_status, result.model_dump(mode='json'))

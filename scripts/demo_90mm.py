@@ -82,8 +82,7 @@ def main():
     try:
         with httpx.Client(base_url=args.base_url, timeout=12, headers={"Authorization": f"Bearer {os.environ['AUDIT_API_TOKEN']}"}) as client:
             assert client.get("/health").raise_for_status().json()["model_mode"] == args.mode
-            upload = client.post("/api/cases", data={"case": json.dumps(case, ensure_ascii=False)},
-                                 files=[("files", ("material.png", image, "image/png")) for image in images])
+            upload = client.post('/api/demo/cases/90mm')
             created = upload.raise_for_status().json()
             assert created["material_sha256s"] == hashes
             summary["case_id"] = created["case_id"]

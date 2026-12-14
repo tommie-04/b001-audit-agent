@@ -8,7 +8,10 @@ RuleVersion = Literal["3.0", "3.1"]
 Label = Literal["pass", "reject", "ambiguous"]
 Applicability = Literal["applicable", "not_applicable", "unknown"]
 MaterialRole = Literal["package_photos", "tag_photos", "certificate_pages"]
+SupplementalKind = Literal["product_name", "category", "brand", "product_model",
+                           "occluded", "glare", "blurred", "readable"]
 FactKind = Literal[
+    SupplementalKind,
     "carrier", "tag_connected", "label_model", "label_number",
     "certificate_number", "covered_models", "valid_from", "valid_until", "label_void", "certificate_void",
 ]
@@ -72,7 +75,7 @@ class Fact(Contract):
         if self.state != "known":
             if self.value is not None:
                 raise ValueError("missing and unreadable facts cannot carry a value")
-        elif self.kind in ("tag_connected", "label_void", "certificate_void"):
+        elif self.kind in ("tag_connected", "label_void", "certificate_void", "occluded", "glare", "blurred", "readable"):
             if not isinstance(self.value, bool):
                 raise ValueError("status must be a boolean")
         elif self.kind == "carrier":

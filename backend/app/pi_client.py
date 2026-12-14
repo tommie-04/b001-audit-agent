@@ -4,7 +4,7 @@ import time
 
 import httpx
 
-from app import persistence as db
+from app import persistence as db, trace
 from app.scope import issue_token
 
 
@@ -13,9 +13,13 @@ class CollectionError(ValueError):
 
 
 def collect(run, task):
+    profile = db.launch_profile(run)
+    if os.getenv('AUDIT_MODEL_MODE') == 'live' and profile.get('model_mode') != 'live':
+        raise CollectionError('model_profile_changed')
     expires_at = int(time.time()) + 120
     message = {
         "run_id": task.run_id, "rule_version": task.rule_version,
+        "model_mode": profile.get("model_mode", "scripted"),
         "materials": [{key: getattr(m, key) for key in ("material_id", "page_index", "role")} for m in task.materials],
     }
     url = os.environ["AUDIT_PI_URL"].rstrip("/") + f"/internal/runs/{task.run_id}/collect"
@@ -29,9 +33,8 @@ def collect(run, task):
                     continue
                 item = json.loads(line)
                 name = item.get("type")
-                if name in ("tool_started", "tool_finished"):
-                    details = {key: item[key] for key in ("tool", "call_id", "ok", "clause_refs", "evidence_id", "memory", "elapsed_ms", "error_code") if key in item}
-                    db.append_event(run, name, details)
+                if name in trace.PI_EVENTS:
+                    db.append_event(run, name, item)
                 elif name == "collected":
                     ids = item.get("evidence_ids")
                 elif name == "run_error":

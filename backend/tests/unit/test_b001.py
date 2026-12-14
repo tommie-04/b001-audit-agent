@@ -158,3 +158,16 @@ def test_scope_and_unknown_processing(audit_fixture):
     assert evaluate_b001(task.model_copy(update={"declaration":decl}),facts,evidence,policy).applicability=="unknown"
     decl=decl.model_copy(update={"category":"其他"})
     assert evaluate_b001(task.model_copy(update={"declaration":decl}),facts,evidence,policy).applicability=="not_applicable"
+
+
+@pytest.mark.parametrize("version", ["3.0", "3.1"])
+def test_outer_package_with_connected_tag_requires_review(audit_fixture, version):
+    task, facts, evidence, policy = audit_fixture(90, version)
+    facts[0] = facts[0].model_copy(update={"value": "outer_package"})
+    result = evaluate_b001(task, facts, evidence, policy)
+    assert (result.label, result.reason_code) == ("ambiguous", "carrier_conflict")
+    assert result.clause_ids == ("B001.2",)
+    assert "e-pack" in result.evidence_ids
+    # The same package, without contradictory evidence, remains eligible.
+    del facts[1]
+    assert evaluate_b001(task, facts, evidence, policy).label == "pass"

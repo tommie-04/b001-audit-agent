@@ -47,7 +47,39 @@ Pi 每轮收到上轮工具结果，可查条款、列材料或检查某页。�
 
 公开案例用于开发回归，留出集由项目自建。竞赛隐藏集和真实商家照片的准确率未知。供应商超时等执行错误与材料本身的“不确定”分别记录。
 
-## 本地运行
+## 审核追踪与视觉取证
+
+工作台用同一条运行记录串联工具调用、图像取证、证据检查点和规则判定。历史案件可以按版本回放并跳转原图。通过 `GET /api/runs/{run_id}/trace?download=true` 导出脱敏事件，按 `seq` 排序，按 `attempt` 区分重试。
+
+[百炼配置](config/bailian.md)支持分别指定调度模型和视觉模型。默认关闭图片外发。视觉模型提取字段，Python 按冻结版本判定。同一标签同时出现外包装载体和附签已连接两条矛盾证据时，B001.2 标记为需要复核。若另有明确违规，仍按违规处理。视觉响应格式不合规时，Trace 记录校验原因和可用的字段位置，不写入模型原文。
+
+## 本地工作台（自主上传）
+
+macOS 已准备好 Python、Pi、前端依赖、本机 BGE 权重和 Swift OCR 时，可直接复用以下启动方式（不安装依赖）。首次准备见下文 `start_local_ocr.sh`。使用示例环境，仅绑定本机。启动脚本先执行 Alembic 增量迁移，再索引并启动各服务。
+
+```bash
+export PACK="$HOME/Downloads/O2_AI商品审核官_资料包"
+export AUDIT_VISION_MODE=ocr AUDIT_OCR_BIN="$PWD/local-data/bin/vision"
+export AUDIT_EMBEDDING_MODE=local AUDIT_EMBEDDING_DIR="$PWD/local-data/bge-small-zh-v1.5"
+docker compose up -d --wait
+bash scripts/start_pilot.sh "$PACK"
+```
+
+第二个终端（同样在仓库根目录）：
+
+```bash
+curl -fsS http://127.0.0.1:8000/health
+npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+打开 http://127.0.0.1:5173/ 。`scripted + ocr + local` 表示固定工具策略、真实本机识图、本机 BGE，不是模型自主调度。若令牌与示例不同，在连接设置中授权。首页选择新建案件；示例案件是独立的静态记录，点击运行才会生成新的示例案件。
+
+- 用合成图片填写申报（例如 Q、桌面灯、可充电、90 mm），选择包装、附签或证明页，确认预览和源页码，选择一个或两个版本提交。每页 10 MiB、最长边 8192 像素、最多 1600 万像素，共 1–8 页。JPEG 在浏览器按方向转成 PNG，摘要与证据对应提交的 PNG。普通上传需启用本机 OCR 或显式授权并配置在线视觉取证。预检不适用或适用性未知可能不调用 OCR。
+- 在运行记录查看工具、耗时及回放，复核证据查看原图与区域。启动失败在当前页按版本重试，复用幂等键；执行失败后主动重新审核会新建一次运行。历史入口只读，不重启任务。
+- 新浏览器重新授权，从历史案件按型号或 ID 找回案件。可用 `GET /api/cases?page=1&size=10`、`GET /api/cases/{case_id}` 核对运行 ID。重启应用后再次查验。旧案件创建时间未知，排在新案件之后。保留 Compose 命名卷，不要用 `down -v` 清理。
+- 本地 OCR 全栈浏览器测试在 `frontend` 运行 `AUDIT_E2E=1 npm run test:browser`，需要可用的 Playwright Chromium，或设置 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` 指向本机 Chrome。测试会写入合成案件，请使用隔离的测试库、队列和对象桶。
+
+## 本地运行（准备依赖与示例）
 
 需要 Python 3.12、uv、Node.js 24、Docker Compose 和解压后的学生资料包。以下命令在仓库根目录执行。只看交互可直接打开在线展示或启动 frontend。
 
@@ -79,7 +111,7 @@ macOS 可直接运行下面的启动器，它会准备已锁定的依赖、校�
 bash scripts/start_local_ocr.sh "$PACK"
 ~~~
 
-要复跑全服务公开审核，在另一个终端运行下列命令。每次指定新输出目录。预测阶段只读取输入，评分插件随后读取公开参考。
+要复跑全服务公开审核，须使用上述本地 OCR 配置，在另一个终端运行下列命令。每次指定新输出目录。预测阶段只读取输入，评分插件随后读取公开参考。
 
 ~~~bash
 export PACK="$HOME/Downloads/O2_AI商品审核官_资料包"

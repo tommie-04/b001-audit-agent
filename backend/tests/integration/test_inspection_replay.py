@@ -39,6 +39,7 @@ def test_inspection_replays_the_original_observation_and_binds_call_id_to_page(m
         calls.append(eid)
         return (ImageRead(observation="型号 A", fields=[]),
                 [Fact(kind="label_model", subject_id="page1-label", value="A", state="known", evidence_ids=(eid,))])
+    monkeypatch.setenv('AUDIT_VISION_MODE', 'ocr')
     monkeypatch.setattr(mcp, "read_image", read)
     first = mcp.inspect_material("package", 1, "package", "call", None)
     assert mcp.inspect_material("package", 1, "package", "call", None) == first

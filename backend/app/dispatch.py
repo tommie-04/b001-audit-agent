@@ -7,7 +7,7 @@ from redis.exceptions import ConnectionError as RedisConnectionError, TimeoutErr
 from sqlalchemy.exc import OperationalError
 from sqlalchemy import text
 
-from app.persistence import engine
+from app.persistence import engine, _event
 
 STREAM = "audit.runs"
 GROUP = "audit-workers"
@@ -23,7 +23,10 @@ def publish_one(redis):
                                     ORDER BY run_id FOR UPDATE SKIP LOCKED LIMIT 1""")).scalar_one_or_none()
         if run_id is None:
             return False
+        attempt = db.execute(text("SELECT attempt FROM audit_runs WHERE id=:id FOR UPDATE"), {"id":run_id}).scalar_one()
         redis.xadd(STREAM, {"run_id": run_id})
+        if not attempt:
+            _event(db, run_id, "dispatched", {"source":"redis"})
         db.execute(text("UPDATE outbox SET published=true WHERE run_id=:run_id"), {"run_id": run_id})
         return True
 

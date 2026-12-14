@@ -29,9 +29,17 @@ def ensure_bucket():
         store().create_bucket(Bucket=bucket())
 
 
+def png_key(case_id, image):
+    return f'{case_id}/{hashlib.sha256(image).hexdigest()}.png'
+
+
+def remove_png(key):
+    store().delete_object(Bucket=bucket(), Key=key)
+
+
 def put_png(case_id, image):
     digest = hashlib.sha256(image).hexdigest()
-    key = f"{case_id}/{digest}.png"
+    key = png_key(case_id, image)
     store().put_object(Bucket=bucket(), Key=key, Body=image, ContentType="image/png")
     return digest, key
 

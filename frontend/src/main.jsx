@@ -20,11 +20,14 @@ import {
   Settings2,
 } from 'lucide-react'
 import { example, preview } from './preview'
-import { createCase, launch, request, versions, watchRun } from './client'
+import { createCase, getCase, launch, request, versions } from './client'
+import { History, RunPicker } from './History'
+import { RunMonitor, applyUpdate } from './RunMonitor'
 import { Diagram } from './Diagram'
 import { CaseForm, Modal } from './CaseForm'
 import { Comparison, Evidence, Timeline } from './Review'
 import './style.css'
+import './workspace.css'
 
 const navs = [
   ['overview', '审核工作台', LayoutDashboard],
@@ -50,52 +53,7 @@ function save(key, value) {
     /* Browser storage is optional. */
   }
 }
-function fresh(meta) {
-  return {
-    ...meta,
-    runs: Object.fromEntries(
-      Object.keys(meta.keys).map((v) => [v, { state: 'queued' }]),
-    ),
-    events: {},
-  }
-}
-function recover() {
-  if (hosted) return preview
-  try {
-    const meta = JSON.parse(read(sessionKey))
-    if (meta?.case_id && meta.keys && meta.materials && meta.declaration)
-      return fresh(meta)
-  } catch {
-    /* A stale session resumes at the sample. */
-  }
-  return preview
-}
-function Monitor({ caseId, version, runKey, token, update }) {
-  const updateRef = useRef(update)
-  updateRef.current = update
-  useEffect(() => {
-    const controller = new AbortController(),
-      signal = controller.signal
-    const patch = (kind, value) => {
-      if (!signal.aborted) updateRef.current(caseId, version, kind, value)
-    }
-    async function start() {
-      const run = await launch(caseId, version, runKey, token, signal)
-      patch('start', run)
-      await watchRun({
-        id: run.run_id,
-        token,
-        signal,
-        onEvent: (e) => patch('event', e),
-        onState: (s) => patch('state', s),
-        onConnection: (c) => patch('connection', c),
-      })
-    }
-    start().catch((err) => patch('issue', err.message))
-    return () => controller.abort()
-  }, [caseId, version, runKey, token])
-  return null
-}
+const currentKey = sessionKey + ':id'
 function Hero({ data, busy, onDemo }) {
   const d = data.declaration
   return (
@@ -103,14 +61,18 @@ function Hero({ data, busy, onDemo }) {
       <div className="hero-content">
         <div className="hero-kicker">
           <Box size={15} />
-          {data.preview ? '示例案件 · 历史记录' : '当前审核案件'}
+          {data.preview
+            ? '静态示例 · 已保存记录'
+            : data.source === 'demo'
+              ? '示例运行'
+              : '当前审核案件'}
         </div>
         <h2>
           {d.declared_model || d.category || '未填写型号'}
           <span>
-            {d.declared_model
-              ? [d.power_mode, d.category].filter(Boolean).join('')
-              : ''}
+            {[d.power_mode, d.declared_model && d.category]
+              .filter(Boolean)
+              .join(' · ')}
           </span>
         </h2>
         <div className="hero-fields">
@@ -150,7 +112,14 @@ function Hero({ data, busy, onDemo }) {
   )
 }
 function App() {
-  const [data, setData] = useState(recover),
+  const [home, setHome] = useState(!hosted)
+  const [opening, setOpening] = useState(() =>
+    hosted ? null : read(currentKey),
+  )
+  const [vision, setVision] = useState('')
+  const [revision, setRevision] = useState(0)
+  const submitting = useRef(false)
+  const [data, setData] = useState(preview),
     [nav, setNav] = useState('overview'),
     [version, setVersion] = useState('3.0')
   const [modal, setModal] = useState(null),
@@ -175,13 +144,56 @@ function App() {
         return r.json()
       })
       .then((r) => {
-        if (!controller.signal.aborted) setHealth(r.model_mode || 'online')
+        if (!controller.signal.aborted) {
+          setHealth(r.model_mode || 'online')
+          setVision(r.vision_mode)
+        }
       })
       .catch(() => {
         if (!controller.signal.aborted) setHealth('offline')
       })
     return () => controller.abort()
   }, [refresh])
+  useEffect(() => {
+    if (!opening) return
+    const controller = new AbortController()
+    getCase(token, opening, controller.signal)
+      .then((item) => {
+        if (controller.signal.aborted) return
+        const runs = {}
+        for (const run of item.runs) runs[run.rule_version] ??= run
+        setRevision((n) => n + 1)
+        setData({ ...item, history: item.runs, runs, events: {} })
+        save(currentKey, item.case_id)
+        setVersion(Object.keys(runs)[0])
+        setHome(false)
+        setOpening(null)
+        setError('')
+        selectNav('overview')
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) setError(err.message)
+      })
+    return () => controller.abort()
+  }, [opening, token, refresh])
+  async function startVersion(id, v, key) {
+    setData((prev) =>
+      prev.case_id !== id
+        ? prev
+        : {
+            ...prev,
+            keys: { ...prev.keys, [v]: key },
+            runs: { ...prev.runs, [v]: { state: 'starting' } },
+            events: { ...prev.events, [v]: [] },
+          },
+    )
+    try {
+      const run = await launch(id, v, key, token)
+      update(id, v, { ...run, state: 'queued' })
+    } catch (err) {
+      update(id, v, { issue: err.message, state: 'not_started' })
+    }
+  }
   function show(which) {
     setError('')
     setModal(which)
@@ -191,7 +203,8 @@ function App() {
       show('guide')
       return
     }
-    if (busy) return
+    if (submitting.current) return
+    submitting.current = true
     setBusy(true)
     setError('')
     try {
@@ -207,8 +220,15 @@ function App() {
           (chosen || versions).map((v) => [v, crypto.randomUUID()]),
         ),
       }
-      save(sessionKey, JSON.stringify(meta))
-      setData(fresh(meta))
+      save(currentKey, meta.case_id)
+      setOpening(null)
+      setHome(false)
+      const runs = Object.fromEntries(
+        Object.keys(meta.keys).map((v) => [v, {}]),
+      )
+      setData({ ...meta, source: draft ? 'upload' : 'demo', runs, events: {} })
+      for (const [v, key] of Object.entries(meta.keys))
+        startVersion(meta.case_id, v, key)
       setVersion(Object.keys(meta.keys)[0])
       setRetries({})
       setNav('overview')
@@ -216,47 +236,31 @@ function App() {
     } catch (err) {
       setError(err.message)
     } finally {
+      submitting.current = false
       setBusy(false)
     }
   }
-  function update(caseId, v, kind, value) {
-    setData((prev) => {
-      if (prev.case_id !== caseId) return prev
-      const old = prev.runs[v]
-      if (kind === 'event') {
-        const events = prev.events[v] || []
-        if (events.some((e) => e.id === value.id)) return prev
-        const state =
-          { attempt_started: 'collecting', evidence_ready: 'evidence_ready' }[
-            value.event
-          ] || old.state
-        return {
-          ...prev,
-          events: { ...prev.events, [v]: [...events, value] },
-          runs: { ...prev.runs, [v]: { ...old, state } },
-        }
-      }
-      const patch =
-        kind === 'connection'
-          ? { connection: value }
-          : kind === 'issue'
-            ? { issue: value }
-            : kind === 'start'
-              ? { run_id: value.run_id, issue: null }
-              : value
-      return { ...prev, runs: { ...prev.runs, [v]: { ...old, ...patch } } }
-    })
+  function update(caseId, v, patch, event) {
+    setData((prev) =>
+      prev.case_id === caseId && prev.runs[v]
+        ? applyUpdate(prev, v, patch, event)
+        : prev,
+    )
   }
   function selectNav(n) {
     setNav(n)
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
-  function viewEvidence(v) {
+  const [evidenceChoice, setEvidenceChoice] = useState(null)
+  function viewEvidence(v, id = null) {
+    setEvidenceChoice(id)
     setVersion(v)
     selectNav('evidence')
   }
   function viewPreview() {
-    save(sessionKey, null)
+    save(currentKey, null)
+    setOpening(null)
+    setHome(false)
     setData(preview)
     setVersion('3.0')
     setError('')
@@ -270,23 +274,31 @@ function App() {
       ? '静态演示'
       : {
           loading: '正在连接',
-          scripted: 'Scripted 模式',
-          live: 'Live 模式',
+          scripted: '固定策略',
+          live: '真实推理',
           offline: '服务离线',
         }[health] || '服务在线'
   return (
     <div className="shell">
       {!data.preview &&
-        Object.entries(data.keys).map(([v, key]) => (
-          <Monitor
-            key={key + '-' + (retries[v] || 0)}
-            caseId={data.case_id}
-            version={v}
-            runKey={key}
-            token={token}
-            update={update}
-          />
-        ))}
+        Object.entries(data.runs).map(
+          ([v, run]) =>
+            run.run_id && (
+              <RunMonitor
+                key={`${revision}-${run.run_id}-${retries[v] || 0}`}
+                id={run.run_id}
+                archived={data.history?.some(
+                  (r) =>
+                    r.run_id === run.run_id &&
+                    ['completed', 'error'].includes(r.state),
+                )}
+                token={token}
+                onChange={(patch, event) =>
+                  update(data.case_id, v, patch, event)
+                }
+              />
+            ),
+        )}
       <aside>
         <div className="brand">
           <span className="brand-mark">
@@ -303,6 +315,7 @@ function App() {
             <button
               key={id}
               aria-current={id === nav ? 'page' : undefined}
+              disabled={home && id !== 'overview'}
               className={id === nav ? 'active' : ''}
               onClick={() => selectNav(id)}
             >
@@ -369,12 +382,50 @@ function App() {
                 项目文档
               </a>
             ) : (
-              <button className="button primary" onClick={() => show('case')}>
-                <Plus size={16} />
-                新建案件
-              </button>
+              <div className="actions">
+                <button
+                  className="button"
+                  disabled={busy}
+                  onClick={viewPreview}
+                >
+                  示例案件
+                </button>
+                <button
+                  className="button"
+                  disabled={busy}
+                  onClick={() => show('history')}
+                >
+                  历史案件
+                </button>
+                <button
+                  className="button primary"
+                  disabled={busy}
+                  onClick={() => show('case')}
+                >
+                  <Plus size={16} />
+                  新建案件
+                </button>
+              </div>
             )}
           </header>
+          {!hosted && (
+            <div className="mode-line">
+              当前服务 · {modelLabel} ·{' '}
+              {isOffline
+                ? '无法连接 API'
+                : {
+                    ocr: '本地 OCR',
+                    scripted: '仅限固定示例',
+                    live: '在线视觉 · 图片将发送至模型服务',
+                  }[vision] || '检测中'}
+              <button
+                className="text-button"
+                onClick={() => setRefresh((n) => n + 1)}
+              >
+                重新连接
+              </button>
+            </div>
+          )}
           {error && !modal && (
             <div className="error-banner" role="alert">
               {error}
@@ -386,16 +437,62 @@ function App() {
               </button>
             </div>
           )}
-          {nav === 'overview' ? (
+          {opening ? (
+            <p className="empty">
+              {error
+                ? '案件读取失败，请重新连接或选择其他案件。'
+                : '正在读取历史案件…'}
+            </p>
+          ) : home ? (
+            <section className="landing">
+              <span>B001 / 商品合规</span>
+              <h2>新建审核</h2>
+              <p>
+                填写商品申报，上传包装、附签与证明图片，按 3.0 或 3.1
+                审核，支持双版本对照。
+              </p>
+              <button className="button primary" onClick={() => show('case')}>
+                上传材料 <ArrowRight size={16} />
+              </button>
+            </section>
+          ) : nav === 'overview' ? (
             <>
               <Hero data={data} busy={busy} onDemo={() => submit()} />
-              <Comparison
+              <RunPicker
                 data={data}
-                onEvidence={viewEvidence}
-                onRetry={(v) =>
-                  setRetries((r) => ({ ...r, [v]: (r[v] || 0) + 1 }))
+                onPick={(v, run) =>
+                  setData((old) => ({
+                    ...old,
+                    runs: { ...old.runs, [v]: run },
+                    events: { ...old.events, [v]: [] },
+                  }))
                 }
               />
+              {!activeVersion && (
+                <p className="empty">案件已保存，尚未启动审核。</p>
+              )}
+              {activeVersion && (
+                <Comparison
+                  data={data}
+                  onEvidence={viewEvidence}
+                  onTrace={(v) => {
+                    setVersion(v)
+                    selectNav('events')
+                  }}
+                  onRetry={(v) => {
+                    if (!data.runs[v].run_id)
+                      return startVersion(data.case_id, v, data.keys[v])
+                    if (
+                      !data.runs[v].issue &&
+                      data.runs[v].state === 'error' &&
+                      data.keys
+                    )
+                      return startVersion(data.case_id, v, crypto.randomUUID())
+                    update(data.case_id, v, { issue: null })
+                    setRetries((r) => ({ ...r, [v]: (r[v] || 0) + 1 }))
+                  }}
+                />
+              )}
               <div className="section-title content-title">
                 <div>
                   <h2>审核明细</h2>
@@ -438,6 +535,7 @@ function App() {
             </>
           ) : nav === 'evidence' ? (
             <Evidence
+              initialChoice={evidenceChoice}
               data={data}
               version={activeVersion}
               onVersion={setVersion}
@@ -445,18 +543,38 @@ function App() {
             />
           ) : (
             <Timeline
+              token={token}
+              onEvidence={viewEvidence}
               data={data}
               version={activeVersion}
               onVersion={setVersion}
             />
           )}
-          {!data.preview && (
-            <button className="text-button back" onClick={viewPreview}>
-              返回历史示例
+          {!hosted && !home && (
+            <button
+              className="text-button back"
+              onClick={() => {
+                viewPreview()
+                setHome(true)
+              }}
+            >
+              返回首页
             </button>
           )}
         </main>
       </div>
+      {modal === 'history' && (
+        <History
+          token={token}
+          onClose={() => setModal(null)}
+          onOpen={(id) => {
+            setModal(null)
+            setError('')
+            setOpening(id)
+            setRefresh((n) => n + 1)
+          }}
+        />
+      )}
       {modal === 'case' && (
         <CaseForm
           busy={busy}

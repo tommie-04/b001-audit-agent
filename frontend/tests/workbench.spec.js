@@ -4,7 +4,7 @@ const recording = JSON.parse(
   readFileSync(new URL('../src/recording.json', import.meta.url), 'utf8'),
 )
 const png = Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aJ1sAAAAASUVORK5CYII=',
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==',
   'base64',
 )
 const nav = (page, label) =>
@@ -17,6 +17,7 @@ test('opens both archived verdicts, switches evidence and replays events', async
   page,
 }, info) => {
   await page.goto('/')
+  await page.getByText('示例案件', { exact: true }).click()
   await expect(page.getByText('通过', { exact: true })).toBeVisible()
   await expect(page.getByText('驳回', { exact: true })).toBeVisible()
   await shot(page, info, 'workbench-overview')
@@ -41,6 +42,7 @@ test('mobile navigation, modal keyboard dismissal and content fit', async ({
 }, info) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
+  await page.getByText('示例案件', { exact: true }).click()
   await expect(active(page)).toBeVisible()
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
@@ -65,6 +67,17 @@ test('submits multipart case, resumes authenticated events, fetches chosen origi
   await page.route('**/api/**', async (route) => {
     const u = new URL(route.request().url()),
       headers = route.request().headers()
+    if (u.pathname === '/api/cases/uploaded')
+      return route.fulfill({
+        json: {
+          case_id: 'uploaded',
+          declaration: { declared_model: '测试型号' },
+          materials: [],
+          runs: [
+            { rule_version: '3.0', run_id: run.run_id, state: 'completed' },
+          ],
+        },
+      })
     if (u.pathname.endsWith('/cases')) {
       body = route.request().postDataBuffer().toString('latin1')
       auth = headers.authorization
@@ -117,6 +130,7 @@ test('submits multipart case, resumes authenticated events, fetches chosen origi
   await page
     .getByLabel('上传 PNG 1')
     .setInputFiles({ name: 'page.png', mimeType: 'image/png', buffer: png })
+  await expect(page.getByAltText('预览 page.png')).toBeVisible()
   await page.getByLabel('B001 v3.1').uncheck()
   await page.getByRole('button', { name: '提交审核' }).click()
   await expect(page.getByText('通过', { exact: true })).toBeVisible()
@@ -132,8 +146,7 @@ test('submits multipart case, resumes authenticated events, fetches chosen origi
   await expect(page.getByLabel('证据区域')).toHaveCount(0)
   await page.reload()
   await expect(page.getByText('通过', { exact: true })).toBeVisible()
-  expect(keys.length).toBe(2)
-  expect(keys[1]).toBe(keys[0])
+  expect(keys.length).toBe(1)
 })
 test('runs both rules against the real stack and reads protected evidence', async ({
   page,
@@ -149,6 +162,7 @@ test('runs both rules against the real stack and reads protected evidence', asyn
     await page.getByLabel('API 访问令牌').fill(process.env.AUDIT_API_TOKEN)
     await page.getByRole('button', { name: '保存连接' }).click()
   }
+  await page.getByText('示例案件', { exact: true }).click()
   await active(page).click()
   await expect(active(page)).toHaveCount(0)
   await expect(page.getByText('通过', { exact: true })).toBeVisible({

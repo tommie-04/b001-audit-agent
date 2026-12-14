@@ -2,6 +2,17 @@ import React, { useRef, useState, useEffect } from 'react'
 import { Plus, X, Upload, FileImage } from 'lucide-react'
 import { roles } from './preview'
 import { versions } from './client'
+import { prepareImage } from './images'
+
+function Thumbnail({ file }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const url = URL.createObjectURL(file)
+    ref.current.src = url
+    return () => URL.revokeObjectURL(url)
+  }, [file])
+  return <img ref={ref} alt={'预览 ' + file.name} />
+}
 
 export function Modal({ title, onClose, children }) {
   const ref = useRef(null)
@@ -45,6 +56,34 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
   const [rows, setRows] = useState([
     { id: crypto.randomUUID(), role: 'package_photos', page: 1, file: null },
   ])
+  const [decoding, setDecoding] = useState(false)
+  async function choose(input, row) {
+    const files = Array.from(input.files)
+    input.value = ''
+    if (!files.length) return
+    if (files.length + rows.length > 9) return setValidation('最多 8 页材料。')
+    setDecoding(true)
+    setValidation('')
+    try {
+      const next = []
+      for (const file of files) next.push(await prepareImage(file))
+      setRows(
+        rows.flatMap((r) =>
+          r.id !== row.id
+            ? [r]
+            : next.map((file, i) =>
+                i
+                  ? { id: crypto.randomUUID(), role: row.role, page: 1, file }
+                  : { ...r, file },
+              ),
+        ),
+      )
+    } catch (err) {
+      setValidation(err.message)
+    } finally {
+      setDecoding(false)
+    }
+  }
   const [selected, setSelected] = useState(versions)
   const [validation, setValidation] = useState('')
   const patch = (id, data) =>
@@ -58,9 +97,12 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
       !selected.length ||
       rows.some((row) => !row.file || row.file.size > 10 * 1024 * 1024)
     ) {
-      setValidation('请选择规则版本，并为每页材料上传一张不超过 10 MB 的 PNG。')
+      setValidation(
+        '请选择规则版本，并为每页上传不超过 10 MiB 的 PNG 或 JPEG。',
+      )
       return
     }
+    setValidation('')
     const declaration = {}
     for (const key of [
       'market',
@@ -90,6 +132,10 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
       <form onSubmit={submit}>
         <fieldset disabled={busy}>
           <legend>商品申报</legend>
+          <p className="caption">
+            B001 适用于 Q
+            市场的可充电桌面灯。请填写实际申报，缺少适用性信息时可能直接进入待复核。
+          </p>
           <div className="form-grid">
             {[
               ['商品型号', 'declared_model', 'EDU-753'],
@@ -123,8 +169,12 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
             </label>
           </div>
         </fieldset>
-        <fieldset disabled={busy}>
+        <fieldset disabled={busy || decoding}>
           <legend>材料页</legend>
+          <p className="caption">
+            最多 8 页 · 每页 10 MiB · JPEG 自动转
+            PNG，点击预览替换。请核对各页类型。
+          </p>
           {rows.map((row, i) => (
             <div className="upload-row" key={row.id}>
               <label>
@@ -147,6 +197,7 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
                   aria-label={'源页码 ' + (i + 1)}
                   type="number"
                   min="1"
+                  max="2147483647"
                   required
                   value={row.page}
                   onChange={(e) => patch(row.id, { page: e.target.value })}
@@ -154,23 +205,31 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
               </label>
               <label className="file-label">
                 <span>
-                  <FileImage size={15} />
-                  {row.file?.name || '选择 PNG'}
+                  {row.file ? (
+                    <Thumbnail file={row.file} />
+                  ) : (
+                    <FileImage size={15} />
+                  )}
+                  {row.file?.name || '选择 PNG / JPEG'}
                 </span>
                 <input
                   aria-label={'上传 PNG ' + (i + 1)}
                   type="file"
-                  accept="image/png"
-                  required
-                  onChange={(e) => patch(row.id, { file: e.target.files[0] })}
+                  accept="image/png,image/jpeg"
+                  multiple={!row.file}
+                  onChange={(e) => choose(e.target, row)}
                 />
               </label>
-              {rows.length > 1 && (
+              {(rows.length > 1 || row.file) && (
                 <button
                   type="button"
                   aria-label={'移除材料 ' + (i + 1)}
                   className="icon-button"
-                  onClick={() => setRows(rows.filter((r) => r.id !== row.id))}
+                  onClick={() =>
+                    rows.length === 1
+                      ? patch(row.id, { file: null })
+                      : setRows(rows.filter((r) => r.id !== row.id))
+                  }
                 >
                   <X size={16} />
                 </button>
@@ -221,12 +280,12 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
         </fieldset>
         {(validation || error) && (
           <p role="alert" className="error">
-            {error || validation}
+            {validation || error}
           </p>
         )}
-        <button className="button primary" disabled={busy}>
+        <button className="button primary" disabled={busy || decoding}>
           <Upload size={16} />
-          {busy ? '提交中…' : '提交审核'}
+          {busy ? '提交中…' : decoding ? '解码中…' : '提交审核'}
         </button>
       </form>
     </Modal>

@@ -23,7 +23,12 @@ def process(redis, message_id, fields):
         return
     try:
         task, policy = db.load_input(run)
+        start = time.perf_counter()
         result = preflight_b001(task, policy)
+        decision_ms = (time.perf_counter()-start)*1000
+        preflight = result is not None
+        db.append_event(run, 'preflight_finished', {'preflight':preflight, 'elapsed_ms':decision_ms,
+            'rule_version':task.rule_version, 'applicability':result.applicability if result else 'applicable'})
         if result is None:
             resuming = run["state"] == "evidence_ready"
             if resuming:
@@ -37,7 +42,13 @@ def process(redis, message_id, fields):
                 raise CollectionError("collection_incomplete")
             if not resuming:
                 db.checkpoint(run, ids)
+            start = time.perf_counter()
             result = evaluate_b001(task, facts, evidence, policy)
+            decision_ms = (time.perf_counter()-start)*1000
+        size = task.declaration.package_longest_edge_mm
+        db.append_event(run, 'rule_decided', result.model_dump(mode='json') | {
+            'elapsed_ms':decision_ms, 'preflight':preflight, 'threshold_mm':float(policy.tag_threshold_mm),
+            'below_threshold':size < policy.tag_threshold_mm if size is not None and 'B001.2' in result.clause_ids else None})
     except db.ScopeError as exc:
         if str(exc) == "stale_attempt":
             return

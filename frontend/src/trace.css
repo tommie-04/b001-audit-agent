@@ -1,0 +1,138 @@
+.trace-link {
+  margin-top: 12px;
+}
+.trace-overview {
+  margin-bottom: 18px;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 0;
+}
+.trace-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.trace-tools h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.trace-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.trace-metrics div {
+  display: grid;
+  background: #fafcf8;
+  gap: 7px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.trace-metrics small,
+.trace-description small {
+  color: var(--quiet);
+  font-size: 12px;
+}
+.trace-metrics strong {
+  font-size: 16px;
+  color: var(--forest);
+}
+.compare-scroll {
+  overflow: auto;
+  margin-top: 12px;
+}
+.compare-scroll table {
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+.compare-scroll th,
+.compare-scroll td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.trace-current {
+  color: var(--forest);
+  background: #eff6ec;
+  font-weight: 600;
+}
+.trace-tools.filters {
+  padding: 14px 16px;
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--line);
+}
+.filters select {
+  width: auto;
+  max-width: 100%;
+  font-size: 12px;
+  min-height: 32px;
+  padding: 5px 9px;
+  margin: 0;
+}
+.trace-row summary {
+  padding-left: calc(15px + var(--depth) * 14px);
+  flex-wrap: wrap;
+}
+.trace-row summary strong {
+  min-width: 96px;
+}
+.trace-row summary small {
+  margin-left: auto;
+  font: 12px var(--mono);
+}
+.trace-row summary svg {
+  margin-left: 4px;
+}
+.trace-row summary:hover,
+.trace-row[open] summary {
+  background: #f5f8f3;
+}
+.trace-row[data-state='error'] summary {
+  color: #993c30;
+  background: #fff4f0;
+}
+.trace-description {
+  padding: 0 18px 12px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.trace-description button {
+  margin: 10px 12px 0 0;
+}
+.trace-row pre {
+  max-height: 330px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 730px) {
+  .trace-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trace-overview {
+    padding: 12px;
+  }
+  .trace-row summary {
+    padding-left: calc(8px + var(--depth) * 5px);
+  }
+  .trace-row summary span {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .trace-row summary small {
+    font-size: 11px;
+  }
+  .filters select {
+    max-width: 45%;
+  }
+}

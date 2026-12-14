@@ -12,8 +12,8 @@ import {
   RotateCcw,
   Pause,
   Terminal,
-  ChevronDown,
 } from 'lucide-react'
+import { TraceOverview, TraceRows } from './Trace'
 import { Diagram } from './Diagram'
 import { request, runPath } from './client'
 import { roles } from './preview'
@@ -29,6 +29,8 @@ const applicability = {
   unknown: '待确定',
 }
 export const stateNames = {
+  starting: '启动中',
+  not_started: '启动失败',
   queued: '排队中',
   collecting: '正在取证',
   evidence_ready: '证据已就绪',
@@ -47,7 +49,7 @@ function Badge({ result, state }) {
     </span>
   )
 }
-export function Comparison({ data, onEvidence, onRetry }) {
+export function Comparison({ data, onEvidence, onRetry, onTrace }) {
   return (
     <section>
       <div className="section-title content-title">
@@ -81,6 +83,7 @@ export function Comparison({ data, onEvidence, onRetry }) {
                 <p>
                   {run.issue ||
                     res?.reason ||
+                    (run.state === 'error' && '执行失败，未产生业务判定。') ||
                     (run.connection === 'retrying'
                       ? '事件流已中断，正在续接…'
                       : '等待服务返回判定与证据。')}
@@ -99,10 +102,10 @@ export function Comparison({ data, onEvidence, onRetry }) {
                   规则适用性{' '}
                   <strong>{applicability[res?.applicability] || '—'}</strong>
                 </span>
-                {run.issue ? (
+                {run.issue || (run.state === 'error' && data.keys) ? (
                   <button onClick={() => onRetry(v)} className="text-button">
                     <RotateCcw size={14} />
-                    重试
+                    {run.issue ? '重试' : '重新审核'}
                   </button>
                 ) : (
                   <button
@@ -115,6 +118,17 @@ export function Comparison({ data, onEvidence, onRetry }) {
                   </button>
                 )}
               </footer>
+              {run.state === 'completed' && !run.evidence?.length && res && (
+                <p className="caption">本次无取证记录（预检可直接结束）。</p>
+              )}
+              {run.run_id && !data.preview && (
+                <button
+                  className="text-button trace-link"
+                  onClick={() => onTrace(v)}
+                >
+                  追溯执行记录 ↗
+                </button>
+              )}
               {res?.error_code && <p className="error">{res.error_code}</p>}
             </article>
           )
@@ -148,6 +162,14 @@ function sourceName(data, evidence) {
   return roles[material?.role] || '材料原图'
 }
 const factLabels = {
+  product_name: '商品名称',
+  category: '类别',
+  brand: '品牌',
+  product_model: '商品型号',
+  occluded: '遮挡',
+  glare: '反光',
+  blurred: '模糊',
+  readable: '可读性',
   carrier: '标签载体',
   tag_connected: '附签连接',
   label_model: '标签型号',
@@ -174,7 +196,14 @@ function factValue(fact) {
   )
 }
 function ImagePane({ data, evidence, facts, token }) {
-  const [field, setField] = useState(() => facts.findIndex((f) => f.bbox))
+  const [field, setField] = useState(() => {
+    const basis =
+      data.runs &&
+      Object.values(data.runs).find((r) => r.run_id === evidence.run_id)?.result
+    const preferred = basis?.clause_ids?.includes('B001.2') ? 'carrier' : null
+    const linked = facts.findIndex((f) => f.bbox && f.kind === preferred)
+    return linked >= 0 ? linked : facts.findIndex((f) => f.bbox)
+  })
   const selectedFact = facts[field]
   const [image, setImage] = useState(null),
     [error, setError] = useState(''),
@@ -295,24 +324,42 @@ function ImagePane({ data, evidence, facts, token }) {
       <div className="caption">
         {data.preview
           ? '预览使用材料示意图。运行示例后可查看原图及证据区域。'
-          : box
-            ? '标注位置按原图比例显示。'
-            : '本条证据引用整页材料。'}
+          : !evidence.evidence_id
+            ? '仅查看原始材料，未关联审核证据。'
+            : box
+              ? '标注位置按原图比例显示。'
+              : '本条证据引用整页材料。'}
       </div>
     </div>
   )
 }
-export function Evidence({ data, version, onVersion, token }) {
-  const entries = data.runs[version]?.evidence || [],
-    result = data.runs[version]?.result
-  const [choice, setChoice] = useState('')
-  const selected = entries.find((e) => e.evidence_id === choice) || entries[0]
+export function Evidence({ data, version, onVersion, token, initialChoice }) {
+  const run = data.runs[version]
+  const result = run?.result
+  const entries = run?.evidence?.length
+    ? run.evidence
+    : run?.run_id
+      ? data.materials.map((m) => ({
+          ...m,
+          run_id: run.run_id,
+          sourceKey: `${run.run_id}:${m.material_id}:${m.page_index}`,
+          observation: '源材料 · 暂无证据',
+        }))
+      : []
+  const [choice, setChoice] = useState(
+    initialChoice || result?.evidence_ids?.[0] || '',
+  )
+  const selected =
+    entries.find((e) => (e.evidence_id || e.sourceKey) === choice) || entries[0]
   return (
     <section>
       <div className="section-title content-title">
         <div>
           <h2>源页复核</h2>
-          <p>选择一条观测，核对材料页与判定引用。</p>
+          <p>
+            选择一条观测，核对材料页与判定引用。
+            {result?.clause_ids?.join(' · ')}
+          </p>
         </div>
         <VersionSelect
           version={version}
@@ -325,8 +372,8 @@ export function Evidence({ data, version, onVersion, token }) {
           <div className="evidence-list">
             {entries.map((e) => (
               <button
-                key={e.evidence_id}
-                onClick={() => setChoice(e.evidence_id)}
+                key={e.evidence_id || e.sourceKey}
+                onClick={() => setChoice(e.evidence_id || e.sourceKey)}
                 className={
                   'evidence-item ' + (e === selected ? 'selected' : '')
                 }
@@ -338,15 +385,17 @@ export function Evidence({ data, version, onVersion, token }) {
                 </span>
                 <span>{e.observation}</span>
                 <em>
-                  {result?.evidence_ids.includes(e.evidence_id)
-                    ? '判定引用'
-                    : '已收集'}
+                  {!e.evidence_id
+                    ? '仅原图'
+                    : result?.evidence_ids?.includes(e.evidence_id)
+                      ? '判定引用'
+                      : '已收集'}
                 </em>
               </button>
             ))}
           </div>
           <ImagePane
-            key={selected.evidence_id}
+            key={selected.evidence_id || selected.sourceKey}
             data={data}
             evidence={selected}
             facts={(data.runs[version]?.facts || []).filter((f) =>
@@ -361,21 +410,7 @@ export function Evidence({ data, version, onVersion, token }) {
     </section>
   )
 }
-const eventNames = {
-  queued: '审核任务入队',
-  attempt_started: '开始执行审核',
-  tool_started: '调用工具',
-  tool_finished: '工具返回',
-  evidence_ready: '证据已归档',
-  completed: '审核完成',
-  error: '审核执行失败',
-}
-const toolNames = {
-  search_rules: '检索规则条款',
-  list_materials: '获取材料清单',
-  inspect_material: '检查材料内容',
-}
-export function Timeline({ data, version, onVersion }) {
+export function Timeline({ data, version, onVersion, token, onEvidence }) {
   const events = data.events[version] || [],
     run = data.runs[version] || {}
   const [limit, setLimit] = useState(null),
@@ -390,7 +425,10 @@ export function Timeline({ data, version, onVersion }) {
       setPlaying(false)
       return
     }
-    const timer = setTimeout(() => setLimit((n) => n + 1), 300)
+    const timer = setTimeout(
+      () => setLimit((n) => n + 1),
+      events.length > 20 ? 160 : 300,
+    )
     return () => clearTimeout(timer)
   }, [playing, limit, events.length])
   const items = limit === null ? events : events.slice(0, limit)
@@ -398,7 +436,7 @@ export function Timeline({ data, version, onVersion }) {
     <section>
       <div className="section-title content-title">
         <div>
-          <h2>工具事件</h2>
+          <h2>Trace · 执行时间线</h2>
           <p>按 SSE 序号查看取证过程与工具返回。</p>
         </div>
         <VersionSelect
@@ -407,6 +445,14 @@ export function Timeline({ data, version, onVersion }) {
           change={onVersion}
         />
       </div>
+      {!data.preview && run.run_id && (
+        <TraceOverview
+          key={run.run_id}
+          data={data}
+          version={version}
+          token={token}
+        />
+      )}
       <div className="timeline">
         <header>
           <span>
@@ -434,24 +480,22 @@ export function Timeline({ data, version, onVersion }) {
             连接已中断，正在从上次事件序号续接。
           </p>
         )}
-        {items.map((e) => (
-          <details className="event" key={e.id}>
-            <summary>
-              <code>#{String(e.id).padStart(2, '0')}</code>
-              <i className={e.event === 'completed' ? 'done' : ''} />
-              <strong>{eventNames[e.event] || e.event}</strong>
-              <span>{toolNames[e.data.tool] || e.data.reason_code || ''}</span>
-              <ChevronDown size={14} />
-            </summary>
-            <pre>{JSON.stringify(e.data, null, 2)}</pre>
-          </details>
-        ))}
+        <TraceRows
+          key={run.run_id || version}
+          items={items}
+          events={events}
+          run={run}
+          preview={data.preview}
+          onEvidence={(id) => onEvidence(version, id)}
+        />
         {!items.length && <p className="empty">等待事件…</p>}
       </div>
       {run.result && (
         <details className="trace">
           <summary>运行标识与规则摘要</summary>
           <dl>
+            <dt>Run ID</dt>
+            <dd>{run.run_id}</dd>
             <dt>Trace ID</dt>
             <dd>{run.result.trace_id}</dd>
             <dt>Policy SHA256</dt>
