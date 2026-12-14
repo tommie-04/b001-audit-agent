@@ -271,6 +271,14 @@ export function TraceRows({ items, events, run, onEvidence, preview }) {
                 </small>
               )}
               {d.error_code && <p className="error">{d.error_code}</p>}
+              {d.validation_reason && (
+                <p className="error">
+                  视觉字段校验失败
+                  {d.field_index != null && ` · 第 ${d.field_index} 项`}
+                  {d.field_kind && ` · ${d.field_kind}`}
+                  {' · '}{d.validation_reason === 'kind' ? '字段名称不在允许范围内' : d.validation_reason}
+                </p>
+              )}
               {d.below_threshold != null && (
                 <p>
                   包装最长边 {d.below_threshold ? '小于' : '达到或超过'}{' '}

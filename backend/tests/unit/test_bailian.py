@@ -224,3 +224,36 @@ def test_omitted_stamp_and_untrusted_kind():
     with pytest.raises(vlm.FieldError) as caught:
         vision.validate_live(obj, 'package_photos')
     assert caught.value.details == dict(field_index=1, validation_reason='kind')
+
+
+@pytest.mark.parametrize('same,inside,expected',[(True,True,'label_model'),(True,False,'product_model'),(False,True,'product_model')])
+def test_legacy_label_requires_same_subject_and_region(same,inside,expected):
+    obj = reading()
+    obj['fields'] = [x for x in obj['fields'] if x['kind']!='label_model']
+    model = next(x for x in obj['fields'] if x['kind']=='product_model')
+    model.update(observed_text='型号：L-09', subject_id='s1' if same else 's2',
+                 bbox=[.22,.3,.45,.39] if inside else [0,0,.04,.04])
+    result=vision.validate_live(obj,'package_photos')
+    assert next(x for x in result['fields'] if x['value']=='L-09')['kind']==expected
+    assert model['kind']=='product_model'
+
+
+def test_role_specific_vlm_instructions(endpoint):
+    requests, replies = endpoint
+    for role in ('package_photos', 'certificate_pages'):
+        replies.append((200, answer('{}')))
+        with pytest.raises(vlm.FieldError):
+            vision._live(PNG, role, 1)
+    package, certificate = [req[2]['messages'][0]['content'] for req in requests]
+    assert 'label_model' in package and 'product_model' not in package
+    assert 'covered_models' not in package
+    assert 'covered_models' in certificate and 'label_model' not in certificate
+
+
+def test_existing_unknown_label_cannot_be_overwritten():
+    obj = reading()
+    label = next(x for x in obj['fields'] if x['kind']=='label_model')
+    label.update(state='unreadable', value=None, observed_text=None, bbox=None)
+    next(x for x in obj['fields'] if x['kind']=='product_model')['observed_text']='型号：L-09'
+    fields = vision.validate_live(obj, 'package_photos')['fields']
+    assert [x['state'] for x in fields if x['kind']=='label_model']==['unreadable']

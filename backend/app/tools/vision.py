@@ -36,15 +36,44 @@ fields 每项必须且仅含 kind, subject_id, state, value, observed_text, bbox
 bbox 为原图左上原点、归一化 [x1,y1,x2,y2]，0<=x1<x2<=1,0<=y1<y2<=1。字段框紧贴所在行或可见物理依据。
 known 必须有框和 observed_text（逐字抄录字段名与值，物理事实简述依据）；无法定位、遮挡、反光、模糊或无法确认用 unreadable。
 missing 只在完整清晰的相关区域确认缺少时使用并定位该区域。后两者 value 必须 null，不可定位时 bbox=null。
-可见商品信息 product_name、category、brand、product_model 均为原文字符串；质量 occluded、glare、blurred、readable 为布尔值。
-包装或附签字段：carrier 仅 outer_package/attached_tag，tag_connected 为物理连接是否可见的布尔值，label_model、label_number 为字符串。
+只输出下面指定的 kind 英文原名。忽略档案、批次、运输记录及无关文字。每条必须含所有六个键。
+清晰确认无作废标记时用 known 和布尔值 false，确认有标记用 true，无法确认用 unreadable 和 null。
+"""
+
+PACKAGE_FIELDS = """只允许 kind 为 label_model、label_number、carrier、tag_connected、label_void。
+每个标签分别输出 label_model（型号原文字符串）、label_number（材料编号原文字符串）、carrier、label_void（作废标记）。
+型号一律写入 label_model。carrier 的 value 只能是 outer_package 或 attached_tag。tag_connected 为布尔值。
 先找到型号和材料编号所在的同一标签区域，再判断该区域实际印在哪里。carrier 的框要覆盖承载这两行的标签区域，不能框“外包装”字样。
 型号和编号在独立卡片上时为 attached_tag，即使卡片用线连接到包装也仍是附签；直接印贴在包装本体上才是 outer_package。
 tag_connected 只描述同一主体的附签，outer_package 请省略该项。区分不了载体时 carrier 用 unreadable，不根据图中其他主体推断。
-清晰确认无作废标记时用 known 和布尔值 false，确认有标记用 true，无法确认用 unreadable 和 null。
-证明字段：certificate_number 字符串、covered_models 非空字符串数组、valid_from/valid_until 原样日期字符串。
-每个标签/证明分别检查 label_void 或 certificate_void 作废标记（布尔值，无法排除时 unreadable）。不能仅从材料角色判断事实。
-材料角色："""
+"""
+
+CERTIFICATE_FIELDS = """只允许以下五个 kind，每张证书分别输出：
+certificate_number（材料编号字符串）、covered_models（覆盖型号非空字符串数组）、valid_from、valid_until（原样日期字符串）、certificate_void（作废标记布尔值）。
+"""
+
+
+def normalize_label_models(fields):
+    """Handle legacy product_model only with a matching, spatially grounded label."""
+    groups = {}
+    for item in fields:
+        groups.setdefault(item['subject_id'].strip(), {})[item['kind']] = item
+    for group in groups.values():
+        if 'label_model' in group or not {'carrier', 'product_model', 'label_number'} <= group.keys():
+            continue
+        model = group['product_model']
+        carrier = group['carrier']
+        number = group['label_number']
+        if any(f['state'] != 'known' for f in (model, carrier, number)):
+            continue
+        if '型号' not in model['observed_text'] or '型号' in number['observed_text']:
+            continue
+        left, top, right, bottom = carrier['bbox']
+        def inside(box):
+            x, y, r, b = box
+            return left <= (x+r)/2 <= right and top <= (y+b)/2 <= bottom
+        if inside(model['bbox']) and inside(number['bbox']):
+            model['kind'] = 'label_model'
 
 
 def validate_live(raw, role):
@@ -96,7 +125,10 @@ def validate_live(raw, role):
             if (subject, void) not in seen:
                 index, kind = None, void
                 invalid('missing_void_flag')
-        return reading.model_dump(mode='json')
+        result = reading.model_dump(mode='json')
+        if not cert:
+            normalize_label_models(result['fields'])
+        return result
     except vlm.FieldError:
         raise
     except ValidationError as exc:
@@ -113,7 +145,8 @@ def _live(image, role, timeout, record=None):
         {"type": "text", "text": "提取当前原图上可核对的事实，返回 JSON。"},
         {"type": "image_url", "image_url": {"url": PNG_PREFIX + base64.b64encode(image).decode()}},
     ]
-    return vlm.request_json(INSTRUCTION + role, content, timeout, lambda obj: validate_live(obj, role), record)
+    schema = CERTIFICATE_FIELDS if role == 'certificate_pages' else PACKAGE_FIELDS
+    return vlm.request_json(INSTRUCTION + schema + '材料角色：' + role, content, timeout, lambda obj: validate_live(obj, role), record)
 
 
 def read_image(material, image, evidence_id, timeout, record=None):
