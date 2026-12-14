@@ -224,3 +224,19 @@ test('GitHub Pages production subpath previews without requesting an API or cred
   await expect(page.getByText('示意图', { exact: true })).toBeVisible()
   expect(backend).toEqual([])
 })
+
+test('evaluation snapshot shows denominators without launching a run', async ({ page }) => {
+  const writes = []
+  page.on('request', r => { if (r.method() === 'POST') writes.push(r.url()) })
+  await page.setViewportSize({width:375, height:812})
+  await page.goto('/')
+  await page.getByRole('button', {name:'评测快照'}).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('已测 2 / 20')
+  await expect(dialog.locator('article')).toHaveCount(2)
+  await expect(dialog).toContainText('carrier_not_allowed')
+  expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  expect(writes).toEqual([])
+})

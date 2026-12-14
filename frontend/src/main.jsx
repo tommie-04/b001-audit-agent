@@ -19,6 +19,7 @@ import {
   ScanLine,
   Settings2,
 } from 'lucide-react'
+import { Evaluation } from './Evaluation'
 import { example, preview } from './preview'
 import { createCase, getCase, launch, request, versions } from './client'
 import { History, RunPicker } from './History'
@@ -418,6 +419,7 @@ function App() {
                     scripted: '仅限固定示例',
                     live: '在线视觉 · 图片将发送至模型服务',
                   }[vision] || '检测中'}
+              <button className="text-button" onClick={() => show('evaluation')}>评测快照</button>
               <button
                 className="text-button"
                 onClick={() => setRefresh((n) => n + 1)}
@@ -575,6 +577,7 @@ function App() {
           }}
         />
       )}
+      {modal === 'evaluation' && <Evaluation onClose={() => setModal(null)} />}
       {modal === 'case' && (
         <CaseForm
           token={token} live={vision === "live"}

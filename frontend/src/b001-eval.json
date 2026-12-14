@@ -1,0 +1,45 @@
+{
+  "units": 2,
+  "public_units": 20,
+  "correct": 2,
+  "errors": 0,
+  "readable": 12,
+  "matched": 12,
+  "localized": 12,
+  "tools": 8,
+  "tools_ok": 8,
+  "p50_ms": 20179.235,
+  "p95_ms": 37886.827,
+  "timed": 2,
+  "tokens": 16186,
+  "results": [
+    {
+      "version": "3.0",
+      "expected": "pass",
+      "actual": "pass",
+      "expected_scope": "applicable",
+      "actual_scope": "applicable",
+      "correct": true,
+      "reason": "all_checks_satisfied",
+      "state": "completed",
+      "llm": "qwen4-35b-a3b",
+      "vlm": "qwen4-max",
+      "sample": "90毫米附签",
+      "policy": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478"
+    },
+    {
+      "version": "3.1",
+      "expected": "reject",
+      "actual": "reject",
+      "expected_scope": "applicable",
+      "actual_scope": "applicable",
+      "correct": true,
+      "reason": "carrier_not_allowed",
+      "state": "completed",
+      "llm": "qwen4-35b-a3b",
+      "vlm": "qwen4-max",
+      "sample": "90毫米附签",
+      "policy": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7"
+    }
+  ]
+}
