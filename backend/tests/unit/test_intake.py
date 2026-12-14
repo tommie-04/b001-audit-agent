@@ -1,5 +1,6 @@
 import base64
 import os
+import struct
 import pytest
 from fastapi.testclient import TestClient
 from app import api, intake
@@ -36,10 +37,10 @@ def test_draft_does_not_accept_decisions(client, monkeypatch):
 
 @pytest.mark.skipif(not os.getenv('AUDIT_PDF_BIN'), reason='Requires native renderer')
 def test_pdf(client):
-    def pdf(count):
+    def pdf(count, rotation=0):
         objects = ['<< /Type /Catalog /Pages 2 0 R >>',
                    f'<< /Type /Pages /Count {count} /Kids [{"3 0 R " * count}] >>',
-                   '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 100] >>']
+                   f'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 100] /CropBox [10 5 190 95] /Rotate {rotation} >>']
         data = '%PDF-1.4\n'
         offsets = []
         for index, obj in enumerate(objects, 1):
@@ -55,3 +56,7 @@ def test_pdf(client):
     assert post(pdf(9)).status_code == 422
     pages = post(pdf(2)).json()['pages']
     assert len(pages) == 2 and all(intake.valid_png(base64.b64decode(p)) for p in pages)
+
+    for rotation, expected in [(0, (360,180)), (90, (180,360)), (180, (360,180)), (270, (180,360))]:
+        raw = base64.b64decode(post(pdf(1, rotation)).json()['pages'][0])
+        assert struct.unpack('>II', raw[16:24]) == expected

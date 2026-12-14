@@ -23,7 +23,20 @@ for index in 1...pdf.numberOfPages {
                                   bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { exit(2) }
         ctx.setFillColor(gray: 1, alpha: 1)
         ctx.fill(bounds)
-        ctx.concatenate(page.getDrawingTransform(.cropBox, rect: bounds, rotate: 0, preserveAspectRatio: true))
+        ctx.scaleBy(x: scale, y: scale)
+        switch (page.rotationAngle % 360 + 360) % 360 {
+        case 90:
+            ctx.translateBy(x: 0, y: h)
+            ctx.rotate(by: -.pi/2)
+        case 180:
+            ctx.translateBy(x: w, y: h)
+            ctx.rotate(by: .pi)
+        case 270:
+            ctx.translateBy(x: w, y: 0)
+            ctx.rotate(by: .pi/2)
+        default: break
+        }
+        ctx.translateBy(x: -box.minX, y: -box.minY)
         ctx.drawPDFPage(page)
         let url = URL(fileURLWithPath: "\(index).png")
         guard let image = ctx.makeImage(),
