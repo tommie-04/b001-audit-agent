@@ -127,3 +127,14 @@
 .evaluation dt, .evaluation small { color: var(--quiet); font-size: 12px }
 .evaluation dd { font: 600 16px var(--mono); margin: 8px 0 0; color: var(--forest) }
 .evaluation article { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 16px }
+
+.recent-cases { margin-top: 28px }
+.recent-cases h2 { font-size: 17px }
+.recent-cases button {
+  display: flex; width: 100%; align-items: center; flex-wrap: wrap;
+  padding: 15px; gap: 8px 16px; color: var(--quiet); text-align: left;
+  border: 0; border-bottom: 1px solid var(--line); background: var(--paper);
+}
+.recent-cases button:hover { background: #edf4ed }
+.recent-cases strong { color: var(--forest); margin-right: auto; overflow-wrap: anywhere }
+.comparison-note { border-left: 3px solid var(--forest); background: #eef4ed; padding: 12px; line-height: 1.65 }

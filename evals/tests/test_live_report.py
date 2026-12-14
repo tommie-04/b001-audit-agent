@@ -32,3 +32,14 @@ def test_errors_and_incorrect_scope_stay_in_denominator():
     assert summary['p95_ms'] == 20 and summary['tokens'] is None
     with pytest.raises(ValueError):
         score([a,a], {'1':ref})
+
+
+def test_preflight_keeps_public_denominator_and_known_zero_cost():
+    ref = dict(label='pass', applicability='not_applicable', case_name='scope', evidence=[dict(
+        material_id='a', page_index=1, visible_facts=[dict(readable=True, text='A', bbox=[0,0,1,1])])])
+    run = dict(unit='u', version='3.0', state='completed', tools=[], facts=[],
+               prediction=dict(label='pass', applicability='not_applicable'),
+               stats=dict(duration_ms=1, total_tokens=None, llm=dict(calls=0), vlm=dict(calls=0)))
+    result = score([run], {'u': ref})
+    assert result['tokens'] == 0 and result['correct'] == 1
+    assert result['readable'] == 1 and result['inspected_readable'] == 0

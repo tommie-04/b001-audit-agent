@@ -108,3 +108,27 @@ export function RunPicker({ data, onPick }) {
     )
   )
 }
+
+export function RecentCases({ token, onOpen }) {
+  const [entries, setEntries] = useState([])
+  useEffect(() => {
+    const controller = new AbortController()
+    setEntries([])
+    getCases(token, 1, controller.signal).then(page => {
+      if (!controller.signal.aborted && Array.isArray(page.items)) setEntries(page.items.slice(0, 3))
+    }).catch(() => {})
+    return () => controller.abort()
+  }, [token])
+  if (!entries.length) return null
+  return <section className="recent-cases">
+    <h2>最近审核</h2>
+    {entries.map(item => <button type="button" key={item.case_id} onClick={() => onOpen(item.case_id)}>
+      <strong>{item.declaration?.declared_model || '未填写型号'} · {item.case_id.slice(0,8)}</strong>
+      <span>{when(item.created_at)}</span>
+      <span>{Object.values(item.runs.reduce((latest, r) => {
+        latest[r.rule_version] ??= 'v' + r.rule_version + ' ' + (stateNames[r.state] || r.state)
+        return latest
+      }, {})).join(' / ') || '未启动'}</span>
+    </button>)}
+  </section>
+}

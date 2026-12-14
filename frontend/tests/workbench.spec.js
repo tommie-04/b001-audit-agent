@@ -78,6 +78,7 @@ test('submits multipart case, resumes authenticated events, fetches chosen origi
           ],
         },
       })
+    if (u.pathname.endsWith('/cases') && route.request().method() === 'GET') return route.fulfill({ json: { items: [] } })
     if (u.pathname.endsWith('/cases')) {
       body = route.request().postDataBuffer().toString('latin1')
       auth = headers.authorization
@@ -232,11 +233,25 @@ test('evaluation snapshot shows denominators without launching a run', async ({ 
   await page.goto('/')
   await page.getByRole('button', {name:'评测快照'}).click()
   const dialog = page.getByRole('dialog')
-  await expect(dialog).toContainText('已测 2 / 20')
-  await expect(dialog.locator('article')).toHaveCount(2)
+  await expect(dialog).toContainText('已测 20 / 20')
+  await expect(dialog.locator('article')).toHaveCount(20)
+  await page.getByLabel('评测筛选').selectOption('3.1')
+  await expect(dialog.locator('article')).toHaveCount(10)
   await expect(dialog).toContainText('carrier_not_allowed')
   expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy()
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
   expect(writes).toEqual([])
+})
+
+test('recent cases show latest attempt per version', async ({page}) => {
+  await page.route('**/health', route => route.fulfill({json:{model_mode:'live',vision_mode:'live'}}))
+  await page.route('**/api/cases?*', route => route.fulfill({json:{items:[{
+    case_id:'recent-b001', declaration:{declared_model:'DESK-01'}, runs:[
+      {rule_version:'3.0',state:'completed'}, {rule_version:'3.0',state:'error'}
+    ]
+  }]}}))
+  await page.goto('/')
+  await expect(page.locator('.recent-cases button')).toContainText('DESK-01')
+  await expect(page.locator('.recent-cases button')).not.toContainText('执行失败')
 })

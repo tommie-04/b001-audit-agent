@@ -6,7 +6,7 @@
 
 百炼 `qwen4-max` 关闭思考时，单页取证请求使用[严格 JSON Schema](https://help.aliyun.com/zh/model-studio/qwen-structured-output)。包装和证明文件各有五种允许的字段。模型响应仍经过服务端校验，异常时记录失败原因，禁止自动改用 OCR。Trace 的配置摘要包含响应格式。
 
-本地调试可在启动 `scripts/start_pilot.sh` 前设置 `AUDIT_DEV_RELOAD=1`。只有 MCP 进程监听 `backend/app/tools` 下的 Python 修改。运行审核时请避免修改工具代码。API、Worker、Pi Runtime 和环境变量变更需重新启动服务。
+本地调试可在启动 `scripts/start_pilot.sh` 前设置 `AUDIT_DEV_RELOAD=1`。API 监听 `backend/app`，MCP 监听 `backend/app/tools` 下的 Python 修改。运行审核时请避免修改工具代码。Worker、Pi Runtime 和环境变量变更需重新启动服务。
 
 ## 配置
 

@@ -54,3 +54,22 @@ test('resumes at last event, drops redelivery and retrieves terminal status', as
   assert.deepEqual(seen, [1, 2])
   assert.deepEqual(updates, ['collecting', 'completed'])
 })
+
+import { comparisonNote } from '../src/compare.js'
+test('version comparison distinguishes extraction drift and rule changes', () => {
+  function run(id, label) {
+    return { state:'completed', result:{label}, evidence:[{evidence_id:id,material_id:'m',page_index:1}],
+      facts:['carrier','label_model'].map(kind => ({
+        kind, state:'known', value:kind, evidence_ids:[id], subject_id:id,
+      })) }
+  }
+  const a = run('x','pass'), b = run('y','reject')
+  const note = () => comparisonNote({'3.0':a,'3.1':b})
+  assert.match(note(), /版本门槛/)
+  b.facts[0].subject_id = 'z'
+  assert.match(note(), /对照原图/)
+  b.facts[0].evidence_ids = ['unknown']
+  assert.match(note(), /缺少来源/)
+  b.state = 'collecting'
+  assert.equal(note(), '')
+})

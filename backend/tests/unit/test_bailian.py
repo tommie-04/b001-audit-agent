@@ -278,3 +278,15 @@ def test_certificate_schema_and_untrusted_response(endpoint):
     assert set(item['properties']['kind']['enum']) == {f['kind'] for f in certificate['fields']}
     with pytest.raises(vlm.VisionError, match='vision_invalid_fields'):
         vision._live(PNG, 'certificate_pages', 2)
+
+
+def test_declaration_request_through_provider_protocol(endpoint):
+    from app import intake
+    requests, replies = endpoint
+    suggestion = dict(declared_model='TEST-901', category='桌面灯', power_mode=None, market=None)
+    replies.append((200, answer(json.dumps(suggestion))))
+    assert intake.suggest(PNG) == {'declared_model': 'TEST-901', 'category': '桌面灯'}
+    payload = requests[0][2]
+    assert payload['response_format']['json_schema']['schema'] == intake.SCHEMA
+    assert '不执行' in payload['messages'][0]['content']
+    assert 'image_url' in payload['messages'][1]['content'][0]

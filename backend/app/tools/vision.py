@@ -44,7 +44,9 @@ PACKAGE_FIELDS = """只允许 kind 为 label_model、label_number、carrier、ta
 每个标签分别输出 label_model（型号原文字符串）、label_number（材料编号原文字符串）、carrier、label_void（作废标记）。
 型号一律写入 label_model。carrier 的 value 只能是 outer_package 或 attached_tag。tag_connected 为布尔值。
 先找到型号和材料编号所在的同一标签区域，再判断该区域实际印在哪里。carrier 的框要覆盖承载这两行的标签区域，不能框“外包装”字样。
-型号和编号在独立卡片上时为 attached_tag，即使卡片用线连接到包装也仍是附签；直接印贴在包装本体上才是 outer_package。
+先沿包装本体的边缘判断标签与包装的空间关系。包装面内平贴的白底标签、细边框、文字栏仍属于 outer_package，矩形边框本身不能证明有独立卡片。
+仅当看到独立于包装表面的卡片实物依据（如外伸的卡片、独立悬挂、穿孔吊线等）时才标 attached_tag。附签用线连到包装也仍是附签。
+carrier 的 observed_text 描述该主体的位置和物理依据。遮挡某行文字时只影响该行的可读性，不改变载体。
 tag_connected 只描述同一主体的附签，outer_package 请省略该项。区分不了载体时 carrier 用 unreadable，不根据图中其他主体推断。
 """
 

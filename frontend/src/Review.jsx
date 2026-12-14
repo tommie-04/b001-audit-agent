@@ -1,3 +1,4 @@
+import { comparisonNote } from './compare'
 import React, { useEffect, useState } from 'react'
 import {
   ArrowUpRight,
@@ -50,6 +51,7 @@ function Badge({ result, state }) {
   )
 }
 export function Comparison({ data, onEvidence, onRetry, onTrace }) {
+  const note = comparisonNote(data.runs)
   return (
     <section>
       <div className="section-title content-title">
@@ -62,6 +64,7 @@ export function Comparison({ data, onEvidence, onRetry, onTrace }) {
           {Object.keys(data.runs).length} 个版本
         </span>
       </div>
+      {note && <p className="comparison-note">{note}</p>}
       <div className="cards">
         {Object.entries(data.runs).map(([v, run]) => {
           const res = run.result

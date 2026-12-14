@@ -60,13 +60,15 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
+api_flags=()
 mcp_flags=()
 if [[ "${AUDIT_DEV_RELOAD:-0}" == 1 ]]; then
+  api_flags=(--reload --reload-dir backend/app)
   mcp_flags=(--reload --reload-dir backend/app/tools)
 fi
 "$python" -m uvicorn app.tools.mcp_server:app ${mcp_flags[@]+"${mcp_flags[@]}"} --host 127.0.0.1 --port "${AUDIT_MCP_PORT:-8002}" & pids+=("$!")
 node --experimental-strip-types services/pi-runtime/src/server.ts & pids+=("$!")
-"$python" -m uvicorn app.api:app --host 127.0.0.1 --port "${AUDIT_API_PORT:-8000}" & pids+=("$!")
+"$python" -m uvicorn app.api:app ${api_flags[@]+"${api_flags[@]}"} --host 127.0.0.1 --port "${AUDIT_API_PORT:-8000}" & pids+=("$!")
 
 "$python" - <<'PY'
 import os
@@ -91,6 +93,14 @@ for port in ports:
 PY
 "$python" -m app.dispatch & pids+=("$!")
 "$python" -m app.worker & pids+=("$!")
+
+if [[ "${AUDIT_WORKBENCH:-0}" == 1 ]]; then
+  # Never pass the backend's credential environment to frontend tooling.
+  (cd frontend && exec env -i PATH="$PATH" HOME="$HOME" \
+      AUDIT_BACKEND_URL="http://127.0.0.1:${AUDIT_API_PORT:-8000}" \
+      node node_modules/vite/bin/vite.js --host 127.0.0.1 --port "${AUDIT_UI_PORT:-5173}" --strictPort) &
+  pids+=("$!")
+fi
 
 while true; do
   for pid in "${pids[@]}"; do

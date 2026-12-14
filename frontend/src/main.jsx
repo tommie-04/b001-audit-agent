@@ -22,7 +22,7 @@ import {
 import { Evaluation } from './Evaluation'
 import { example, preview } from './preview'
 import { createCase, getCase, launch, request, versions } from './client'
-import { History, RunPicker } from './History'
+import { History, RunPicker, RecentCases } from './History'
 import { RunMonitor, applyUpdate } from './RunMonitor'
 import { Diagram } from './Diagram'
 import { CaseForm, Modal } from './CaseForm'
@@ -194,6 +194,12 @@ function App() {
     } catch (err) {
       update(id, v, { issue: err.message, state: 'not_started' })
     }
+  }
+  function openCase(id) {
+    setModal(null)
+    setError('')
+    setOpening(id)
+    setRefresh(n => n + 1)
   }
   function show(which) {
     setError('')
@@ -446,6 +452,7 @@ function App() {
                 : '正在读取历史案件…'}
             </p>
           ) : home ? (
+            <>
             <section className="landing">
               <span>B001 / 商品合规</span>
               <h2>新建审核</h2>
@@ -457,6 +464,8 @@ function App() {
                 上传材料 <ArrowRight size={16} />
               </button>
             </section>
+            {!hosted && !isOffline && <RecentCases token={token} onOpen={openCase} />}
+            </>
           ) : nav === 'overview' ? (
             <>
               <Hero data={data} busy={busy} onDemo={() => submit()} />
@@ -569,12 +578,7 @@ function App() {
         <History
           token={token}
           onClose={() => setModal(null)}
-          onOpen={(id) => {
-            setModal(null)
-            setError('')
-            setOpening(id)
-            setRefresh((n) => n + 1)
-          }}
+          onOpen={openCase}
         />
       )}
       {modal === 'evaluation' && <Evaluation onClose={() => setModal(null)} />}

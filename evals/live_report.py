@@ -86,15 +86,22 @@ def score(runs, refs):
         raise ValueError('empty_or_duplicate_audit_unit')
     durations, tools, tokens, results = [], [], [], []
     readable = matched = located = 0
+    inspected_readable = inspected_located = 0
     for run in runs:
         gold = refs[run['unit']]
         pred = run['prediction'] or {}
         ok = run['state'] == 'completed' and all(pred.get(k) == gold[k] for k in ('label','applicability'))
         stats = run['stats']
         durations.append(stats['duration_ms'])
-        tokens.append(stats.get('total_tokens'))
+        no_calls = stats['llm'].get('calls') == 0 and stats['vlm'].get('calls') == 0
+        used = 0 if no_calls else stats.get('total_tokens')
+        tokens.append(used)
         tools.extend(run['tools'])
-        results.append(dict(version=run['version'], expected=gold['label'], actual=pred.get('label'),
+        before = readable, matched, located
+        results.append(dict(duration_ms=stats['duration_ms'], tokens=used,
+                            tools_ok=sum(run['tools']), tools=len(run['tools']),
+                            llm_calls=stats['llm'].get('calls'), vlm_calls=stats['vlm'].get('calls'),
+                            version=run['version'], expected=gold['label'], actual=pred.get('label'),
                             expected_scope=gold['applicability'], actual_scope=pred.get('applicability'),
                             correct=ok, reason=pred.get('reason_code'), state=run['state'],
                             llm=stats['llm'].get('model'), vlm=stats['vlm'].get('model'),
@@ -108,14 +115,20 @@ def score(runs, refs):
                          and normalized(text)==normalized(fact['text'])]
                 matched += bool(boxes)
                 located += any(overlap(b, fact['bbox']) >= .5 for b in boxes)
+        if stats['vlm'].get('calls'):
+            inspected_readable += readable-before[0]
+            inspected_located += located-before[2]
+        results[-1].update(readable=readable-before[0], matched=matched-before[1], localized=located-before[2])
     durations = sorted(t for t in durations if t is not None)
     def percentile(p):
         return durations[math.ceil(len(durations)*p)-1] if durations else None
     return dict(units=len(runs), public_units=len(refs), correct=sum(r['correct'] for r in results),
                 errors=sum(r['state']=='error' for r in results), readable=readable, matched=matched,
+                inspected_readable=inspected_readable, inspected_localized=inspected_located,
                 localized=located, tools=len(tools), tools_ok=sum(tools),
                 p50_ms=percentile(.50), p95_ms=percentile(.95), timed=len(durations),
-                tokens=sum(tokens) if None not in tokens else None, results=results)
+                tokens=sum(tokens) if None not in tokens else None,
+                results=sorted(results, key=lambda r: (r['sample'], r['version'])))
 
 
 if __name__ == '__main__':

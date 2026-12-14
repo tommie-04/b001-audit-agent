@@ -22,7 +22,7 @@
 
 ![从申报、绑定版本、异步投递到规则判定和回放](docs/architecture/audit-flow.svg)
 
-FastAPI 把 PNG 存入兼容 S3 的 RustFS，在 PostgreSQL 中保存材料摘要。建单与 Outbox 在同一事务内完成，Dispatcher 投递 Redis Streams。Worker 持有本次 attempt 的租约，完成判定后先提交数据库再确认队列消息。事件按 run 内序号持久化，React 用 Last-Event-ID 续读。[异步 Worker](backend/app/worker.py) · [数据库事务](backend/app/persistence.py)
+FastAPI 把 PNG 存入兼容 S3 的 RustFS，在 PostgreSQL 中保存材料摘要。启动审核时运行记录与 Outbox 在同一事务内完成，Dispatcher 投递 Redis Streams。Worker 持有本次 attempt 的租约，完成判定后先提交数据库再确认队列消息。事件按 run 内序号持久化，React 用 Last-Event-ID 续读。[异步 Worker](backend/app/worker.py) · [数据库事务](backend/app/persistence.py)
 
 ### 2 · 取证循环
 
@@ -40,7 +40,7 @@ Pi 每轮收到上轮工具结果，可查条款、列材料或检查某页。�
 |---|---|---|
 | Hybrid RAG | 40 条冻结查询。BM25 / BGE / RRF 的 Recall@4 分别为 **87.92% / 89.58% / 90.00%**，RRF MRR@4 **0.9563**。三路错版本命中均为 0 | [题目、口径与排名](evals/retrieval/README.md) |
 | 本机检索延迟 | Apple M2、8 GB，Qdrant 1.16.2，预热 40 次、单并发 800 次。包含查询编码，P50 **6.69 ms**、P95 **8.38 ms** | [800 次原始采样](evals/retrieval/measured/latency.csv) |
-| B001 双模型小样本 | Qwen4-35B-A3B 调度、Qwen4-Max 取证、Python 规则判定。90 mm 附签场景按版本匹配官方材料，覆盖 **2/20** 单，结论与适用性联合正确 **2/2**，文本和定位命中 **12/12**，工具成功 **8/8**，共 16,186 tokens | [只读快照](frontend/src/b001-eval.json) · [评分脚本](evals/live_report.py) |
+| B001 双模型回归 | Qwen4-35B-A3B 调度、Qwen4-Max 取证、Python 规则判定。公开开发集 10 个场景 × 2 个版本。调整载体识别提示后，联合正确数从 **15/20** 变为 **20/20**。复测文本及定位 **104/116**，共 151,843 tokens | [逐例报告](docs/evaluation/b001-live.md) · [评分脚本](evals/live_report.py) |
 | B001 公开审核（本地 OCR） | 10 个案例 × 两个版本。在相同 20 单上，整页 OCR → 版面关系 → 完整性 → 区域重读，联合正确数为 **11 → 16 → 18 → 20**。最终 **116/116** 个可读字段同材料、同页、文本匹配且 IoU ≥ 0.5 | [逐例评测和标注](docs/evaluation/b001-visual.md) |
 | 全服务路径 | **20/20** 公开单元联合正确，按全部参考字段计 **104/116** 定位合格。两单由申报直接判定不适用，省去 12 个参考字段的读图。本机 Qwen 真实 tool calling 和可重复工具策略分别运行全部 20 单，均得到上述结果。结论和证据插件分进程运行 | [真实 Qwen 逐单报告](evals/results/full-stack-live.json) · [可重复策略](evals/results/full-stack.json) |
 | 新合成布局 | 12 个自绘场景、两版共 **24 单**，先冻结预期再测。整页 OCR **15/24**，候选 **24/24**。公开保护集 **16/16** 保持正确，注入一次退化后阻止激活 | [留出集生成器](evals/holdout.py) · [逐例记录](evals/results/b001-visual.json) |
@@ -48,7 +48,7 @@ Pi 每轮收到上轮工具结果，可查条款、列材料或检查某页。�
 
 公开案例用于开发回归，留出集由项目自建。竞赛隐藏集和真实商家照片的准确率未知。供应商超时等执行错误与材料本身的“不确定”分别记录。
 
-本地工作台的「评测快照」读取随版本发布的脱敏报告。每个规则版本使用各自的官方图片。同图切换版本另作功能验收。文本命中要求同材料、同页、NFKC 规范化后完全一致，定位还要求 IoU ≥ 0.5。耗时按运行计，分位数取最近秩。仅两条运行时 P50、P95 分别是较短和较长一次的耗时。
+本地工作台的「评测快照」读取随版本发布的脱敏报告。每个规则版本使用各自的官方图片。同图切换版本另作功能验收。文本命中要求同材料、同页、NFKC 规范化后完全一致，定位还要求 IoU ≥ 0.5。耗时按运行计，分位数取最近秩。
 
 在已配置 API 访问令牌的后端环境中，使用现有公开样本运行 ID 离线核分。脚本只读本机 API 和公开资料，不调用模型。它按版本、申报、日期、有序材料角色、页码与 SHA-256 匹配公开输入，拒绝重复单元，随后读取参考答案。执行错误计入分母。
 
@@ -65,6 +65,14 @@ backend/.venv/bin/python evals/live_report.py --bundle "$AUDIT_TEST_BUNDLE" "$RU
 包装图和证明页分别使用独立的字段清单。标签型号使用 `label_model`，证书覆盖型号使用 `covered_models`。兼容旧响应时，只有在同一主体缺少标签型号、型号原文有明确标识、型号和材料编号的区域中心都位于载体框内时，才会将 `product_model` 识别为标签型号。证据不足时保留待复核状态。历史记录不会自动改写。
 
 ## 本地工作台（自主上传）
+
+本地依赖、服务配置和数据库就绪后，设置 `AUDIT_WORKBENCH=1` 可在同一终端启动前端和后端。前端只接收后端地址、PATH 与 HOME。默认访问 http://127.0.0.1:5173/ ，退出脚本会停止本次拉起的进程。可用 `AUDIT_UI_PORT` 自定义端口。模型设置见[百炼配置](config/bailian.md)。
+
+```bash
+AUDIT_WORKBENCH=1 AUDIT_ENV_FILE="$HOME/.config/lens/pilot.sh" bash scripts/start_pilot.sh "$HOME/Downloads/O2_AI商品审核官_资料包"
+```
+
+首页显示最近三个案件和各版本最新运行状态。双版本完成后，按来源页对比主体分组、字段值和状态，忽略本次生成的证据 ID 和局部主体编号。若字段不同，先检查取证差异，再对照条款。
 
 macOS 已准备好 Python、Pi、前端依赖、本机 BGE 权重和 Swift OCR 时，可直接复用以下启动方式（不安装依赖）。首次准备见下文 `start_local_ocr.sh`。使用示例环境，仅绑定本机。启动脚本先执行 Alembic 增量迁移，再索引并启动各服务。
 
