@@ -577,6 +577,7 @@ function App() {
       )}
       {modal === 'case' && (
         <CaseForm
+          token={token} live={vision === "live"}
           busy={busy}
           error={error}
           onClose={() => {

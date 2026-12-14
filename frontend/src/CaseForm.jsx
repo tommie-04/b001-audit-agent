@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from 'react'
 import { Plus, X, Upload, FileImage } from 'lucide-react'
 import { roles } from './preview'
 import { versions } from './client'
-import { prepareImage } from './images'
+import { expandFile, Suggestions } from './Intake'
 
 function Thumbnail({ file }) {
   const ref = useRef(null)
@@ -52,10 +52,14 @@ export function Modal({ title, onClose, children }) {
 }
 
 const date = () => new Date().toLocaleDateString('sv-SE')
-export function CaseForm({ onClose, onCreate, busy, error }) {
+export function CaseForm({ token, live, onClose, onCreate, busy, error }) {
   const [rows, setRows] = useState([
     { id: crypto.randomUUID(), role: 'package_photos', page: 1, file: null },
   ])
+  const form = useRef(null)
+  const [pending, setPending] = useState(false)
+  const [revision, resetSuggestions] = useState(0)
+  const files = rows.map(r => r.file).filter(Boolean)
   const [decoding, setDecoding] = useState(false)
   async function choose(input, row) {
     const files = Array.from(input.files)
@@ -66,18 +70,17 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
     setValidation('')
     try {
       const next = []
-      for (const file of files) next.push(await prepareImage(file))
-      setRows(
-        rows.flatMap((r) =>
-          r.id !== row.id
-            ? [r]
-            : next.map((file, i) =>
-                i
-                  ? { id: crypto.randomUUID(), role: row.role, page: 1, file }
-                  : { ...r, file },
-              ),
-        ),
-      )
+      for (const file of files) {
+        const pages = await expandFile(file, token)
+        if (rows.length - 1 + next.length + pages.length > 8) throw Error('最多 8 页材料。')
+        const source = crypto.randomUUID()
+        pages.forEach((file, i) => next.push({
+          id: !next.length ? row.id : crypto.randomUUID(), role: row.role, file,
+          source, page: pages.length === 1 && !next.length && !row.file ? row.page : i + 1,
+        }))
+      }
+      resetSuggestions(n => n + 1)
+      setRows(rows.flatMap(r => r.id === row.id ? next : [r]))
     } catch (err) {
       setValidation(err.message)
     } finally {
@@ -92,7 +95,10 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
     )
   function submit(e) {
     e.preventDefault()
+    if (pending || decoding || busy) return
     const f = new FormData(e.currentTarget)
+    if (new Set(rows.map(r => (r.source || r.id) + ':' + Number(r.page))).size !== rows.length)
+      return setValidation('同一文件的源页码不可重复。')
     if (
       !selected.length ||
       rows.some((row) => !row.file || row.file.size > 10 * 1024 * 1024)
@@ -118,7 +124,7 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
         review_date: f.get('review_date'),
         declaration,
         materials: rows.map((row) => ({
-          material_id: row.id,
+          material_id: row.source || row.id,
           role: row.role,
           page_index: Number(row.page),
         })),
@@ -129,7 +135,7 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
   }
   return (
     <Modal title="新建审核案件" onClose={onClose}>
-      <form onSubmit={submit}>
+      <form ref={form} onSubmit={submit}>
         <fieldset disabled={busy}>
           <legend>商品申报</legend>
           <p className="caption">
@@ -169,11 +175,10 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
             </label>
           </div>
         </fieldset>
-        <fieldset disabled={busy || decoding}>
+        <fieldset disabled={busy || decoding || pending}>
           <legend>材料页</legend>
           <p className="caption">
-            最多 8 页 · 每页 10 MiB · JPEG 自动转
-            PNG，点击预览替换。请核对各页类型。
+            PNG / JPEG / PDF · 单文件 10 MiB，最多 8 页。PDF 在本机逐页转换，请核对页码与类型。
           </p>
           {rows.map((row, i) => (
             <div className="upload-row" key={row.id}>
@@ -182,7 +187,9 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
                 <select
                   aria-label={'材料类型 ' + (i + 1)}
                   value={row.role}
-                  onChange={(e) => patch(row.id, { role: e.target.value })}
+                  onChange={(e) => setRows(rows.map(r =>
+                    (r.id === row.id || (row.source && row.source === r.source))
+                      ? { ...r, role: e.target.value } : r))}
                 >
                   {Object.entries(roles).map(([k, v]) => (
                     <option value={k} key={k}>
@@ -210,12 +217,12 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
                   ) : (
                     <FileImage size={15} />
                   )}
-                  {row.file?.name || '选择 PNG / JPEG'}
+                  {row.file?.name || '选择图片或 PDF'}
                 </span>
                 <input
                   aria-label={'上传 PNG ' + (i + 1)}
                   type="file"
-                  accept="image/png,image/jpeg"
+                  accept="image/png,image/jpeg,application/pdf"
                   multiple={!row.file}
                   onChange={(e) => choose(e.target, row)}
                 />
@@ -236,6 +243,13 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
               )}
             </div>
           ))}
+          {live && files.length > 0 && <Suggestions
+            key={revision + ':' + rows.map(r => r.id).join(',')}
+            files={files} token={token} form={form} pending={pending} setPending={setPending}/>}
+          {files.length > 0 && !rows.some(r => r.file && r.role === 'certificate_pages') &&
+            <p className="caption">未添加证明文件，建议补充含覆盖型号和有效期的证明页。</p>}
+          {files.length > 0 && !rows.some(r => r.file && r.role === 'package_photos') &&
+            <p className="caption">建议补充包含型号、编号和标签连接处的包装全图。</p>}
           {rows.length < 8 && (
             <button
               type="button"
@@ -283,7 +297,7 @@ export function CaseForm({ onClose, onCreate, busy, error }) {
             {validation || error}
           </p>
         )}
-        <button className="button primary" disabled={busy || decoding}>
+        <button className="button primary" disabled={busy || decoding || pending}>
           <Upload size={16} />
           {busy ? '提交中…' : decoding ? '解码中…' : '提交审核'}
         </button>

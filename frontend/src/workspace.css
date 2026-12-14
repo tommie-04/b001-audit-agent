@@ -113,3 +113,10 @@
     font-size: 11px;
   }
 }
+
+.intake { margin: 14px 0; padding: 12px; border: 1px solid #dce3e5; border-radius: 10px; overflow-wrap: anywhere }
+.intake summary { cursor: pointer; font-weight: 600 }
+.intake select { max-width: 100% }
+.crop-area { position: relative; width: fit-content; max-width: 100%; margin: 12px auto; touch-action: none; cursor: crosshair; user-select: none }
+.crop-area img { display: block; max-width: 100%; max-height: 320px }
+.crop-area span { position: absolute; border: 2px solid #017971; background: #0d948833; pointer-events: none }

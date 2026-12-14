@@ -14,6 +14,15 @@ export AUDIT_RULE_DIR="$bundle/01_规则包"
 export PYTHONPATH=backend
 python=backend/.venv/bin/python
 
+if [[ -z "${AUDIT_PDF_BIN:-}" && "$OSTYPE" == darwin* ]] && command -v swiftc >/dev/null; then
+  renderer="$PWD/local-data/bin/pdf-pages"
+  source_file=backend/app/tools/native/pages.swift
+  mkdir -p "$(dirname "$renderer")"
+  if [[ -x "$renderer" && "$renderer" -nt "$source_file" ]] || swiftc "$source_file" -o "$renderer"; then
+    export AUDIT_PDF_BIN="$renderer"
+  fi
+fi
+
 if [[ "${AUDIT_MODEL_MODE:-scripted}" == "live" ]]; then
   node --experimental-strip-types --input-type=module - <<'JS'
 import { liveSettings } from "./services/pi-runtime/src/live-model.ts";

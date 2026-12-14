@@ -12,7 +12,7 @@ from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, 
 from fastapi.responses import Response, StreamingResponse
 from pydantic import ValidationError
 
-from app import persistence as db, storage, trace
+from app import intake, persistence as db, storage, trace
 from app.demo_case import read_demo
 from app.tools import vlm
 from app.png import valid_png, MAX_BYTES as MAX_IMAGE_BYTES
@@ -86,6 +86,18 @@ def require_upload_vision():
     binary = Path(os.getenv('AUDIT_OCR_BIN', ''))
     if os.getenv('AUDIT_VISION_MODE') != 'ocr' or not binary.is_file() or not os.access(binary, os.X_OK):
         raise HTTPException(503, 'local_ocr_required')
+
+
+@app.post('/api/intake/pdf')
+def pdf_pages(access: Access, file: UploadFile, response: Response):
+    response.headers['Cache-Control'] = 'no-store'
+    return {'pages': intake.render_pdf(file.file.read(MAX_IMAGE_BYTES + 1))}
+
+
+@app.post('/api/intake/suggest')
+def suggest_fields(access: Access, file: UploadFile, response: Response):
+    response.headers['Cache-Control'] = 'no-store'
+    return intake.suggest(file.file.read(MAX_IMAGE_BYTES + 1))
 
 
 @app.post("/api/cases", status_code=201)
