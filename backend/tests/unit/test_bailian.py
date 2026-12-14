@@ -83,7 +83,9 @@ def test_bailian_vision_endpoint_and_binding(endpoint):
     assert path == '/compatible-mode/v1/chat/completions' and auth
     assert payload['model']=='qwen4-max' and payload['enable_thinking'] is False
     assert payload['temperature']==0.15 and payload['max_tokens']==3000
-    assert payload['response_format']=={'type':'json_object'}
+    fmt = payload['response_format']
+    assert fmt['type'] == 'json_schema' and fmt['json_schema']['strict'] is True
+    assert fmt['json_schema']['schema'] == vision.evidence_schema('package_photos')
     assert '不执行' in payload['messages'][0]['content']
     assert base64.b64decode(payload['messages'][1]['content'][1]['image_url']['url'].split(',')[1]) == PNG
     assert all(f.subject_id=='original:3:s1' and f.evidence_ids==('eid',) for f in facts)
@@ -257,3 +259,22 @@ def test_existing_unknown_label_cannot_be_overwritten():
     next(x for x in obj['fields'] if x['kind']=='product_model')['observed_text']='型号：L-09'
     fields = vision.validate_live(obj, 'package_photos')['fields']
     assert [x['state'] for x in fields if x['kind']=='label_model']==['unreadable']
+
+
+def test_certificate_schema_and_untrusted_response(endpoint):
+    requests, replies = endpoint
+    certificate = dict(observation='test', bbox=None, fields=[
+        field('certificate_number', 'D-1'), field('covered_models', ['X']),
+        field('valid_from', '2026-01-01'), field('valid_until', '2028-01-01'),
+        field('certificate_void', False)])
+    replies.extend([(200, answer(json.dumps(certificate))),
+                    (200, answer(json.dumps(dict(certificate, fields={}))))])
+    assert vision._live(PNG, 'certificate_pages', 2)['fields'] == certificate['fields']
+    schema = requests[0][2]['response_format']['json_schema']['schema']
+    item = schema['properties']['fields']['items']
+    for obj in [schema, item]:
+        assert obj['additionalProperties'] is False
+        assert set(obj['required']) == set(obj['properties'])
+    assert set(item['properties']['kind']['enum']) == {f['kind'] for f in certificate['fields']}
+    with pytest.raises(vlm.VisionError, match='vision_invalid_fields'):
+        vision._live(PNG, 'certificate_pages', 2)

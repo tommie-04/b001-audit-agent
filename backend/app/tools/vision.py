@@ -53,6 +53,30 @@ certificate_number（材料编号字符串）、covered_models（覆盖型号非
 """
 
 
+def evidence_schema(role):
+    """Constrain generation. Fact and validate_live enforce evidence semantics."""
+    kinds = (['certificate_number', 'covered_models', 'valid_from', 'valid_until', 'certificate_void']
+             if role == 'certificate_pages' else
+             ['label_model', 'label_number', 'carrier', 'tag_connected', 'label_void'])
+
+    def closed(properties):
+        return dict(type='object', properties=properties, required=list(properties),
+                    additionalProperties=False)
+
+    string = {'type': 'string'}
+    null = {'type': 'null'}
+    box = {'anyOf': [dict(type='array', items={'type': 'number'}, minItems=4, maxItems=4), null]}
+    field = closed({
+        'kind': dict(type='string', enum=kinds),
+        'subject_id': string,
+        'state': dict(type='string', enum=['known', 'missing', 'unreadable']),
+        'observed_text': {'anyOf': [string, null]},
+        'value': {'anyOf': [string, dict(type='array', items=string), {'type': 'boolean'}, null]},
+        'bbox': box,
+    })
+    return closed({'observation': string, 'bbox': box, 'fields': dict(type='array', items=field)})
+
+
 def normalize_label_models(fields):
     """Handle legacy product_model only with a matching, spatially grounded label."""
     groups = {}
@@ -146,7 +170,8 @@ def _live(image, role, timeout, record=None):
         {"type": "image_url", "image_url": {"url": PNG_PREFIX + base64.b64encode(image).decode()}},
     ]
     schema = CERTIFICATE_FIELDS if role == 'certificate_pages' else PACKAGE_FIELDS
-    return vlm.request_json(INSTRUCTION + schema + '材料角色：' + role, content, timeout, lambda obj: validate_live(obj, role), record)
+    return vlm.request_json(INSTRUCTION + schema + '材料角色：' + role, content, timeout, lambda obj: validate_live(obj, role),
+                            record, schema=evidence_schema(role))
 
 
 def read_image(material, image, evidence_id, timeout, record=None):

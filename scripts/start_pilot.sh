@@ -51,7 +51,11 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-"$python" -m uvicorn app.tools.mcp_server:app --host 127.0.0.1 --port "${AUDIT_MCP_PORT:-8002}" & pids+=("$!")
+mcp_flags=()
+if [[ "${AUDIT_DEV_RELOAD:-0}" == 1 ]]; then
+  mcp_flags=(--reload --reload-dir backend/app/tools)
+fi
+"$python" -m uvicorn app.tools.mcp_server:app ${mcp_flags[@]+"${mcp_flags[@]}"} --host 127.0.0.1 --port "${AUDIT_MCP_PORT:-8002}" & pids+=("$!")
 node --experimental-strip-types services/pi-runtime/src/server.ts & pids+=("$!")
 "$python" -m uvicorn app.api:app --host 127.0.0.1 --port "${AUDIT_API_PORT:-8000}" & pids+=("$!")
 

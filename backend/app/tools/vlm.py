@@ -110,19 +110,22 @@ def unique_object(pairs):
     return dict(pairs)
 
 
-def request_json(instruction, content, timeout, validate, record=None):
+def request_json(instruction, content, timeout, validate, record=None, *, schema=None):
     cfg = settings()
     payload = dict(model=cfg.model, response_format={'type': 'json_object'}, stream=False,
                    temperature=cfg.temperature, max_tokens=cfg.max_tokens,
                    messages=[{'role': 'system', 'content': instruction}, {'role': 'user', 'content': content}])
     if cfg.provider == 'bailian':
         payload['enable_thinking'] = cfg.thinking
+    if schema and cfg.provider == 'bailian' and cfg.model == 'qwen4-max' and not cfg.thinking:
+        payload['response_format'] = dict(type='json_schema', json_schema=dict(
+            name='page_evidence', strict=True, schema=schema))
     params = dict(provider=cfg.provider, vision_model=cfg.model, temperature=cfg.temperature,
                   timeout_ms=cfg.timeout*1000, max_tokens=cfg.max_tokens, max_retries=cfg.retries,
                   thinking=cfg.thinking if cfg.provider == 'bailian' else None,
                   prompt_sha256=hashlib.sha256(instruction.encode()).hexdigest())
     params['config_sha256'] = hashlib.sha256(json.dumps(
-        [cfg.endpoint, {k:v for k,v in params.items() if k != 'prompt_sha256'}], sort_keys=True).encode()).hexdigest()
+        [cfg.endpoint, payload["response_format"], {k:v for k,v in params.items() if k != 'prompt_sha256'}], sort_keys=True).encode()).hexdigest()
     deadline = time.monotonic() + min(timeout, 28)
     with httpx.Client(trust_env=False, follow_redirects=False) as client:
         for retry in range(cfg.retries + 1):
