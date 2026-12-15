@@ -181,7 +181,3 @@ npm --prefix services/pi-runtime test
 npm --prefix frontend test
 (cd frontend && npx playwright install chromium && AUDIT_E2E=1 npm run test:browser)
 ~~~
-
-## 贡献致谢
-
-[Codex](https://github.com/codex-cli) 协助实现公开评测入口、完善视觉取证和回归测试。
