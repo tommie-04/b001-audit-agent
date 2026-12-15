@@ -132,7 +132,7 @@ function Hero({ data, busy, onDemo }) {
   )
 }
 function App() {
-  const [role, setRole] = useState(() => read(roleKey) || (hosted ? 'reviewer' : 'merchant'))
+  const [role, setRole] = useState(() => read(roleKey) || 'merchant')
   const merchant = role === 'merchant'
   const [submissionIds, setSubmissionIds] = useState(readSubmissions)
   const [home, setHome] = useState(!hosted || merchant)
@@ -702,15 +702,18 @@ function App() {
       {modal === 'guide' && (
         <Modal title="在本机运行审核" onClose={() => setModal(null)}>
           <p className="guide-copy">
-            公开演示展示一次已保存的 scripted
-            审核。要上传材料、查看授权原图或重新运行两个规则版本，请按项目文档启动本机审核服务。
+            公开演示使用已保存的审核记录。上传材料、查看原图或重新审核需要在自己的电脑上启动前后端服务。
           </p>
-          <p className="guide-copy">服务就绪后，在仓库根目录启动工作台。</p>
+          <p className="guide-copy">如果本机服务已经启动，可直接打开默认端口 5173 的工作台。</p>
+          <a className="button primary" href="http://127.0.0.1:5173/" target="_blank" rel="noreferrer">
+            打开本地工作台 <ExternalLink size={14} />
+          </a>
+          <p className="guide-copy">如果只启动了后端，在仓库根目录运行以下命令启动前端。</p>
           <pre className="guide-command">
             {'npm ci --prefix frontend\nnpm --prefix frontend run dev'}
           </pre>
           <a
-            className="button primary"
+            className="button"
             href={projectUrl}
             target="_blank"
             rel="noreferrer"

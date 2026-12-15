@@ -197,7 +197,7 @@ test('runs both rules against the real stack and reads protected evidence', asyn
 
 test('GitHub Pages production subpath previews without requesting an API or credentials', async ({
   page,
-}) => {
+}, info) => {
   const backend = []
   await page.route('https://audit-qa.github.io/**', async (route) => {
     const path = new URL(route.request().url()).pathname
@@ -220,6 +220,17 @@ test('GitHub Pages production subpath previews without requesting an API or cred
   })
   await page.goto('https://audit-qa.github.io/b001-audit-agent/')
   await expect(page.getByText('静态演示', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '提交商品，开始合规审核' })).toBeVisible()
+  await expect(nav(page, '我的申报')).toBeVisible()
+  await shot(page, info, 'merchant-portal')
+  await page.getByRole('button', { name: '新建案件' }).click()
+  await expect(page.getByRole('link', { name: '打开本地工作台' })).toHaveAttribute(
+    'href', 'http://127.0.0.1:5173/',
+  )
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: '管理员登录' }).click()
+  await expect(nav(page, '人工审核')).toBeVisible()
+  await expect(nav(page, 'Agent 日志')).toBeVisible()
   await expect(page.getByRole('link', { name: '项目文档' })).toHaveAttribute(
     'href',
     /github\.com\/tommie-04/,

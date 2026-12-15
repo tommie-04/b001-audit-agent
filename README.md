@@ -2,11 +2,13 @@
 
 **同一份 90 mm 桌面灯申报，为什么换一个规则版本就被驳回？** 棱审面向平台运营，把申报、包装、附签与证明交给可回查的审核流程。Pi 负责取证，Python 按指定规则判定。复核人员可以并排看两个版本，点击证据回到原图，再回放每次工具调用。
 
-[打开在线工作台](https://tommie-04.github.io/b001-audit-agent/) · [简历版本](docs/resume.md) · [代码与面试讲解](docs/interview.md) · [开发迭代记录](docs/iterations.md)
+[打开在线工作台](https://tommie-04.github.io/b001-audit-agent/) · [本地启动指南](#本地工作台自主上传) · [简历版本](docs/resume.md) · [代码与面试讲解](docs/interview.md) · [开发迭代记录](docs/iterations.md)
 
-![真实 Qwen 在本地工作台完成 90 mm 案件的双版本审核](docs/media/workbench.png)
+[![棱审商家中心，右上角可切换管理员](docs/media/merchant-portal.png)](https://tommie-04.github.io/b001-audit-agent/)
 
-在线工作台由 GitHub Actions 从 `main` 构建并发布到 GitHub Pages。公开演示提供商家与管理员入口，可查看 90 mm 示例的申报结果、证据示意、事件回放和双模型评测快照。连接 FastAPI 的本地工作台支持提交真实材料和查看本地案件。商品、证书与规则均为合成练习材料。可执行审核覆盖 **B001 3.0 / 3.1**，**R001–R060** 的全文进入进阶知识检索库。
+在线工作台由 GitHub Actions 从 `main` 构建并发布到 GitHub Pages。首次打开进入商家中心，点击「示例案件」查看申报结果。右上角切换「管理员登录」可核对证据示意、回放 Agent 日志和查看双模型评测快照。要上传自己的图片或 PDF，请先启动本机服务，再从「本地运行指南」打开本地工作台。
+
+公开示例使用合成商品、证书与规则。可执行审核覆盖 **B001 3.0 / 3.1**，**R001–R060** 的全文进入进阶知识检索库。
 
 ## 从一份材料到两个决定
 
