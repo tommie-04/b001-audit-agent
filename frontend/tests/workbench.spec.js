@@ -329,3 +329,24 @@ test('merchant guides and browser-local support handoff connect the two portals'
   await page.setViewportSize({ width: 390, height: 844 })
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
+
+test('merchant policy citations and follow-up', async ({ page }) => {
+  await page.route('**/health', route => route.fulfill({json:{model_mode:'scripted'}}))
+  const queries = []
+  await page.route('**/api/support/ask', route => {
+    queries.push(route.request().postDataJSON())
+    return route.fulfill({json:{mode:'references',answer:'查看原文',sources:[
+      {title:'Listing',section:'Title',context:'Product title example',url:'https://seller-us.tiktok.com/',retrieved:'2026-01-01'}
+    ]}})
+  })
+  await page.goto('/')
+  await nav(page, '咨询客服').click()
+  await page.getByLabel('你的问题').fill('标题')
+  await page.getByRole('button',{name:'查询依据'}).click()
+  await page.getByText('Listing / Title',{exact:false}).click()
+  await expect(page.getByText('Product title example')).toBeVisible()
+  await page.getByLabel('你的问题').fill('长度呢')
+  await page.getByRole('button',{name:'继续追问'}).click()
+  await expect.poll(()=>queries.length).toBe(2)
+  expect(queries[1].previous).toBe('标题')
+})

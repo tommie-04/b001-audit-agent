@@ -15,6 +15,7 @@ from pydantic import ValidationError
 from app import intake, persistence as db, storage, trace
 from app.demo_case import read_demo
 from app.tools import vlm
+from app.support.answers import Ask, answer
 from app.png import valid_png, MAX_BYTES as MAX_IMAGE_BYTES
 from app.contracts import Contract, Declaration, MaterialRole, NonEmpty, PageIndex, RuleVersion
 from app.rules.registry import import_b001_policy
@@ -243,3 +244,15 @@ def get_events(run_id: str, access: Access, last_event_id: Annotated[int, Header
             time.sleep(0.25)
 
     return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+
+
+@app.post("/api/support/ask")
+def support_ask(draft: Ask, access: Access):
+    run = read_run(draft.run_id) if draft.run_id else None
+    if run and (run["state"] != "completed" or not run["result"]):
+        raise HTTPException(409, "audit_not_complete")
+    try:
+        return answer(draft, run)
+    except Exception as exc:
+        log.warning("support_unavailable: %s", type(exc).__name__)
+        raise HTTPException(503, "support_index_unavailable") from exc

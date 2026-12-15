@@ -110,6 +110,30 @@ npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort
 - 新浏览器重新授权，从历史案件按型号或 ID 找回案件。可用 `GET /api/cases?page=1&size=10`、`GET /api/cases/{case_id}` 核对运行 ID。重启应用后再次查验。旧案件创建时间未知，排在新案件之后。保留 Compose 命名卷，不要用 `down -v` 清理。
 - 本地 OCR 全栈浏览器测试在 `frontend` 运行 `AUDIT_E2E=1 npm run test:browser`，需要可用的 Playwright Chromium，或设置 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` 指向本机 Chrome。测试会写入合成案件，请使用隔离的测试库、队列和对象桶。
 
+### 商家规则咨询
+
+本地工作台的「咨询客服」支持选择两种来源，追问携带上一轮问题，切换来源清空会话。公开 Pages 仅展示入口和浏览器工单。
+
+- **我的申报**按当前工作区读取已完成的审核记录，按版本和策略摘要核对 B001，优先显示命中条款，再检索补充说明。沿用工作区令牌和浏览器申报列表，尚无独立商家账号权限。
+- **TikTok Shop 美国站**收录电子产品、类目资质、商品发布、限售品、危险品、商品质量六篇公开政策。按标题分段，长段按换行、句末和 650 字符上限切分，保留来源、章节、采集日期、内容摘要和父段或相邻片段。Qdrant 使用独立集合和别名，BM25 词项索引与 multilingual-e5-small 向量各召回最多 20 条，RRF 融合后返回最多 4 条原文。该库只供咨询，不参与 B001 判定。
+
+在仓库根目录执行，需已安装前后端依赖、本地 Chrome 并启动 Qdrant。政策与模型只保存在本机。网站内容更新后可重新采集和构建。
+
+```bash
+export PYTHONPATH=backend AUDIT_QDRANT_URL=http://127.0.0.1:56333
+uv pip install --python backend/.venv/bin/python -r backend/app/retrieval/requirements-local.txt
+backend/.venv/bin/python scripts/support_model.py
+CHROME_CHANNEL=chrome node scripts/support_sources.cjs && backend/.venv/bin/python -m app.support.index
+backend/.venv/bin/python evals/support.py
+```
+
+可选 PDF 导入脚本 [support_pdf.py](scripts/support_pdf.py) 接收本地 PDF 路径、标题和美国站原文 URL，依赖 pdfplumber。按页读取文本与有边框表格，无文本和表格时调用本地 Vision OCR。导入后重新建索引。合成双页样本检查见 [check_support_pdf.py](scripts/check_support_pdf.py)，另需 ReportLab 和本地 Vision 可执行文件。
+
+默认返回原文。后端显式配置 `SUPPORT_LLM=bailian` 和 `DASHSCOPE_API_KEY` 可启用中文解读，默认模型为 `qwen4-35b-a3b`。问题、上轮问题、结论摘要及引用片段会发送到百炼。调用失败或引用序号无效时退回原文。
+
+[客服检索小样本](evals/support.py) 在六篇网页、136 个片段上按来源和章节核对 20 道自拟中文问题。带词典扩展的 BM25、E5、混合检索 Hit@4 分别为 9/20、19/20、20/20，MRR@4 为 0.333、0.887、0.887。仅衡量目标章节命中，不评估最终回答。网页可能更新，样本与上方审核检索集分开统计。
+
+
 ## 本地运行（准备依赖与示例）
 
 需要 Python 3.12、uv、Node.js 24、Docker Compose 和解压后的学生资料包。以下命令在仓库根目录执行。只看交互可直接打开在线展示或启动 frontend。

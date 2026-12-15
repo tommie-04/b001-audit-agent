@@ -1,3 +1,4 @@
+import PolicyHelp from "./PolicyHelp"
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -544,7 +545,10 @@ function App() {
           ) : nav === 'technical' ? (
             <TechnicalSupport status={modelLabel} onConnect={() => show(hosted ? 'guide' : 'settings')} navigate={selectNav} />
           ) : nav === 'support' || nav === 'questions' ? (
+            <div className="portal-content-stack">
+              {merchant && <PolicyHelp key={token} hosted={hosted} token={token} submissionIds={submissionIds} />}
             <SupportDesk key={nav} merchant={merchant} tickets={tickets} onChange={updateTickets} />
+            </div>
           ) : nav === 'logs' ? (
             <section className="portal-panel">
               <h2>选择审核案件</h2>
