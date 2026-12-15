@@ -39,25 +39,26 @@ export const stateNames = {
   error: '执行失败',
 }
 function Badge({ result, state }) {
-  const [name, Icon] = verdicts[result?.label] || [
+  const [name, Icon] = (state === 'error' ? null : verdicts[result?.label]) || [
     stateNames[state] || '等待运行',
     CircleHelp,
   ]
+  const label = result?.applicability === 'not_applicable' ? '规则不适用' : name
   return (
     <span className={'badge ' + (result?.label || 'neutral')}>
       <Icon size={14} />
-      {name}
+      {label}
     </span>
   )
 }
-export function Comparison({ data, onEvidence, onRetry, onTrace }) {
-  const note = comparisonNote(data.runs)
+export function Comparison({ data, onEvidence, onRetry, onTrace, merchant }) {
+  const note = merchant ? null : comparisonNote(data.runs)
   return (
     <section>
       <div className="section-title content-title">
         <div>
-          <h2>规则版本对照</h2>
-          <p>同一份申报与材料，按指定版本分别判定。</p>
+          <h2>{merchant ? '审核进度与结果' : '规则版本对照'}</h2>
+          <p>{merchant ? '查看本次申报的机器初审结果及原因。' : '同一份申报与材料，按指定版本分别判定。'}</p>
         </div>
         <span className="subtle">
           <Layers2 size={15} />
@@ -84,9 +85,9 @@ export function Comparison({ data, onEvidence, onRetry, onTrace }) {
               <div className="decision">
                 <span className="field-label">判定依据</span>
                 <p>
-                  {run.issue ||
+                  {(!merchant && run.issue) ||
+                    (run.state === 'error' && (merchant ? '审核暂未完成，请稍后查看或重试。' : res?.reason || '执行失败，未产生业务判定。')) ||
                     res?.reason ||
-                    (run.state === 'error' && '执行失败，未产生业务判定。') ||
                     (run.connection === 'retrying'
                       ? '事件流已中断，正在续接…'
                       : '等待服务返回判定与证据。')}
@@ -105,12 +106,12 @@ export function Comparison({ data, onEvidence, onRetry, onTrace }) {
                   规则适用性{' '}
                   <strong>{applicability[res?.applicability] || '—'}</strong>
                 </span>
-                {run.issue || (run.state === 'error' && data.keys) ? (
+                {onRetry && (run.issue || (run.state === 'error' && data.keys)) ? (
                   <button onClick={() => onRetry(v)} className="text-button">
                     <RotateCcw size={14} />
                     {run.issue ? '重试' : '重新审核'}
                   </button>
-                ) : (
+                ) : onEvidence && (
                   <button
                     className="text-button"
                     disabled={!run.evidence?.length}
@@ -121,10 +122,10 @@ export function Comparison({ data, onEvidence, onRetry, onTrace }) {
                   </button>
                 )}
               </footer>
-              {run.state === 'completed' && !run.evidence?.length && res && (
+              {!merchant && run.state === 'completed' && !run.evidence?.length && res && (
                 <p className="caption">本次无取证记录（预检可直接结束）。</p>
               )}
-              {run.run_id && !data.preview && (
+              {onTrace && run.run_id && !data.preview && (
                 <button
                   className="text-button trace-link"
                   onClick={() => onTrace(v)}
@@ -132,7 +133,7 @@ export function Comparison({ data, onEvidence, onRetry, onTrace }) {
                   追溯执行记录 ↗
                 </button>
               )}
-              {res?.error_code && <p className="error">{res.error_code}</p>}
+              {!merchant && res?.error_code && <p className="error">{res.error_code}</p>}
             </article>
           )
         })}

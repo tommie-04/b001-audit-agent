@@ -138,3 +138,11 @@
 .recent-cases button:hover { background: #edf4ed }
 .recent-cases strong { color: var(--forest); margin-right: auto; overflow-wrap: anywhere }
 .comparison-note { border-left: 3px solid var(--forest); background: #eef4ed; padding: 12px; line-height: 1.65 }
+
+.entry-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px }
+.entry-switch [aria-pressed="true"] { background: var(--forest); color: white }
+.review-queue .archive { width: 100%; margin-top: 10px; text-align: left; overflow-wrap: anywhere }
+.queue-pagination { margin-top: 16px }
+.review-handoff { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 12px }
+.review-handoff h2 { font-size: 1rem }
+.review-handoff p { color: var(--quiet); max-width: 68ch; line-height: 1.7 }

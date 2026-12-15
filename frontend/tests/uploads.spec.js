@@ -102,11 +102,9 @@ test('real OCR upload and read-only recovery in a fresh browser', async ({
   const created = page.waitForResponse((r) => r.url().endsWith('/api/cases'))
   await page.getByText('提交审核').click()
   const { case_id } = await (await created).json()
-  await expect(
-    page.locator('.verdict button:enabled:not(.trace-link)'),
-  ).toHaveCount(2, {
-    timeout: 120000,
-  })
+  await expect(page.locator('.verdict .badge').filter({ hasText: /通过|驳回|待复核/ }))
+    .toHaveCount(2, { timeout: 120000 })
+  await page.getByRole('button', { name: '管理员入口' }).click()
   await page.getByText('复核证据').first().click()
   await expect(page.locator('.photo img')).toBeVisible()
   const next = await browser.newPage({ baseURL })
@@ -120,14 +118,15 @@ test('real OCR upload and read-only recovery in a fresh browser', async ({
     .getByLabel('API 访问令牌')
     .fill(process.env.AUDIT_API_TOKEN || 'audit-demo-local')
   await next.getByText('保存连接').click()
+  await next.getByRole('button', { name: '管理员入口' }).click()
   await next.getByText('历史案件').click()
-  await next.locator('.archive').filter({ hasText: model }).click()
+  await next.getByRole('dialog', { name: '历史案件' }).locator('.archive').filter({ hasText: model }).click()
   await expect(next.locator('.case-id')).toContainText(case_id)
   await expect(
     next.locator('.verdict button:enabled:not(.trace-link)'),
   ).toHaveCount(2)
   await next.getByText('历史案件').click()
-  await next.locator('.archive').filter({ hasText: model }).click()
+  await next.getByRole('dialog', { name: '历史案件' }).locator('.archive').filter({ hasText: model }).click()
   await expect(
     next.locator('.verdict button:enabled:not(.trace-link)'),
   ).toHaveCount(2)
@@ -159,10 +158,11 @@ test('real single-version preflight saves source without inventing evidence', as
   await page.getByLabel('上传 PNG 1').setInputFiles((await images(page))[0])
   await page.getByLabel('B001 v3.0').uncheck()
   await page.getByText('提交审核').click()
-  await expect(page.getByText('不适用', { exact: true })).toBeVisible({
+  await expect(page.getByText('规则不适用', { exact: true })).toBeVisible({
     timeout: 15000,
   })
   await expect(page.locator('.verdict')).toHaveCount(1)
+  await page.getByRole('button', { name: '管理员入口' }).click()
   await page.getByRole('navigation').getByText('材料与证据').click()
   await expect(page.getByText('仅原图', { exact: true })).toBeVisible()
   await expect(page.locator('.photo img')).toBeVisible()

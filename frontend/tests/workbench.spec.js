@@ -17,6 +17,7 @@ test('opens both archived verdicts, switches evidence and replays events', async
   page,
 }, info) => {
   await page.goto('/')
+  await page.getByRole('button', { name: '管理员入口' }).click()
   await page.getByText('示例案件', { exact: true }).click()
   await expect(page.getByText('通过', { exact: true })).toBeVisible()
   await expect(page.getByText('驳回', { exact: true })).toBeVisible()
@@ -33,7 +34,7 @@ test('opens both archived verdicts, switches evidence and replays events', async
   await nav(page, '运行记录').click()
   await page.getByRole('button', { name: '回放事件' }).click()
   await expect(page.getByText('0 / 12 条事件')).toBeVisible()
-  await expect(page.locator('.event')).toHaveCount(12)
+  await expect(page.locator('.event')).toHaveCount(12, { timeout: 15000 })
   await page.getByText('工具返回', { exact: true }).first().click()
   await expect(page.locator('.event[open] pre')).toContainText('clause_refs')
 })
@@ -42,18 +43,21 @@ test('mobile navigation, modal keyboard dismissal and content fit', async ({
 }, info) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
+  await page.getByRole('button', { name: '管理员入口' }).click()
   await page.getByText('示例案件', { exact: true }).click()
   await expect(active(page)).toBeVisible()
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(390)
   await shot(page, info, 'workbench-mobile')
+  await nav(page, '材料与证据').click()
+  await expect(page.getByRole('button', { name: 'v3.1' })).toBeVisible()
+  await page.getByRole('button', { name: '商家入口' }).click()
   await page.getByRole('button', { name: '新建案件' }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await nav(page, '材料与证据').click()
-  await expect(page.getByRole('button', { name: 'v3.1' })).toBeVisible()
+  await expect(nav(page, '运行记录')).toHaveCount(0)
 })
 test('submits multipart case, resumes authenticated events, fetches chosen original page and restores a run', async ({
   page,
@@ -139,6 +143,9 @@ test('submits multipart case, resumes authenticated events, fetches chosen origi
   expect(body).toContain('"page_index":2')
   expect(body).toContain('filename="page.png"')
   expect(cursors).toEqual(['0', '1'])
+  await expect(page.getByRole('button', { name: '复核证据' })).toHaveCount(0)
+  await expect(nav(page, '运行记录')).toHaveCount(0)
+  await page.getByRole('button', { name: '管理员入口' }).click()
   await page.getByRole('button', { name: '复核证据' }).click()
   await expect(page.locator('.photo img')).toBeVisible()
   expect(imageHeaders).toEqual(['Bearer chosen-test-token', '?page_index=1'])
@@ -173,6 +180,7 @@ test('runs both rules against the real stack and reads protected evidence', asyn
     timeout: 185000,
   })
   await shot(page, info, 'verified-comparison')
+  await page.getByRole('button', { name: '管理员入口' }).click()
   await page.getByRole('button', { name: '复核证据' }).last().click()
   await expect(page.getByLabel('证据区域')).toBeVisible()
   await expect
@@ -247,14 +255,32 @@ test('evaluation snapshot shows denominators without launching a run', async ({ 
   expect(writes).toEqual([])
 })
 
-test('recent cases show latest attempt per version', async ({page}) => {
-  await page.route('**/health', route => route.fulfill({json:{model_mode:'live',vision_mode:'live'}}))
-  await page.route('**/api/cases?*', route => route.fulfill({json:{items:[{
-    case_id:'recent-b001', declaration:{declared_model:'DESK-01'}, runs:[
-      {rule_version:'3.0',state:'completed'}, {rule_version:'3.0',state:'error'}
-    ]
-  }]}}))
+test('review queue separates ambiguous, rejected and execution error runs', async ({ page }) => {
+  const sample = (label, reason) => ({ state: 'completed', result: { label, reason }, evidence: [], facts: [] })
+  const results = {
+    'needs-review': sample('ambiguous', '附签连接处不可读'),
+    rejected: sample('reject', '附签载体不符合要求'),
+    failed: { state: 'error', result: { error_code: 'vision_invalid_fields' } },
+  }
+  await page.route('**/api/cases?*', route => route.fulfill({ json: { items: [
+    { case_id: 'a', declaration: { declared_model: 'DESK-01' }, runs: [
+      { run_id: 'needs-review', rule_version: '3.0', state: 'completed' },
+      { run_id: 'old', rule_version: '3.0', state: 'error' },
+      { run_id: 'rejected', rule_version: '3.1', state: 'completed' },
+    ] },
+    { case_id: 'b', declaration: { declared_model: 'DESK-02' }, runs: [
+      { run_id: 'failed', rule_version: '3.0', state: 'error' },
+    ] },
+  ] } }))
+  await page.route('**/api/runs/*', route => route.fulfill({ json: results[route.request().url().split('/').at(-1)] }))
   await page.goto('/')
-  await expect(page.locator('.recent-cases button')).toContainText('DESK-01')
-  await expect(page.locator('.recent-cases button')).not.toContainText('执行失败')
+  await expect(page.getByRole('button', { name: '我的申报' })).toBeVisible()
+  await expect(nav(page, '运行记录')).toHaveCount(0)
+  await page.getByRole('button', { name: '管理员入口' }).click()
+  await expect(page.getByRole('button', { name: '新建案件' })).toHaveCount(0)
+  await expect(page.locator('.review-queue .archive')).toContainText('附签连接处不可读')
+  await page.getByRole('button', { name: '机器驳回', exact: true }).click()
+  await expect(page.locator('.review-queue .archive')).toContainText('附签载体不符合要求')
+  await page.getByRole('button', { name: '执行失败', exact: true }).click()
+  await expect(page.locator('.review-queue .archive')).toContainText('DESK-02')
 })

@@ -22,7 +22,8 @@ import {
 import { Evaluation } from './Evaluation'
 import { example, preview } from './preview'
 import { createCase, getCase, launch, request, versions } from './client'
-import { History, RunPicker, RecentCases } from './History'
+import { History, RunPicker } from './History'
+import { ReviewHandoff, ReviewQueue } from './ReviewQueue'
 import { RunMonitor, applyUpdate } from './RunMonitor'
 import { Diagram } from './Diagram'
 import { CaseForm, Modal } from './CaseForm'
@@ -54,7 +55,17 @@ function save(key, value) {
     /* Browser storage is optional. */
   }
 }
-const currentKey = sessionKey + ':id'
+const roleKey = sessionKey + ':role'
+const submissionKey = sessionKey + ':submissions'
+const caseKey = role => sessionKey + ':' + role
+function readSubmissions() {
+  try {
+    const items = JSON.parse(localStorage.getItem(submissionKey))
+    return Array.isArray(items) ? items.filter(id => typeof id === 'string') : []
+  } catch {
+    return []
+  }
+}
 function Hero({ data, busy, onDemo }) {
   const d = data.declaration
   return (
@@ -113,12 +124,16 @@ function Hero({ data, busy, onDemo }) {
   )
 }
 function App() {
+  const [role, setRole] = useState(() => read(roleKey) || (hosted ? 'reviewer' : 'merchant'))
+  const merchant = role === 'merchant'
+  const [submissionIds, setSubmissionIds] = useState(readSubmissions)
   const [home, setHome] = useState(!hosted)
   const [opening, setOpening] = useState(() =>
-    hosted ? null : read(currentKey),
+    hosted ? null : read(caseKey(role)),
   )
   const [vision, setVision] = useState('')
   const [revision, setRevision] = useState(0)
+  const requestedVersion = useRef(null)
   const submitting = useRef(false)
   const [data, setData] = useState(preview),
     [nav, setNav] = useState('overview'),
@@ -165,8 +180,9 @@ function App() {
         for (const run of item.runs) runs[run.rule_version] ??= run
         setRevision((n) => n + 1)
         setData({ ...item, history: item.runs, runs, events: {} })
-        save(currentKey, item.case_id)
-        setVersion(Object.keys(runs)[0])
+        save(caseKey(role), item.case_id)
+        setVersion(runs[requestedVersion.current] ? requestedVersion.current : Object.keys(runs)[0])
+        requestedVersion.current = null
         setHome(false)
         setOpening(null)
         setError('')
@@ -176,7 +192,7 @@ function App() {
         if (!controller.signal.aborted) setError(err.message)
       })
     return () => controller.abort()
-  }, [opening, token, refresh])
+  }, [opening, token, refresh, role])
   async function startVersion(id, v, key) {
     setData((prev) =>
       prev.case_id !== id
@@ -195,7 +211,8 @@ function App() {
       update(id, v, { issue: err.message, state: 'not_started' })
     }
   }
-  function openCase(id) {
+  function openCase(id, v = null) {
+    requestedVersion.current = v
     setModal(null)
     setError('')
     setOpening(id)
@@ -227,7 +244,12 @@ function App() {
           (chosen || versions).map((v) => [v, crypto.randomUUID()]),
         ),
       }
-      save(currentKey, meta.case_id)
+      save(caseKey(role), meta.case_id)
+      if (draft) {
+        const ids = [meta.case_id, ...submissionIds]
+        setSubmissionIds(ids)
+        try { localStorage.setItem(submissionKey, JSON.stringify(ids)) } catch { /* Browser storage is optional. */ }
+      }
       setOpening(null)
       setHome(false)
       const runs = Object.fromEntries(
@@ -265,7 +287,7 @@ function App() {
     selectNav('evidence')
   }
   function viewPreview() {
-    save(currentKey, null)
+    save(caseKey(role), null)
     setOpening(null)
     setHome(false)
     setData(preview)
@@ -273,9 +295,32 @@ function App() {
     setError('')
     selectNav('overview')
   }
+  function returnHome() {
+    viewPreview()
+    setHome(true)
+  }
+  function switchRole(nextRole) {
+    if (nextRole === role || busy) return
+    setRole(nextRole)
+    save(roleKey, nextRole)
+    show(null)
+    setOpening(null)
+    selectNav('overview')
+    if (nextRole === 'reviewer' && !data.preview && !home) {
+      save(caseKey(nextRole), data.case_id)
+      return
+    }
+    const otherCase = hosted ? null : read(caseKey(nextRole))
+    setData(preview)
+    setVersion('3.0')
+    setHome(!hosted || nextRole === 'merchant')
+    if (otherCase) openCase(otherCase)
+  }
   const BookOpenOrSettings = hosted ? BookOpen : Settings2
   const activeVersion = data.runs[version] ? version : Object.keys(data.runs)[0]
-  const title = navs.find((n) => n[0] === nav)[1]
+  const title = nav === 'overview'
+    ? merchant ? '商家申报' : home ? '管理员审核' : '审核工作台'
+    : navs.find(n => n[0] === nav)[1]
   const isOffline = health === 'offline',
     modelLabel = hosted
       ? '静态演示'
@@ -318,7 +363,7 @@ function App() {
         </div>
         <div className="nav-label">工作空间</div>
         <nav aria-label="工作空间">
-          {navs.map(([id, label, Icon]) => (
+          {navs.filter(([id]) => !merchant || id === 'overview').map(([id, label, Icon]) => (
             <button
               key={id}
               aria-current={id === nav ? 'page' : undefined}
@@ -327,7 +372,7 @@ function App() {
               onClick={() => selectNav(id)}
             >
               <Icon size={18} />
-              {label}
+              {merchant ? '申报与结果' : label}
               {id === nav && <i />}
             </button>
           ))}
@@ -367,12 +412,18 @@ function App() {
           </span>
         </header>
         <main>
+          <div className="entry-switch" role="group" aria-label="业务入口">
+            <button className="button" aria-pressed={merchant} disabled={busy}
+              onClick={() => switchRole('merchant')}>商家入口</button>
+            <button className="button" aria-pressed={!merchant} disabled={busy}
+              onClick={() => switchRole('reviewer')}>管理员入口</button>
+          </div>
           <header className="page-heading">
             <div>
               <h1>{title}</h1>
               <p>
                 {nav === 'overview'
-                  ? '查看案件申报、规则判定与可追溯证据。'
+                  ? merchant ? '提交商品材料，查看审核进度、结论和需补充的信息。' : '处理需复核的案件，查看判定依据、原图和 Agent Trace。'
                   : nav === 'evidence'
                     ? '按规则版本核对证据与源页。'
                     : '追踪每次审核的执行顺序。'}
@@ -380,9 +431,8 @@ function App() {
             </div>
             {hosted ? (
               <div className="actions">
-                <button className="button" onClick={() => show('evaluation')}>
-                  评测快照
-                </button>
+                {merchant ? <button className="button" onClick={viewPreview}>查看示例结果</button> :
+                  <button className="button" onClick={() => show('evaluation')}>评测快照</button>}
                 <a
                   className="button primary"
                   href={projectUrl}
@@ -407,16 +457,15 @@ function App() {
                   disabled={busy}
                   onClick={() => show('history')}
                 >
-                  历史案件
+                  {merchant ? '我的申报' : '历史案件'}
                 </button>
-                <button
-                  className="button primary"
-                  disabled={busy}
-                  onClick={() => show('case')}
-                >
-                  <Plus size={16} />
-                  新建案件
-                </button>
+                {merchant ? (
+                  <button className="button primary" disabled={busy} onClick={() => show('case')}>
+                    <Plus size={16} />新建案件
+                  </button>
+                ) : (
+                  <button className="button primary" onClick={returnHome}>返回复核队列</button>
+                )}
               </div>
             )}
           </header>
@@ -456,8 +505,7 @@ function App() {
                 ? '案件读取失败，请重新连接或选择其他案件。'
                 : '正在读取历史案件…'}
             </p>
-          ) : home ? (
-            <>
+          ) : home ? merchant ? (
             <section className="landing">
               <span>B001 / 商品合规</span>
               <h2>新建审核</h2>
@@ -465,11 +513,14 @@ function App() {
                 填写商品申报，上传包装、附签与证明图片，按 3.0 或 3.1
                 审核，支持双版本对照。
               </p>
-              <button className="button primary" onClick={() => show('case')}>
+              <button className="button primary" onClick={() => show(hosted ? 'guide' : 'case')}>
                 上传材料 <ArrowRight size={16} />
               </button>
             </section>
-            {!hosted && !isOffline && <RecentCases token={token} onOpen={openCase} />}
+          ) : (
+            <>
+              {!hosted && <ReviewQueue token={token} onOpen={openCase} />}
+              <ReviewHandoff />
             </>
           ) : nav === 'overview' ? (
             <>
@@ -490,13 +541,14 @@ function App() {
               {activeVersion && (
                 <Comparison
                   data={data}
-                  onEvidence={viewEvidence}
-                  onTrace={(v) => {
+                  merchant={merchant}
+                  onEvidence={merchant ? undefined : viewEvidence}
+                  onTrace={merchant ? undefined : (v) => {
                     setVersion(v)
                     selectNav('events')
                   }}
-                  onRetry={(v) => {
-                    if (!data.runs[v].run_id)
+                  onRetry={!merchant ? undefined : (v) => {
+                    if (!data.runs[v].run_id && data.keys?.[v])
                       return startVersion(data.case_id, v, data.keys[v])
                     if (
                       !data.runs[v].issue &&
@@ -509,45 +561,50 @@ function App() {
                   }}
                 />
               )}
-              <div className="section-title content-title">
-                <div>
-                  <h2>审核明细</h2>
-                </div>
-              </div>
-              <div className="shortcuts">
-                {[
-                  [
-                    'evidence',
-                    Files,
-                    '材料与证据',
-                    data.materials.length + ' 页源材料',
-                  ],
-                  [
-                    'events',
-                    ListTree,
-                    '运行记录',
-                    Object.values(data.events).reduce(
-                      (n, arr) => n + arr.length,
-                      0,
-                    ) + ' 条运行事件',
-                  ],
-                ].map(([id, Icon, label, n]) => (
-                  <button
-                    key={id}
-                    className="shortcut"
-                    onClick={() => selectNav(id)}
-                  >
-                    <span className="shortcut-icon">
-                      <Icon size={20} />
-                    </span>
+              {!merchant && (
+                <>
+                  <div className="section-title content-title">
                     <div>
-                      <strong>{label}</strong>
-                      <small>{n}</small>
+                      <h2>审核明细</h2>
                     </div>
-                    <ArrowRight size={16} />
-                  </button>
-                ))}
-              </div>
+                  </div>
+                  <div className="shortcuts">
+                    {[
+                      [
+                        'evidence',
+                        Files,
+                        '材料与证据',
+                        data.materials.length + ' 页源材料',
+                      ],
+                      [
+                        'events',
+                        ListTree,
+                        '运行记录',
+                        Object.values(data.events).reduce(
+                          (n, arr) => n + arr.length,
+                          0,
+                        ) + ' 条运行事件',
+                      ],
+                    ].map(([id, Icon, label, n]) => (
+                      <button
+                        key={id}
+                        className="shortcut"
+                        onClick={() => selectNav(id)}
+                      >
+                        <span className="shortcut-icon">
+                          <Icon size={20} />
+                        </span>
+                        <div>
+                          <strong>{label}</strong>
+                          <small>{n}</small>
+                        </div>
+                        <ArrowRight size={16} />
+                      </button>
+                    ))}
+                  </div>
+                  <ReviewHandoff />
+                </>
+              )}
             </>
           ) : nav === 'evidence' ? (
             <Evidence
@@ -567,20 +624,16 @@ function App() {
             />
           )}
           {!hosted && !home && (
-            <button
-              className="text-button back"
-              onClick={() => {
-                viewPreview()
-                setHome(true)
-              }}
-            >
-              返回首页
+            <button className="text-button back" onClick={returnHome}>
+              {merchant ? '返回商家首页' : '返回管理员首页'}
             </button>
           )}
         </main>
       </div>
       {modal === 'history' && (
         <History
+          key={role}
+          submissionIds={merchant ? submissionIds : undefined}
           token={token}
           onClose={() => setModal(null)}
           onOpen={openCase}
