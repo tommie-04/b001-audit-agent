@@ -6,7 +6,15 @@ import { Modal } from './CaseForm'
 const when = (time) =>
   time ? new Date(time).toLocaleString('zh-CN') : '创建时间未知'
 const pageSize = 10
-export function History({ token, onOpen, onClose, submissionIds }) {
+export function History({ onClose, submissionIds, ...props }) {
+  return (
+    <Modal title={submissionIds === undefined ? '历史案件' : '我的申报'} onClose={onClose}>
+      <CaseList {...props} submissionIds={submissionIds} />
+    </Modal>
+  )
+}
+
+export function CaseList({ token, onOpen, submissionIds, trace = false }) {
   const merchant = submissionIds !== undefined
   const [page, setPage] = useState(1)
   const [retry, setRetry] = useState(0)
@@ -33,7 +41,7 @@ export function History({ token, onOpen, onClose, submissionIds }) {
     return () => controller.abort()
   }, [token, page, retry, merchant, submissionIds])
   return (
-    <Modal title={merchant ? '我的申报' : '历史案件'} onClose={onClose}>
+    <div className="portal-case-list">
       {!result && <p role="status">正在读取案件…</p>}
       {result?.error && (
         <p role="alert">
@@ -48,7 +56,7 @@ export function History({ token, onOpen, onClose, submissionIds }) {
       {result?.items?.length === 0 && (
         <p className="empty">{merchant ? '暂无可查看的申报。' : '暂无历史案件。'}</p>
       )}
-      {result?.items?.map((item) => (
+      {result?.items?.filter(item => !trace || item.runs.length > 0).map((item) => (
         <button
           className="archive"
           key={item.case_id}
@@ -65,12 +73,13 @@ export function History({ token, onOpen, onClose, submissionIds }) {
           <small>
             {when(item.created_at)} · {item.case_id}
           </small>
+          {trace && <span className="portal-row-action">查看运行日志 →</span>}
           {item.runs
             .map((r) => `v${r.rule_version} ${stateNames[r.state] || r.state}`)
             .join('  /  ') || '未启动'}
         </button>
       ))}
-      <div className="actions">
+      {(page > 1 || result?.has_more) && <div className="actions">
         <button
           className="button"
           disabled={page === 1}
@@ -86,8 +95,8 @@ export function History({ token, onOpen, onClose, submissionIds }) {
         >
           下一页
         </button>
-      </div>
-    </Modal>
+      </div>}
+    </div>
   )
 }
 

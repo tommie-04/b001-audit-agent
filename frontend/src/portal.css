@@ -1,0 +1,117 @@
+.portal-shell {
+  --portal-ink: #163e33;
+  --portal-mint: #e9f1e8;
+  --portal-border: #dce5dc;
+}
+.portal-shell .topbar { min-height: 64px; height: auto }
+.portal-top-actions, .portal-top-actions .entry-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.portal-top-actions .top-right { margin-right: 16px }
+.portal-top-actions .entry-switch .button { font-size: 12px; white-space: nowrap; padding: 9px 12px }
+.portal-shell > aside nav button { min-width: max-content }
+.portal-shell .page-heading { margin-bottom: 22px }
+.portal-shell .page-heading > div:first-child { min-width: 0 }
+
+.portal-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(265px, 1fr);
+  gap: clamp(20px, 4vw, 58px);
+  align-items: center;
+  padding: clamp(24px, 3.5vw, 48px);
+  background: radial-gradient(ellipse at 94% 8%, #306854, transparent 65%), #183f33;
+  color: #fff;
+  border: 1px solid #2b5849;
+  border-radius: 16px;
+}
+.portal-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #d8e7b5; font-size: 13px; font-weight: 600 }
+.portal-hero-copy h2 { margin: 14px 0; line-height: 1.18; font-size: clamp(28px, 3.3vw, 47px); letter-spacing: -.035em }
+.portal-hero-copy p { max-width: 47ch; line-height: 1.85; color: #d5e6dd }
+.portal-hero-copy .actions { margin: 23px 0 0 }
+.portal-hero-copy .portal-cta { color: #16382b; background: #e9f0c9; border-color: #e9f0c9 }
+.portal-hero-copy .portal-cta:hover { background: #f6f9e9 }
+.portal-hero-copy .portal-secondary { background: #ffffff0a; border-color: #a6c8b480; color: #fff }
+.portal-hero-copy .portal-secondary:hover { background: #ffffff26 }
+.hero-checklist { border: 1px solid #b7d9c34d; background: #ffffff0b; border-radius: 13px; padding: 17px 20px }
+.hero-checklist h3 { margin: 0 0 9px; font-size: 15px; color: #f3f8f4 }
+.checklist-row { display: flex; align-items: center; gap: 11px; padding: 11px 0 }
+.checklist-row + .checklist-row { border-top: 1px solid #b7d9c340 }
+.checklist-row strong, .checklist-row small { display: block }
+.checklist-row small { margin-top: 3px; line-height: 1.45; color: #d5e6dd }
+.portal-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; color: #22513e; background: #e6f0e6; flex: 0 0 36px }
+.hero-checklist .portal-icon { background: #e4f0d226; color: #e8f1cf }
+.portal-flow, .portal-links, .portal-content-grid { display: grid; gap: 13px; margin-top: 16px }
+.portal-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.portal-links { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.portal-step, .portal-link-card, .portal-panel {
+  border: 1px solid var(--portal-border);
+  background: var(--paper);
+  border-radius: 13px;
+}
+.portal-step, .portal-link-card { display: flex; align-items: flex-start; text-align: left; gap: 10px; padding: 15px; min-width: 0 }
+.portal-step h3 { font-size: 15px; margin: 1px 0 4px }
+.portal-step p, .portal-link-card div span { display: block; color: var(--quiet); font-size: 13px; line-height: 1.55 }
+.portal-step-arrow, .portal-link-card > svg { color: #47765b; margin: 8px 0 0 auto; flex-shrink: 0 }
+.portal-link-card { color: var(--portal-ink) }
+.portal-link-card:hover { border-color: #8bb199; background: #f8fcf8 }
+.portal-link-card strong { display: block; margin-bottom: 4px }
+.portal-content-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start }
+.portal-content-stack, .portal-content-grid { margin-top: 0 }
+.portal-panel { padding: clamp(18px, 2.8vw, 30px); min-width: 0; overflow-wrap: anywhere }
+.portal-panel h2 { font-size: 19px; margin: 0 0 13px; color: var(--portal-ink) }
+.portal-panel p, .portal-panel dd { line-height: 1.7; color: var(--quiet); margin: 8px 0 12px }
+.portal-definition { margin: 0 0 20px }
+.portal-definition div { border-bottom: 1px solid var(--portal-border); padding: 10px 0 }
+.portal-definition dt { font-weight: 650 }
+.portal-definition dd { margin-bottom: 0 }
+.portal-checks { display: grid; gap: 10px; list-style: none; margin: 12px 0 20px; padding: 0 }
+.portal-checks li { display: flex; gap: 8px; align-items: flex-start }
+.portal-checks svg { flex-shrink: 0; color: #337451 }
+.portal-checks p { margin: 3px 0 0 }
+.portal-note { background: var(--portal-mint); border: 1px solid var(--portal-border); border-radius: 10px; padding: 12px; margin-bottom: 12px }
+.portal-note p { margin: 4px 0 0 }
+.portal-faq { border-top: 1px solid var(--portal-border); padding: 12px 0 }
+.portal-faq summary { cursor: pointer; color: var(--portal-ink); font-weight: 550 }
+.portal-form { display: grid; justify-items: start; gap: 12px; margin: 14px 0 0 }
+.portal-form label { display: grid; gap: 5px; width: 100%; font-weight: 550 }
+.portal-form input, .portal-form select, .portal-form textarea {
+  background: #fcfdfb; border: 1px solid var(--portal-border); border-radius: 7px;
+  padding: 10px; width: 100%; font: inherit; color: inherit;
+}
+.portal-form textarea { resize: vertical; min-height: 66px }
+.portal-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 }
+.portal-ticket { padding: 14px 0; border-top: 1px solid var(--portal-border) }
+.portal-ticket header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px }
+.portal-ticket header span, .portal-ticket small { font-size: 12px; color: var(--quiet); overflow-wrap: anywhere }
+.portal-case-list .archive { max-width: 100% }
+.portal-row-action, .portal-back-link { color: #22513e }
+.portal-back-link { margin-bottom: 10px }
+.portal-shell .review-queue { padding: clamp(18px, 2.8vw, 30px); border-top: 1px solid var(--portal-border) }
+.portal-shell .review-queue h2 { margin: 0 0 16px; font-size: 20px }
+
+@media (max-width: 1100px) {
+  .portal-links { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .portal-step-arrow { display: none }
+}
+@media (max-width: 875px) {
+  .portal-hero { grid-template-columns: 1fr }
+}
+@media (max-width: 740px) {
+  .portal-shell > aside { display: block; padding-inline: 16px }
+  .portal-shell > aside nav { overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; justify-content: flex-start }
+  .portal-shell .topbar { min-height: 51px; padding-inline: 16px; gap: 6px }
+  .portal-shell .topbar > span { flex: 1; white-space: nowrap; overflow: hidden; gap: 4px }
+  .portal-shell .topbar > span strong { overflow: hidden; text-overflow: ellipsis; display: block }
+  .portal-shell .topbar > span svg, .portal-top-actions .top-right { display: none }
+  .portal-top-actions .entry-switch .button { padding: 7px; font-size: 11px }
+  .portal-content-grid, .portal-flow { grid-template-columns: 1fr }
+}
+@media (max-width: 460px) {
+  .portal-links { grid-template-columns: 1fr }
+}
+
+.portal-review-grid { grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr) }
+@media (max-width: 875px) { .portal-review-grid { grid-template-columns: 1fr } }

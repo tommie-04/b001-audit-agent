@@ -22,19 +22,27 @@ import {
 import { Evaluation } from './Evaluation'
 import { example, preview } from './preview'
 import { createCase, getCase, launch, request, versions } from './client'
-import { History, RunPicker } from './History'
+import { CaseList, History, RunPicker } from './History'
 import { ReviewHandoff, ReviewQueue } from './ReviewQueue'
+import {
+  MerchantHome, Requirements, ReviewDeskGuide, SupportDesk, TechnicalSupport, portalPages,
+  readTickets, saveTickets,
+} from './PortalPages'
 import { RunMonitor, applyUpdate } from './RunMonitor'
 import { Diagram } from './Diagram'
 import { CaseForm, Modal } from './CaseForm'
 import { Comparison, Evidence, Timeline } from './Review'
 import './style.css'
 import './workspace.css'
+import './portal.css'
 
-const navs = [
-  ['overview', '审核工作台', LayoutDashboard],
+const merchantNav = [
+  ['overview', '商品申报', LayoutDashboard],
+  ...['submissions', 'support', 'technical', 'requirements'].map(key => [key, portalPages[key][0], portalPages[key][2]]),
+]
+const reviewerNav = [
+  ...['manual', 'logs', 'questions'].map(key => [key, portalPages[key][0], portalPages[key][2]]),
   ['evidence', '材料与证据', ScanLine],
-  ['events', '运行记录', ListTree],
 ]
 const sessionKey = 'lensaudit:case'
 const hosted =
@@ -127,13 +135,15 @@ function App() {
   const [role, setRole] = useState(() => read(roleKey) || (hosted ? 'reviewer' : 'merchant'))
   const merchant = role === 'merchant'
   const [submissionIds, setSubmissionIds] = useState(readSubmissions)
-  const [home, setHome] = useState(!hosted)
+  const [home, setHome] = useState(!hosted || merchant)
+  const [tickets, setTickets] = useState(readTickets)
   const [opening, setOpening] = useState(() =>
     hosted ? null : read(caseKey(role)),
   )
   const [vision, setVision] = useState('')
   const [revision, setRevision] = useState(0)
   const requestedVersion = useRef(null)
+  const requestedPage = useRef('overview')
   const submitting = useRef(false)
   const [data, setData] = useState(preview),
     [nav, setNav] = useState('overview'),
@@ -186,7 +196,8 @@ function App() {
         setHome(false)
         setOpening(null)
         setError('')
-        selectNav('overview')
+        selectNav(requestedPage.current)
+        requestedPage.current = 'overview'
       })
       .catch((err) => {
         if (!controller.signal.aborted) setError(err.message)
@@ -211,7 +222,8 @@ function App() {
       update(id, v, { issue: err.message, state: 'not_started' })
     }
   }
-  function openCase(id, v = null) {
+  function openCase(id, v = null, page = 'overview') {
+    requestedPage.current = page
     requestedVersion.current = v
     setModal(null)
     setError('')
@@ -318,9 +330,25 @@ function App() {
   }
   const BookOpenOrSettings = hosted ? BookOpen : Settings2
   const activeVersion = data.runs[version] ? version : Object.keys(data.runs)[0]
-  const title = nav === 'overview'
-    ? merchant ? '商家申报' : home ? '管理员审核' : '审核工作台'
-    : navs.find(n => n[0] === nav)[1]
+  const activeNav = nav === 'events' ? 'logs' : !merchant && nav === 'overview' ? 'manual' : nav
+  const navigation = merchant ? merchantNav : reviewerNav
+  const showHeadingActions = merchant
+    ? nav === 'overview' && !home
+    : ['overview', 'manual', 'events', 'evidence'].includes(nav)
+  const title = portalPages[activeNav]?.[0] || (nav === 'evidence' ? '材料与证据' : '商品申报')
+  const subtitle = portalPages[activeNav]?.[1] || (nav === 'evidence'
+    ? '按规则版本核对证据与源页。'
+    : '上传商品材料，跟踪合规审核进度。')
+  const create = () => show(hosted ? 'guide' : 'case')
+  const openTrace = (id) => openCase(id, null, 'events')
+  function sampleTrace() {
+    viewPreview()
+    selectNav('events')
+  }
+  function updateTickets(next) {
+    setTickets(next)
+    saveTickets(next)
+  }
   const isOffline = health === 'offline',
     modelLabel = hosted
       ? '静态演示'
@@ -331,7 +359,7 @@ function App() {
           offline: '服务离线',
         }[health] || '服务在线'
   return (
-    <div className="shell">
+    <div className="shell portal-shell">
       {!data.preview &&
         Object.entries(data.runs).map(
           ([v, run]) =>
@@ -361,19 +389,22 @@ function App() {
             <small>LENS AUDIT</small>
           </div>
         </div>
-        <div className="nav-label">工作空间</div>
+        <div className="nav-label">{merchant ? '商家中心' : '审核中心'}</div>
         <nav aria-label="工作空间">
-          {navs.filter(([id]) => !merchant || id === 'overview').map(([id, label, Icon]) => (
+          {navigation.map(([id, label, Icon]) => (
             <button
               key={id}
-              aria-current={id === nav ? 'page' : undefined}
-              disabled={home && id !== 'overview'}
-              className={id === nav ? 'active' : ''}
-              onClick={() => selectNav(id)}
+              aria-current={id === activeNav ? 'page' : undefined}
+              disabled={home && id === 'evidence'}
+              className={id === activeNav ? 'active' : ''}
+              onClick={() => {
+                if (id === 'logs' && !home) selectNav('events')
+                else selectNav(id)
+              }}
             >
               <Icon size={18} />
-              {merchant ? '申报与结果' : label}
-              {id === nav && <i />}
+              {label}
+              {id === activeNav && <i />}
             </button>
           ))}
         </nav>
@@ -406,30 +437,23 @@ function App() {
           >
             <BookOpenOrSettings size={17} />
           </button>
-          <span className="top-right">
-            <Radio size={14} />
-            {hosted ? '公开演示' : '本地工作台'}
-          </span>
+          <div className="portal-top-actions">
+            <span className="top-right"><Radio size={14} />{hosted ? '公开演示' : '本地工作台 · 演示角色'}</span>
+            <div className="entry-switch" role="group" aria-label="演示登录">
+              <button className="button" aria-pressed={merchant} disabled={busy}
+                onClick={() => switchRole('merchant')}>商家登录</button>
+              <button className="button" aria-pressed={!merchant} disabled={busy}
+                onClick={() => switchRole('reviewer')}>管理员登录</button>
+            </div>
+          </div>
         </header>
         <main>
-          <div className="entry-switch" role="group" aria-label="业务入口">
-            <button className="button" aria-pressed={merchant} disabled={busy}
-              onClick={() => switchRole('merchant')}>商家入口</button>
-            <button className="button" aria-pressed={!merchant} disabled={busy}
-              onClick={() => switchRole('reviewer')}>管理员入口</button>
-          </div>
           <header className="page-heading">
             <div>
               <h1>{title}</h1>
-              <p>
-                {nav === 'overview'
-                  ? merchant ? '提交商品材料，查看审核进度、结论和需补充的信息。' : '处理需复核的案件，查看判定依据、原图和 Agent Trace。'
-                  : nav === 'evidence'
-                    ? '按规则版本核对证据与源页。'
-                    : '追踪每次审核的执行顺序。'}
-              </p>
+              <p>{subtitle}</p>
             </div>
-            {hosted ? (
+            {!showHeadingActions ? null : hosted ? (
               <div className="actions">
                 {merchant ? <button className="button" onClick={viewPreview}>查看示例结果</button> :
                   <button className="button" onClick={() => show('evaluation')}>评测快照</button>}
@@ -455,21 +479,21 @@ function App() {
                 <button
                   className="button"
                   disabled={busy}
-                  onClick={() => show('history')}
+                  onClick={() => merchant ? selectNav('submissions') : show('history')}
                 >
-                  {merchant ? '我的申报' : '历史案件'}
+                  {merchant ? '查看申报记录' : '历史案件'}
                 </button>
                 {merchant ? (
-                  <button className="button primary" disabled={busy} onClick={() => show('case')}>
+                  <button className="button primary" disabled={busy} onClick={create}>
                     <Plus size={16} />新建案件
                   </button>
-                ) : (
+                ) : !home && nav !== 'manual' && (
                   <button className="button primary" onClick={returnHome}>返回复核队列</button>
                 )}
               </div>
             )}
           </header>
-          {!hosted && (
+          {!hosted && !merchant && (
             <div className="mode-line">
               当前服务 · {modelLabel} ·{' '}
               {isOffline
@@ -505,23 +529,44 @@ function App() {
                 ? '案件读取失败，请重新连接或选择其他案件。'
                 : '正在读取历史案件…'}
             </p>
-          ) : home ? merchant ? (
-            <section className="landing">
-              <span>B001 / 商品合规</span>
-              <h2>新建审核</h2>
-              <p>
-                填写商品申报，上传包装、附签与证明图片，按 3.0 或 3.1
-                审核，支持双版本对照。
-              </p>
-              <button className="button primary" onClick={() => show(hosted ? 'guide' : 'case')}>
-                上传材料 <ArrowRight size={16} />
-              </button>
+          ) : nav === 'submissions' ? (
+            <section className="portal-panel">
+              <h2>申报记录</h2>
+              {hosted ? <p>公开演示提供已保存的审核示例。真实申报需连接本地服务。</p> :
+                <CaseList token={token} submissionIds={submissionIds} onOpen={openCase} />}
+              <div className="actions">
+                <button className="button primary" onClick={create}><Plus size={16} /> 新建申报</button>
+                <button className="button" onClick={viewPreview}>查看示例结果</button>
+              </div>
             </section>
-          ) : (
-            <>
-              {!hosted && <ReviewQueue token={token} onOpen={openCase} />}
-              <ReviewHandoff />
-            </>
+          ) : nav === 'requirements' ? (
+            <Requirements onCreate={create} onExample={viewPreview} />
+          ) : nav === 'technical' ? (
+            <TechnicalSupport status={modelLabel} onConnect={() => show(hosted ? 'guide' : 'settings')} navigate={selectNav} />
+          ) : nav === 'support' || nav === 'questions' ? (
+            <SupportDesk key={nav} merchant={merchant} tickets={tickets} onChange={updateTickets} />
+          ) : nav === 'logs' ? (
+            <section className="portal-panel">
+              <h2>选择审核案件</h2>
+              <p>日志记录调用顺序、材料证据、规则版本及异常原因。</p>
+              {!hosted && <CaseList token={token} onOpen={openTrace} trace />}
+              <button className="button" onClick={sampleTrace}><ListTree size={16} /> 查看示例日志</button>
+            </section>
+          ) : nav === 'manual' || (!merchant && home) ? (
+            <div className="portal-content-grid portal-review-grid">
+              <div className="portal-content-stack">
+                {!hosted ? <ReviewQueue token={token} onOpen={openCase} /> :
+                  <section className="portal-panel">
+                    <h2>查看复核示例</h2>
+                    <p>用 90 mm 附签案例查看驳回条款、原图证据和审核回放。</p>
+                    <button className="button primary" onClick={viewPreview}>打开示例案件</button>
+                  </section>}
+                <ReviewHandoff />
+              </div>
+              <ReviewDeskGuide onSample={viewPreview} />
+            </div>
+          ) : home ? (
+            <MerchantHome onCreate={create} onExample={viewPreview} navigate={selectNav} />
           ) : nav === 'overview' ? (
             <>
               <Hero data={data} busy={busy} onDemo={() => submit()} />
@@ -615,6 +660,8 @@ function App() {
               token={token}
             />
           ) : (
+            <>
+            <button className="text-button portal-back-link" onClick={() => selectNav('logs')}>‹ 返回日志列表</button>
             <Timeline
               token={token}
               onEvidence={viewEvidence}
@@ -622,8 +669,9 @@ function App() {
               version={activeVersion}
               onVersion={setVersion}
             />
+            </>
           )}
-          {!hosted && !home && (
+          {!hosted && !home && nav === 'overview' && (
             <button className="text-button back" onClick={returnHome}>
               {merchant ? '返回商家首页' : '返回管理员首页'}
             </button>
