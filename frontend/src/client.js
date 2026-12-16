@@ -51,8 +51,9 @@ export async function getCase(token, id, signal) {
   ).json()
 }
 
-export async function createCase(token, draft, files, signal) {
+export async function createCase(token, draft, files, parent, signal) {
   const body = new FormData()
+  if (parent) body.append('parent',parent)
   body.append('case', JSON.stringify(draft))
   files.forEach((file) => body.append('files', file, file.name))
   return (

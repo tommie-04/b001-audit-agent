@@ -85,7 +85,7 @@ export function TechnicalSupport({ status, onConnect, navigate }) {
     <section className="portal-panel">
       <h2>连接诊断</h2>
       <div className="portal-note" role="status"><strong>{status}</strong>
-        <p>真实上传和运行需要本地 FastAPI 服务。遇到连接失败可检查服务地址、启动状态和 API 访问令牌。</p>
+        <p>真实上传和运行需要本地 FastAPI 服务。遇到连接失败可检查服务地址、启动状态和账号登录状态。</p>
       </div>
       <button className="button primary" onClick={onConnect}>打开连接设置</button>
     </section>

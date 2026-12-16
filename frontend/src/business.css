@@ -1,0 +1,13 @@
+.login-bg{min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 20% 10%,#dbe9df,#f5f6f1 70%);padding:18px;--portal-border:#dce5dc}
+.login-box{width:min(430px,100%);padding:clamp(20px,4vw,44px);background:white;box-shadow:0 18px 60px #153d3010;border:1px solid #d8e5db;border-radius:20px}
+.login-brand,.account,.business-title{display:flex;align-items:center;gap:10px;color:#16493c;flex-wrap:wrap}
+.login-brand{font-size:24px;font-weight:700}.login-brand small{font-size:11px;letter-spacing:3px}
+.login-box h1{font-size:26px;margin:30px 0 18px}.login-box form button{width:100%;justify-content:center}
+.account{font-size:13px}.inbox{position:absolute;right:12px;top:100%;background:white;border:1px solid #dce5dc;padding:12px;border-radius:12px;z-index:12;width:min(370px,94vw);max-height:65vh;overflow:auto;box-shadow:0 10px 30px #16493c20}
+.portal-top-actions{position:relative}.inbox button{width:100%;padding:10px;text-align:left;border:0;border-bottom:1px solid #dce5dc;background:white;color:inherit;overflow-wrap:anywhere}
+.inbox small,.business small{display:block;color:#5c736b;margin-top:6px}
+.business{margin:14px 0}.business article,.business details{border-top:1px solid #dce5dc;padding:16px 0}
+.business-title{justify-content:space-between}.business-title span{background:#e6f0e6;padding:5px 10px;border-radius:8px;font-size:13px}
+.business summary{cursor:pointer;line-height:1.8}.business .button{margin:6px 0}.business p,.portal-ticket p{white-space:pre-wrap}
+.business [role=alert],.login-box [role=alert]{color:#a33719}
+@media(max-width:700px){.account>span{display:none}.account .button{font-size:12px;padding:7px}.account{gap:4px}.portal-shell .topbar{flex-wrap:wrap}}

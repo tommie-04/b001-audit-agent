@@ -12,6 +12,7 @@ source "${AUDIT_ENV_FILE:-.env.example}"
 set +a
 export AUDIT_RULE_DIR="$bundle/01_规则包"
 export PYTHONPATH=backend
+export AUDIT_STREAM=audit.portal.runs AUDIT_PORTAL_ONLY=1
 python=backend/.venv/bin/python
 
 if [[ -z "${AUDIT_PDF_BIN:-}" && "$OSTYPE" == darwin* ]] && command -v swiftc >/dev/null; then
@@ -47,6 +48,7 @@ if [[ "${AUDIT_EMBEDDING_MODE:-${AUDIT_MODEL_MODE:-scripted}}" == "live" ]]; the
   done
 fi
 "$python" -m alembic -c backend/alembic.ini upgrade head
+"$python" -m app.accounts
 "$python" -m app.retrieval.index --rule-dir "$AUDIT_RULE_DIR"
 
 pids=()

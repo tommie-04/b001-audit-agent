@@ -38,12 +38,12 @@ def _event(db, run_id, name, data):
                {"id": run_id, "seq": seq, "event": name, "data": as_json(data)})
 
 
-def case_history(case_id=None, page=1, size=20):
-    params = dict(workspace=WORKSPACE, id=case_id, limit=size+1, offset=(page-1)*size)
+def case_history(case_id=None, page=1, size=20, merchant=None):
+    params = dict(merchant=merchant, workspace=WORKSPACE, id=case_id, limit=size+1, offset=(page-1)*size)
     with engine().connect() as db:
         rows = db.execute(text('''
-            SELECT id AS case_id, created_at, review_date, declaration, source
-            FROM cases WHERE workspace=:workspace AND (CAST(:id AS text) IS NULL OR id=:id)
+            SELECT id AS case_id, merchant_id, parent_run_id, created_at, review_date, declaration, source
+            FROM cases WHERE workspace=:workspace AND (CAST(:merchant AS text) IS NULL OR merchant_id=:merchant) AND (CAST(:id AS text) IS NULL OR id=:id)
             ORDER BY created_at DESC NULLS LAST, id DESC LIMIT :limit OFFSET :offset
         '''), params).mappings().all()
         items = {r['case_id']: dict(r, runs=[]) for r in rows[:size]}
@@ -76,10 +76,10 @@ def unused_objects(keys):
         return keys.difference(used)
 
 
-def create_case(case_id, review_date, declaration, materials, source=None):
+def create_case(case_id, review_date, declaration, materials, source=None, merchant=None, parent=None):
     with engine().begin() as db:
-        db.execute(text("INSERT INTO cases (id,workspace,review_date,declaration,source) VALUES (:id,:workspace,:date,CAST(:declaration AS jsonb),:source)"),
-                   {"id": case_id, "source": source, "workspace": WORKSPACE, "date": review_date, "declaration": as_json(declaration)})
+        db.execute(text("INSERT INTO cases (id,workspace,review_date,declaration,source,merchant_id,parent_run_id) VALUES (:id,:workspace,:date,CAST(:declaration AS jsonb),:source,:merchant,:parent)"),
+                   {"id": case_id, "merchant":merchant, "parent":parent, "source": source, "workspace": WORKSPACE, "date": review_date, "declaration": as_json(declaration)})
         if materials:
             db.execute(text("INSERT INTO materials VALUES (:case_id,:material_id,:page_index,:position,:role,:sha256,:object_key)"), materials)
 
@@ -89,6 +89,17 @@ def run_summary(run, materials):
         "run_id": run["id"], "case_id": run["case_id"], "rule_version": run["version"],
         "policy_sha256": run["policy_sha256"], "material_sha256s": [m["sha256"] for m in materials],
     }
+
+
+def enqueue(db, run_id, version, sha):
+    db.execute(text("INSERT INTO outbox (run_id) VALUES (:id)"), {"id": run_id})
+    mode = os.getenv('AUDIT_VISION_MODE') or 'scripted'
+    _event(db, run_id, "run_created", {
+        "rule_version": version, "policy_sha256": sha, "vision_mode": mode,
+        "vision_profile_sha256": vlm.profile() if mode == 'live' else None,
+        "model_mode": os.getenv("AUDIT_MODEL_MODE", "scripted"),
+    })
+    _event(db, run_id, "queued", {"rule_version": version, "policy_sha256": sha})
 
 
 def create_run(case_id, idem_key, policy):
@@ -110,14 +121,7 @@ def create_run(case_id, idem_key, policy):
             if (run["case_id"], run["version"]) != (case_id, policy.version):
                 raise ScopeError("idempotency_conflict")
         else:
-            db.execute(text("INSERT INTO outbox (run_id) VALUES (:id)"), {"id": run["id"]})
-            mode = os.getenv('AUDIT_VISION_MODE') or 'scripted'
-            _event(db, run["id"], "run_created", {
-                "rule_version": policy.version, "policy_sha256": policy.sha256, "vision_mode": mode,
-                "vision_profile_sha256": vlm.profile() if mode == 'live' else None,
-                "model_mode": os.getenv("AUDIT_MODEL_MODE", "scripted"),
-            })
-            _event(db, run["id"], "queued", {"rule_version": policy.version, "policy_sha256": policy.sha256})
+            enqueue(db, run["id"], policy.version, policy.sha256)
         return run_summary(run, _materials(db, case_id))
 
 
@@ -269,3 +273,5 @@ def finish(run, result):
         db.execute(text("UPDATE audit_runs SET state=:state,result=CAST(:result AS jsonb),lease_until=NULL WHERE id=:id"),
                    {"state": result.execution_status, "result": result.model_dump_json(), "id": run["id"]})
         _event(db, run["id"], result.execution_status, result.model_dump(mode='json'))
+        from app.portal import finished
+        finished(db,run,result)

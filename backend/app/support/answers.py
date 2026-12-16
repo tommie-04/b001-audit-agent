@@ -18,6 +18,7 @@ Question = Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,ma
 
 class Ask(BaseModel):
     question: Question
+    conversation_id: str | None = Field(default=None,min_length=1,max_length=128)
     auto: bool = False
     previous_version: Literal["3.0","3.1"] | None = None
     version: Literal["3.0","3.1"] | None = None

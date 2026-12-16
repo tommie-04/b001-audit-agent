@@ -9,7 +9,7 @@ from sqlalchemy import text
 
 from app.persistence import engine, _event
 
-STREAM = "audit.runs"
+STREAM = os.getenv("AUDIT_STREAM","audit.runs")
 GROUP = "audit-workers"
 
 
@@ -20,7 +20,11 @@ def connect():
 def publish_one(redis):
     with engine().begin() as db:
         run_id = db.execute(text("""SELECT run_id FROM outbox WHERE NOT published
-                                    ORDER BY run_id FOR UPDATE SKIP LOCKED LIMIT 1""")).scalar_one_or_none()
+                                    AND (NOT :portal OR EXISTS (
+                                      SELECT 1 FROM audit_runs a JOIN cases k ON k.id=a.case_id
+                                      WHERE a.id=outbox.run_id AND (k.merchant_id IS NOT NULL OR a.idem_key LIKE 'retry:%')
+                                    ))
+                                    ORDER BY run_id FOR UPDATE SKIP LOCKED LIMIT 1"""),dict(portal=os.getenv("AUDIT_PORTAL_ONLY")=="1")).scalar_one_or_none()
         if run_id is None:
             return False
         attempt = db.execute(text("SELECT attempt FROM audit_runs WHERE id=:id FOR UPDATE"), {"id":run_id}).scalar_one()

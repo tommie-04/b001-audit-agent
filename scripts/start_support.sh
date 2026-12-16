@@ -11,6 +11,8 @@ source .env.example
 set +a
 export SUPPORT_LLM=off
 python=backend/.venv/bin/python
+"$python" -m alembic -c backend/alembic.ini upgrade head
+"$python" -m app.accounts
 "$python" -m app.retrieval.index --rule-dir "$AUDIT_RULE_DIR"
 "$python" -m app.support.index
 "$python" -m uvicorn app.api:app --host 127.0.0.1 --port 8000 &

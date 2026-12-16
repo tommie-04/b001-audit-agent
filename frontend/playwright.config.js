@@ -12,7 +12,7 @@ export default defineConfig({
       : {},
   },
   webServer: {
-    command: 'npm run dev -- --port 4186 --strictPort',
+    command: 'VITE_FIXTURE_UI=1 npm run dev -- --port 4186 --strictPort',
     url: 'http://127.0.0.1:4186',
     reuseExistingServer: !process.env.CI,
   },

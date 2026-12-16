@@ -1,4 +1,3 @@
-import hmac
 import logging
 import json
 import os
@@ -8,7 +7,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 from uuid import uuid4
 
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.responses import Response, StreamingResponse
 from pydantic import ValidationError
 
@@ -20,7 +19,12 @@ from app.png import valid_png, MAX_BYTES as MAX_IMAGE_BYTES
 from app.contracts import Contract, Declaration, MaterialRole, NonEmpty, PageIndex, RuleVersion
 from app.rules.registry import import_b001_policy
 
+from app import accounts, portal
+from app.accounts import Access, check_case, require
+
 app = FastAPI()
+app.include_router(accounts.router)
+app.include_router(portal.router)
 log = logging.getLogger(__name__)
 
 
@@ -41,18 +45,12 @@ class RunDraft(Contract):
     rule_version: RuleVersion
 
 
-def require_access(authorization: Annotated[str | None, Header()] = None):
-    expected = f"Bearer {os.environ['AUDIT_API_TOKEN']}"
-    if not hmac.compare_digest((authorization or "").encode(), expected.encode()):
-        raise HTTPException(401, "unauthorized")
-
-
-Access = Annotated[None, Depends(require_access)]
-
-
-def read_run(run_id):
+def read_run(run_id, access):
     try:
-        return db.get_run(run_id)
+        run = db.get_run(run_id)
+        if access["merchant_id"]:
+            check_case(access,run["case_id"])
+        return run
     except LookupError as exc:
         raise HTTPException(404, "run_not_found") from exc
 
@@ -66,13 +64,13 @@ def health():
 
 @app.get('/api/cases')
 def list_cases(access: Access, page: int = Query(1, ge=1, le=1000000), size: int = Query(20, ge=1, le=100)):
-    return db.case_history(page=page, size=size)
+    return db.case_history(page=page, size=size, merchant=access["merchant_id"])
 
 
 @app.get('/api/cases/{case_id}')
 def case_detail(case_id: str, access: Access):
     try:
-        return db.case_history(case_id)
+        return db.case_history(case_id, merchant=access["merchant_id"])
     except LookupError as exc:
         raise HTTPException(404, 'case_not_found') from exc
 
@@ -105,8 +103,18 @@ def suggest_fields(access: Access, file: UploadFile, response: Response):
 def create_case(
     access: Access,
     case: Annotated[str, Form()],
+    parent: Annotated[str | None, Form()] = None,
     files: Annotated[list[UploadFile] | None, File()] = None,
 ):
+    require(access,"merchant")
+    if parent:
+        original = read_run(parent,access)
+        reviews = portal.records(access, case_id=original["case_id"])
+        current = next(r for r in reviews if r["run_id"]==parent)
+        can_resubmit = current["decision"] in ("supplement","reject") or (
+            not current["origin"] and (original["result"] or {}).get("label")=="reject")
+        if not can_resubmit:
+            raise HTTPException(409,"not_resubmittable")
     try:
         draft = CaseDraft.model_validate_json(case)
     except ValidationError as exc:
@@ -124,10 +132,10 @@ def create_case(
         pages.add(page)
 
     images = [uploaded.file.read(MAX_IMAGE_BYTES + 1) for uploaded in files]
-    return store_case(draft, images, 'upload')
+    return store_case(draft, images, 'upload',access,parent)
 
 
-def store_case(draft, images, source):
+def store_case(draft, images, source,access,parent=None):
     if any(not valid_png(data) for data in images):
         raise HTTPException(422, "invalid_png")
     if source == 'upload':
@@ -142,7 +150,7 @@ def store_case(draft, images, source):
             digest, key = storage.put_png(case_id, data)
             stored.append(item.model_dump() | {'case_id': case_id, 'position': position, 'sha256': digest, 'object_key': key})
         writing_case = True
-        db.create_case(case_id, draft.review_date, draft.declaration.model_dump(mode='json'), stored, source)
+        db.create_case(case_id, draft.review_date, draft.declaration.model_dump(mode='json'), stored, source,access["merchant_id"],parent)
     except Exception as exc:
         # A lost commit acknowledgement is not proof of rollback. Fail closed.
         try:
@@ -160,15 +168,19 @@ def store_case(draft, images, source):
 
 @app.post("/api/demo/cases/90mm", status_code=201)
 def create_demo_case(access: Access):
+    require(access,"merchant")
     try:
         case, images = read_demo(Path(os.environ["AUDIT_RULE_DIR"]).parent)
     except (OSError, StopIteration, KeyError, ValueError) as exc:
         raise HTTPException(503, "demo_bundle_unavailable") from exc
-    return store_case(CaseDraft.model_validate(case), images, 'demo') | case
+    return store_case(CaseDraft.model_validate(case), images, 'demo',access) | case
 
 
 @app.post("/api/cases/{case_id}/runs", status_code=202)
 def create_run(case_id: str, draft: RunDraft, access: Access, idempotency_key: Annotated[str, Header(min_length=1, max_length=128)]):
+    require(access,"merchant")
+    check_case(access, case_id)
+    idempotency_key = (access["merchant_id"] or "test")+":"+idempotency_key
     if db.case_source(case_id) == 'upload' or os.getenv('AUDIT_VISION_MODE') == 'live':
         require_upload_vision()
     path = Path(os.environ["AUDIT_RULE_DIR"]) / f"基础规则B001_{draft.rule_version}.json"
@@ -188,7 +200,7 @@ def create_run(case_id: str, draft: RunDraft, access: Access, idempotency_key: A
 
 @app.get("/api/runs/{run_id}")
 def get_run(run_id: str, access: Access):
-    run = read_run(run_id)
+    run = read_run(run_id, access)
     facts, evidence = db.load_evidence(run, run["evidence_ids"] or [])
     return {
         "run_id": run_id, "case_id": run["case_id"], "state": run["state"], "result": run["result"],
@@ -199,7 +211,7 @@ def get_run(run_id: str, access: Access):
 
 @app.get("/api/runs/{run_id}/materials/{material_id}")
 def get_material(run_id: str, material_id: str, access: Access, page_index: int | None = None):
-    run = read_run(run_id)
+    run = read_run(run_id, access)
     try:
         material = db.material_for(run, material_id, page_index)
     except db.ScopeError as exc:
@@ -211,7 +223,8 @@ def get_material(run_id: str, material_id: str, access: Access, page_index: int 
 def get_trace(run_id: str, access: Access, response: Response, event_type: str | None = None,
               stage: str | None = None, status: str | None = None,
               attempt: int | None = Query(None, ge=0), download: bool = False):
-    run = read_run(run_id)
+    run = read_run(run_id, access)
+    require(access,"reviewer")
     events = [trace.public_event(run_id, row) for row in db.trace_rows(run)]
     filters = dict(event_type=event_type, stage=stage, status=status, attempt=attempt)
     selected = [e for e in events if all(v is None or e[k] == v for k,v in filters.items())]
@@ -229,16 +242,19 @@ def get_trace(run_id: str, access: Access, response: Response, event_type: str |
 
 @app.get("/api/runs/{run_id}/events")
 def get_events(run_id: str, access: Access, last_event_id: Annotated[int, Header(ge=0)] = 0):
-    read_run(run_id)
+    read_run(run_id, access)
 
     def events():
         after = last_event_id
         while True:
             for row in db.read_events(run_id, after):
                 after = row["seq"]
-                data = json.dumps(trace.public_event(run_id, row), ensure_ascii=False)
+                event = trace.public_event(run_id, row)
+                if access["merchant_id"]:
+                    event = {k:event.get(k) for k in ("stage","status","timestamp")}
+                data = json.dumps(event, ensure_ascii=False)
                 yield f"id: {after}\nevent: {row['event']}\ndata: {data}\n\n"
-            current = read_run(run_id)
+            current = read_run(run_id, access)
             if current["state"] in db.TERMINAL and after >= current["next_seq"]:
                 return
             time.sleep(0.25)
@@ -250,11 +266,14 @@ def get_events(run_id: str, access: Access, last_event_id: Annotated[int, Header
 def support_ask(draft: Ask, access: Access):
     if draft.run_id and draft.version:
         raise HTTPException(422, "case_version_is_fixed")
-    run = read_run(draft.run_id) if draft.run_id else None
+    run = read_run(draft.run_id,access) if draft.run_id else None
     if run and (run["state"] != "completed" or not run["result"]):
         raise HTTPException(409, "audit_not_complete")
     try:
-        return answer(draft, run)
+        result = answer(draft, run)
     except Exception as exc:
         log.warning("support_unavailable: %s", type(exc).__name__)
         raise HTTPException(503, "support_index_unavailable") from exc
+    if access["merchant_id"]:
+        return portal.save_chat(access,draft,result)
+    return result

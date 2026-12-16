@@ -1,3 +1,5 @@
+import {Gate, useFeed, useList, Account, Records, Directory, TicketBoard} from './Business'
+import './business.css'
 import PolicyHelp from "./PolicyHelp"
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -66,7 +68,7 @@ function save(key, value) {
 }
 const roleKey = sessionKey + ':role'
 const submissionKey = sessionKey + ':submissions'
-const caseKey = role => sessionKey + ':' + role
+
 function readSubmissions() {
   try {
     const items = JSON.parse(localStorage.getItem(submissionKey))
@@ -112,7 +114,7 @@ function Hero({ data, busy, onDemo }) {
             审核日期<b>{data.review_date}</b>
           </span>
         </div>
-        {data.preview ? (
+        {data.preview && onDemo ? (
           <button onClick={onDemo} disabled={busy} className="demo-button">
             {busy ? (
               <LoaderCircle className="spin" size={15} />
@@ -132,12 +134,20 @@ function Hero({ data, busy, onDemo }) {
     </section>
   )
 }
-function App() {
-  const [role, setRole] = useState(() => read(roleKey) || 'merchant')
+function App({session}) {
+  const feed=useFeed(session)
+  const [parent,setParent]=useState(null)
+  const [focus,setFocus]=useState('')
+  const requestedRun=useRef(null)
+  const caseKey = role => session ? 'portal-case:'+session.user.id : sessionKey+':'+role
+
+  const [role, setRole] = useState(() => session?.user.role || read(roleKey) || 'merchant')
   const merchant = role === 'merchant'
-  const [submissionIds, setSubmissionIds] = useState(readSubmissions)
+  const [submissionIds, setSubmissionIds] = useState(session ? [] : readSubmissions)
+  const owned=useList(session?.token,session&&merchant?'/api/cases?size=100':null,feed.stamp)
+  useEffect(()=>{if(session&&owned.rows.items)setSubmissionIds(owned.rows.items.map(i=>i.case_id))},[owned.rows])
   const [home, setHome] = useState(!hosted || merchant)
-  const [tickets, setTickets] = useState(readTickets)
+  const [tickets, setTickets] = useState(session ? [] : readTickets)
   const [opening, setOpening] = useState(() =>
     hosted ? null : read(caseKey(role)),
   )
@@ -154,7 +164,7 @@ function App() {
     [error, setError] = useState('')
   const [token, setToken] = useState(
     () =>
-      read('lensaudit:token') ??
+      session?.token ?? read('lensaudit:token') ??
       (['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)
         ? 'audit-demo-local'
         : ''),
@@ -189,6 +199,9 @@ function App() {
         if (controller.signal.aborted) return
         const runs = {}
         for (const run of item.runs) runs[run.rule_version] ??= run
+        const picked = item.runs.find(r=>r.run_id===requestedRun.current)
+        if(picked) runs[picked.rule_version]=picked
+        requestedRun.current=null
         setRevision((n) => n + 1)
         setData({ ...item, history: item.runs, runs, events: {} })
         save(caseKey(role), item.case_id)
@@ -223,7 +236,8 @@ function App() {
       update(id, v, { issue: err.message, state: 'not_started' })
     }
   }
-  function openCase(id, v = null, page = 'overview') {
+  function openCase(id, v = null, page = 'overview', rid=null) {
+    requestedRun.current=rid
     requestedPage.current = page
     requestedVersion.current = v
     setModal(null)
@@ -246,7 +260,7 @@ function App() {
     setError('')
     try {
       const res = draft
-        ? await createCase(token, draft, files)
+        ? await createCase(token, draft, files, parent)
         : await (
             await request('/api/demo/cases/90mm', token, { method: 'POST' })
           ).json()
@@ -257,11 +271,12 @@ function App() {
           (chosen || versions).map((v) => [v, crypto.randomUUID()]),
         ),
       }
+      setParent(null)
       save(caseKey(role), meta.case_id)
       if (draft) {
         const ids = [meta.case_id, ...submissionIds]
         setSubmissionIds(ids)
-        try { localStorage.setItem(submissionKey, JSON.stringify(ids)) } catch { /* Browser storage is optional. */ }
+        try { if(!session) localStorage.setItem(submissionKey, JSON.stringify(ids)) } catch { /* Browser storage is optional. */ }
       }
       setOpening(null)
       setHome(false)
@@ -332,15 +347,20 @@ function App() {
   const BookOpenOrSettings = hosted ? BookOpen : Settings2
   const activeVersion = data.runs[version] ? version : Object.keys(data.runs)[0]
   const activeNav = nav === 'events' ? 'logs' : !merchant && nav === 'overview' ? 'manual' : nav
-  const navigation = merchant ? merchantNav : reviewerNav
+  const navigation = merchant ? merchantNav : session ? [
+    ['manual','人工复核',ScanLine], ['records','审核记录',Files], ['questions','商家咨询',BookOpen],
+    ['merchants','商家管理',LayoutDashboard], ['logs','Agent 日志',ListTree], ['errors','异常任务',Settings2],
+    ['evidence','材料与证据',Box]
+  ] : reviewerNav
+  const business={session,feed,onOpen:openCase}
   const showHeadingActions = merchant
     ? nav === 'overview' && !home
     : ['overview', 'manual', 'events', 'evidence'].includes(nav)
-  const title = portalPages[activeNav]?.[0] || (nav === 'evidence' ? '材料与证据' : '商品申报')
-  const subtitle = portalPages[activeNav]?.[1] || (nav === 'evidence'
+  const title = (session && navigation.find(n=>n[0]===activeNav)?.[1]) || portalPages[activeNav]?.[0] || (nav === 'evidence' ? '材料与证据' : '商品申报')
+  const subtitle = ({submissions:'查看店铺提交的商品及其审核进度。',questions:'查看商家消息，回复问题并跟进处理状态。',records:'查看每次机器审核和人工决定。',merchants:'按店铺核对申报、驳回与咨询记录。',errors:'查看运行异常并重新执行。',manual:'核对待复核案件及商家申诉。'})[activeNav] || portalPages[activeNav]?.[1] || (nav === 'evidence'
     ? '按规则版本核对证据与源页。'
     : '上传商品材料，跟踪合规审核进度。')
-  const create = () => show(hosted ? 'guide' : 'case')
+  const create = () => {setParent(null);show(hosted ? 'guide' : 'case')}
   const openTrace = (id) => openCase(id, null, 'events')
   function sampleTrace() {
     viewPreview()
@@ -399,7 +419,9 @@ function App() {
               disabled={home && id === 'evidence'}
               className={id === activeNav ? 'active' : ''}
               onClick={() => {
-                if (id === 'logs' && !home) selectNav('events')
+                setFocus('')
+                if(session && id==='overview') returnHome()
+                else if (id === 'logs' && !home) selectNav('events')
                 else selectNav(id)
               }}
             >
@@ -410,13 +432,13 @@ function App() {
           ))}
         </nav>
         <div className="rail-bottom">
-          <button
+          {!session && <button
             className="settings"
             onClick={() => show(hosted ? 'guide' : 'settings')}
           >
             <BookOpenOrSettings size={18} />
             {hosted ? '本地运行指南' : '连接设置'}
-          </button>
+          </button>}
           <div className="system">
             <i className={isOffline ? 'offline' : ''} />
             {modelLabel}
@@ -431,21 +453,27 @@ function App() {
             <ChevronRight size={13} />
             <strong>{title}</strong>
           </span>
-          <button
+          {!session && <button
             className="mobile-settings"
             aria-label={hosted ? '本地运行指南' : '连接设置'}
             onClick={() => show(hosted ? 'guide' : 'settings')}
           >
             <BookOpenOrSettings size={17} />
-          </button>
+          </button>}
           <div className="portal-top-actions">
+            {session ? <Account session={session} feed={feed} onNote={n=>{
+              setFocus(n.target_id)
+              if(n.kind==='ticket')selectNav(merchant?'support':'questions')
+              else if(merchant)openCase(n.target_id)
+              else selectNav(n.kind==='error'?'errors':'manual')
+            }}/> : <>
             <span className="top-right"><Radio size={14} />{hosted ? '公开演示' : '本地工作台 · 演示角色'}</span>
             <div className="entry-switch" role="group" aria-label="演示登录">
               <button className="button" aria-pressed={merchant} disabled={busy}
                 onClick={() => switchRole('merchant')}>商家登录</button>
               <button className="button" aria-pressed={!merchant} disabled={busy}
                 onClick={() => switchRole('reviewer')}>管理员登录</button>
-            </div>
+            </div></>}
           </div>
         </header>
         <main>
@@ -534,18 +562,23 @@ function App() {
             <section className="portal-panel">
               <h2>申报记录</h2>
               {hosted ? <p>公开演示提供已保存的审核示例。真实申报需连接本地服务。</p> :
-                <CaseList token={token} submissionIds={submissionIds} onOpen={openCase} />}
+                <CaseList token={token} submissionIds={session?undefined:submissionIds} onOpen={openCase} />}
               <div className="actions">
                 <button className="button primary" onClick={create}><Plus size={16} /> 新建申报</button>
                 <button className="button" onClick={viewPreview}>查看示例结果</button>
               </div>
             </section>
-          ) : nav === 'requirements' ? (
+          ) : session && nav==='records' ? <Records {...business}/>
+          : session && nav==='merchants' ? <Directory {...business}/>
+          : session && nav==='errors' ? <Records {...business} queue="errors"/>
+          : session && nav==='manual' ? <Records {...business} queue="pending"/>
+          : session && nav==='questions' ? <TicketBoard {...business} focus={focus}/>
+          : nav === 'requirements' ? (
             <Requirements onCreate={create} onExample={viewPreview} />
           ) : nav === 'technical' ? (
             <TechnicalSupport status={modelLabel} onConnect={() => show(hosted ? 'guide' : 'settings')} navigate={selectNav} />
           ) : nav === 'support' || nav === 'questions' ? (
-            merchant ? <PolicyHelp key={token} hosted={hosted} token={token} submissionIds={submissionIds}
+            merchant ? <PolicyHelp session={session} feed={feed} focus={focus} key={token+focus} hosted={hosted} token={token} submissionIds={submissionIds}
               tickets={tickets} onChange={updateTickets} /> : <SupportDesk tickets={tickets} onChange={updateTickets} />
           ) : nav === 'logs' ? (
             <section className="portal-panel">
@@ -554,7 +587,7 @@ function App() {
               {!hosted && <CaseList token={token} onOpen={openTrace} trace />}
               <button className="button" onClick={sampleTrace}><ListTree size={16} /> 查看示例日志</button>
             </section>
-          ) : nav === 'manual' || (!merchant && home) ? (
+          ) : session && !merchant && home ? <Records {...business} queue="pending"/> : nav === 'manual' || (!merchant && home) ? (
             <div className="portal-content-grid portal-review-grid">
               <div className="portal-content-stack">
                 {!hosted ? <ReviewQueue token={token} onOpen={openCase} /> :
@@ -571,7 +604,7 @@ function App() {
             <MerchantHome onCreate={create} onExample={viewPreview} />
           ) : nav === 'overview' ? (
             <>
-              <Hero data={data} busy={busy} onDemo={() => submit()} />
+              <Hero data={data} busy={busy} onDemo={session&&!merchant?null:()=>submit()} />
               <RunPicker
                 data={data}
                 onPick={(v, run) =>
@@ -608,6 +641,9 @@ function App() {
                   }}
                 />
               )}
+              {session && !data.preview && activeVersion && <Records key={data.runs[activeVersion]?.run_id}
+                {...business} caseId={data.case_id} runIds={Object.values(data.runs).map(r=>r.run_id)}
+                onResubmit={id=>{setParent(id);show('case')}}/>}
               {!merchant && (
                 <>
                   <div className="section-title content-title">
@@ -649,7 +685,7 @@ function App() {
                       </button>
                     ))}
                   </div>
-                  <ReviewHandoff />
+                  {!session && <ReviewHandoff />}
                 </>
               )}
             </>
@@ -683,7 +719,7 @@ function App() {
       {modal === 'history' && (
         <History
           key={role}
-          submissionIds={merchant ? submissionIds : undefined}
+          submissionIds={merchant&&!session ? submissionIds : undefined}
           token={token}
           onClose={() => setModal(null)}
           onOpen={openCase}
@@ -725,7 +761,8 @@ function App() {
           </a>
         </Modal>
       )}
-      {modal === 'settings' && (
+      {modal === 'settings' && session && <Modal title="账号" onClose={()=>setModal(null)}><button className="button" onClick={session.logout}>退出登录</button></Modal>}
+      {modal === 'settings' && !session && (
         <Modal title="连接设置" onClose={() => setModal(null)}>
           <form
             onSubmit={(e) => {
@@ -765,4 +802,5 @@ function App() {
     </div>
   )
 }
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(hosted || import.meta.env.VITE_FIXTURE_UI === '1'
+  ? <App /> : <Gate>{session=><App key={session.user.id} session={session}/>}</Gate>)
