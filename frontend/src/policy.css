@@ -28,3 +28,14 @@
 @media(max-width:600px){.qa-scope svg,.qa-chat small{display:none}.qa-chat form div{justify-content:flex-end}.qa-chat header,.qa-scope{padding:12px}.qa-chat form{margin:0 10px}.qa-scope label{width:100%}}
 .qa-cite {background:#e3f1e4;color:#174838;border:none;border-radius:5px;padding:2px 5px;cursor:pointer}
 .qa-cite:hover {text-decoration:underline}
+.qa-chat header button+button {margin-left:0}
+.qa-chat form {margin-bottom:18px}
+.qa-chat form div {justify-content:flex-end}
+.qa-human {display:flex;align-items:center;gap:6px;margin-left:auto;background:transparent;border:0;color:inherit;cursor:pointer}
+.qa-threads {overflow:auto;max-height:55vh;padding:10px 20px}
+.qa-threads button {display:grid;width:100%;text-align:left;gap:5px;color:inherit;border:0;border-bottom:1px solid var(--portal-border);background:white;padding:14px 6px;cursor:pointer}
+.qa-threads button:hover {background:#f2f7f2}
+.qa-threads strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qa-threads small {display:block}
+.qa-local {display:block;padding:14px 20px;background:#f2f7f2}
+@media(max-width:600px){.qa-chat header{gap:6px}.qa-chat header button{gap:4px;font-size:12px;padding:6px}.qa-chat h2{font-size:15px}.qa-chat header>svg{display:none}}

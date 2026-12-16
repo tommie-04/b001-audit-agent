@@ -80,3 +80,27 @@ def test_no_note_if_supporting_text_is_missing(monkeypatch):
     monkeypatch.setattr(answers,"retrieve",lambda _: [dict(section="Purchase Invoice",context="invoice")])
     result=answers.answer(answers.Ask(question="电子产品发票"),None)
     assert result["mode"]=="references" and "365" not in result["answer"]
+
+
+def test_automatic_route(monkeypatch):
+    monkeypatch.delenv("SUPPORT_LLM",raising=False)
+    monkeypatch.setattr(answers,"rules",lambda version,q: [dict(section="B001.2",context=version)])
+    monkeypatch.setattr(answers,"retrieve",lambda q: [dict(section="Invoice",context=q)])
+    def ask(q, **fields):
+        return answers.answer(answers.Ask(question=q, auto=True, **fields),None)
+    assert ask("B001.2 有什么要求？")["version"] == "3.1"
+    assert ask("附签 3.0")["version"] == "3.0"
+    assert ask("可以吗？",previous_version="3.0",previous="附签")["version"]=="3.0"
+    assert ask("美国站的发票",previous_version="3.1",previous="附签")["version"] is None
+    assert ask("我的申报为什么被拒？")["mode"]=="clarify"
+
+
+def test_auto_version_followup_keeps_explicit_clause(monkeypatch):
+    monkeypatch.delenv("SUPPORT_LLM",raising=False)
+    monkeypatch.setenv("AUDIT_RULE_DIR","test")
+    def row(i):
+        return dict(rule_version="3.0",policy_sha256="old",clause_id=f"B001.{i}",text="100",source="rule",source_sha256="a")
+    monkeypatch.setattr(answers,"documents",lambda _: [[row(2),row(3)]])
+    monkeypatch.setattr(answers,"search_rules",lambda sha,query: [row(3),row(2)])
+    result=answers.answer(answers.Ask(question="那3.0呢？",previous="B001.2 对附签的要求？",previous_version="3.1",auto=True),None)
+    assert result["version"]=="3.0" and result["sources"][0]["section"]=="B001.2"

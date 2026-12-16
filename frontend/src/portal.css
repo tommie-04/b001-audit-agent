@@ -43,21 +43,12 @@
 .checklist-row small { margin-top: 3px; line-height: 1.45; color: #d5e6dd }
 .portal-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; color: #22513e; background: #e6f0e6; flex: 0 0 36px }
 .hero-checklist .portal-icon { background: #e4f0d226; color: #e8f1cf }
-.portal-flow, .portal-links, .portal-content-grid { display: grid; gap: 13px; margin-top: 16px }
-.portal-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.portal-links { grid-template-columns: repeat(4, minmax(0, 1fr)) }
-.portal-step, .portal-link-card, .portal-panel {
+.portal-content-grid { display: grid; gap: 13px; margin-top: 16px }
+.portal-panel {
   border: 1px solid var(--portal-border);
   background: var(--paper);
   border-radius: 13px;
 }
-.portal-step, .portal-link-card { display: flex; align-items: flex-start; text-align: left; gap: 10px; padding: 15px; min-width: 0 }
-.portal-step h3 { font-size: 15px; margin: 1px 0 4px }
-.portal-step p, .portal-link-card div span { display: block; color: var(--quiet); font-size: 13px; line-height: 1.55 }
-.portal-step-arrow, .portal-link-card > svg { color: #47765b; margin: 8px 0 0 auto; flex-shrink: 0 }
-.portal-link-card { color: var(--portal-ink) }
-.portal-link-card:hover { border-color: #8bb199; background: #f8fcf8 }
-.portal-link-card strong { display: block; margin-bottom: 4px }
 .portal-content-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start }
 .portal-content-stack, .portal-content-grid { margin-top: 0 }
 .portal-panel { padding: clamp(18px, 2.8vw, 30px); min-width: 0; overflow-wrap: anywhere }
@@ -93,8 +84,6 @@
 .portal-shell .review-queue h2 { margin: 0 0 16px; font-size: 20px }
 
 @media (max-width: 1100px) {
-  .portal-links { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .portal-step-arrow { display: none }
 }
 @media (max-width: 875px) {
   .portal-hero { grid-template-columns: 1fr }
@@ -107,10 +96,9 @@
   .portal-shell .topbar > span strong { overflow: hidden; text-overflow: ellipsis; display: block }
   .portal-shell .topbar > span svg, .portal-top-actions .top-right { display: none }
   .portal-top-actions .entry-switch .button { padding: 7px; font-size: 11px }
-  .portal-content-grid, .portal-flow { grid-template-columns: 1fr }
+  .portal-content-grid { grid-template-columns: 1fr }
 }
 @media (max-width: 460px) {
-  .portal-links { grid-template-columns: 1fr }
 }
 
 .portal-review-grid { grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr) }

@@ -18,6 +18,8 @@ Question = Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,ma
 
 class Ask(BaseModel):
     question: Question
+    auto: bool = False
+    previous_version: Literal["3.0","3.1"] | None = None
     version: Literal["3.0","3.1"] | None = None
     previous: Question | None = None
     run_id: str | None = Field(default=None,min_length=1,max_length=128)
@@ -29,6 +31,8 @@ def rules(version, query):
     hits = search_rules(group[0]["policy_sha256"], query)
     # An explicit clause ID is a direct lookup within the selected version.
     requested = re.findall(r"(?<![A-Za-z0-9])B001\.(?:scope|[1-6])(?![0-9])", query.splitlines()[-1], re.I)
+    if not requested and re.search(r"附签|挂签|标签挂|包装最长边",query.splitlines()[-1]):
+        requested = ["B001.2"]
     direct = [r for r in group if r["clause_id"].lower() in {i.lower() for i in requested}]
     ordered = {r["clause_id"]:r for r in direct + hits}
     return [dict(title=r["source"],section=r["clause_id"],context=r["text"],sha256=r["source_sha256"])
@@ -90,14 +94,58 @@ def scope_error(question, version):
     return ""
 
 
-def answer(draft,run):
+def route(draft):
+    """Only route across public corpora. Case context always requires an explicit run."""
+    question = draft.question
+    versions = set(re.findall(r"(?<![0-9])3\.[01](?![0-9])", question))
+    if len(versions) > 1:
+        return None, None, "请一次查询一个版本，方便核对对应条款。"
+    public = re.search(r"tiktok|美国站|美区|发票|经销商|类目资质|商品标题|危险品|FCC", question, re.I)
+    audit = re.search(r"B001|附签|挂签|材料编号|练习市场|桌面灯|台灯|QLAB|包装最长边|标签挂",question,re.I)
+    if public and re.search(r"B001|练习市场", question,re.I):
+        return None, None, "请将 TikTok 政策和 B001 练习规则分开提问。"
+    if re.search(r"我的申报|我这单|我的案件|这次审核|这单为什么", question) and not audit:
+        return None, None, "请在咨询范围中选择对应申报，以便核对本单记录。"
+    if public:
+        version = None
+    elif versions:
+        version = next(iter(versions))
+    elif audit:
+        version = draft.previous_version or "3.1"
+    else:
+        version = draft.previous_version
+    previous = draft.previous if bool(version) == bool(draft.previous_version) else None
+    return version, previous, ""
+
+
+def answer(draft, run):
+    if draft.auto and not run and not draft.version:
+        version, previous, error = route(draft)
+        if error:
+            return dict(mode="clarify", facts="", answer=error, sources=[])
+        draft = draft.model_copy(update={"version":version, "previous":previous})
+    version = run["version"] if run else draft.version
+    result = lookup(draft, run)
+    return dict(**result, version=version)
+
+
+def lookup(draft,run):
     start = perf_counter()
     error = scope_error(draft.question, run["version"] if run else draft.version)
     if error:
         return dict(mode="clarify", facts="", answer=error, sources=[])
     query = draft.question
     if draft.previous:
-        query = draft.previous+"\n"+query
+        context = draft.previous
+        if draft.auto and draft.version:
+            context = re.sub(r"(?<![0-9])3\.[01](?![0-9])", "", context)
+        if draft.version and re.fullmatch(r"[那换成如果是按版本用看\s]*3\.[01][版本呢吗？?。 ]*", query):
+            match = re.search(r"B001\.(?:[1-6]|scope)", context, re.I)
+            if match:
+                query = f"{match[0]} {query}"
+            elif re.search(r"附签|挂签|包装最长边",context):
+                query = f"B001.2 {query}"
+        query = context+"\n"+query
     facts = ""
     if run:
         result = run["result"]

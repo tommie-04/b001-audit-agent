@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import {
   ArrowRight, BookOpen, Camera, Check, ClipboardList, FileCheck2,
-  Headphones, Image, PackageCheck, Plus, ScanLine, Send,
+  Headphones, Image, Plus, ScanLine,
   ShieldCheck, Wrench,
 } from 'lucide-react'
 
@@ -21,7 +21,7 @@ export const portalPages = {
   questions: ['商家问题', '查看商家的补件、规则和技术问题。', Headphones],
 }
 
-export function MerchantHome({ onCreate, onExample, navigate }) {
+export function MerchantHome({ onCreate, onExample }) {
   return (
     <>
       <section className="portal-hero">
@@ -45,29 +45,6 @@ export function MerchantHome({ onCreate, onExample, navigate }) {
             </div>
           ))}
         </section>
-      </section>
-      <section className="portal-flow" aria-label="审核流程">
-        {[
-          [ClipboardList, '提交申报', '填写商品与市场信息，上传审核材料。'],
-          [ScanLine, '平台初审', '核对规则版本、申报字段与图片证据。'],
-          [PackageCheck, '查看结果', '查看初审结论，按提示补件或等待复核。'],
-        ].map(([Icon, title, text], index) => (
-          <article className="portal-step" key={title}>
-            <span className="portal-icon"><Icon size={20} /></span>
-            <div><h3>{title}</h3><p>{text}</p></div>
-            {index < 2 && <ArrowRight className="portal-step-arrow" size={16} />}
-          </article>
-        ))}
-      </section>
-      <section className="portal-links" aria-label="申报工具">
-        {['submissions', 'requirements', 'support', 'technical'].map(key => {
-          const [title, text, Icon] = portalPages[key]
-          return <button type="button" className="portal-link-card" key={key} onClick={() => navigate(key)}>
-            <span className="portal-icon"><Icon size={18} /></span>
-            <div><strong>{title}</strong><span>{text}</span></div>
-            <ArrowRight size={16} />
-          </button>
-        })}
       </section>
     </>
   )
@@ -124,7 +101,6 @@ export function TechnicalSupport({ status, onConnect, navigate }) {
   </div>
 }
 
-const topics = ['申报与补件', '规则与结果', '上传与连接']
 const ticketKey = 'lensaudit:support-tickets'
 export function readTickets() {
   try {
@@ -138,38 +114,18 @@ export function saveTickets(data) {
   try { localStorage.setItem(ticketKey, JSON.stringify(data)) } catch { /* Browser storage is optional. */ }
 }
 
-export function SupportDesk({ merchant, tickets, onChange }) {
+export function SupportDesk({ tickets, onChange }) {
   const [filter, setFilter] = useState('all')
   const shown = tickets.filter(ticket => filter === 'all' || (filter === 'answered') === Boolean(ticket.reply))
-  function submit(event) {
-    event.preventDefault()
-    const form = event.currentTarget
-    const fields = new FormData(form)
-    const text = fields.get('message').trim()
-    if (!text) return
-    onChange([{ id: crypto.randomUUID(), topic: fields.get('topic'), caseId: fields.get('caseId').trim(),
-      text, created: new Date().toISOString() }, ...tickets])
-    form.reset()
-  }
   function reply(event, ticketId) {
     event.preventDefault()
     const answer = new FormData(event.currentTarget).get('reply').trim()
     if (answer) onChange(tickets.map(ticket => ticket.id === ticketId ? { ...ticket, reply: answer } : ticket))
   }
-  return <div className={merchant ? 'portal-content-grid' : 'portal-content-stack'}>
-    {merchant && <section className="portal-panel">
-      <h2>提交咨询</h2>
-      <p>演示工单保存在当前浏览器。管理员入口可以查看并回复。</p>
-      <form className="portal-form" onSubmit={submit}>
-        <label>问题分类<select name="topic">{topics.map(topic => <option key={topic}>{topic}</option>)}</select></label>
-        <label>案件 ID（选填）<input name="caseId" maxLength={128} placeholder="填写与你的问题相关的案件" /></label>
-        <label>问题描述<textarea name="message" required maxLength={1000} rows={4} placeholder="描述遇到的问题与希望核对的内容" /></label>
-        <button className="button primary"><Send size={16} /> 提交工单</button>
-      </form>
-    </section>}
+  return <div className="portal-content-stack">
     <section className="portal-panel">
-      <h2>{merchant ? '我的咨询记录' : '商家咨询队列'}</h2>
-      {!merchant && <p>演示工单和回复保存在当前浏览器。</p>}
+      <h2>商家咨询队列</h2>
+      <p>演示工单和回复保存在当前浏览器。</p>
       <label className="portal-filter">处理状态
         <select value={filter} onChange={event => setFilter(event.target.value)}>
           <option value="all">全部</option><option value="open">待回复</option><option value="answered">已回复</option>
@@ -181,17 +137,12 @@ export function SupportDesk({ merchant, tickets, onChange }) {
         <small>{new Date(ticket.created).toLocaleString('zh-CN')}{ticket.caseId && ' · 案件 ' + ticket.caseId}</small>
         <p>{ticket.text}</p>
         {ticket.reply && <div className="portal-note"><strong>管理员回复</strong><p>{ticket.reply}</p></div>}
-        {!merchant && !ticket.reply && <form className="portal-form" onSubmit={event => reply(event, ticket.id)}>
+        {!ticket.reply && <form className="portal-form" onSubmit={event => reply(event, ticket.id)}>
           <label>回复<textarea name="reply" required maxLength={1000} rows={3} /></label>
           <button className="button">保存回复</button>
         </form>}
       </article>)}
     </section>
-    {merchant && <section className="portal-panel">
-      <h2>常见申报问题</h2>
-      <details className="portal-faq"><summary>显示待复核后会发生什么？</summary><p>管理员会核对原图证据和适用规则。材料不足时，补件说明应列明需要补拍的区域或证明页。</p></details>
-      <details className="portal-faq"><summary>结论不适用和审核通过有什么区别？</summary><p>不适用表示当前商品不在该规则的覆盖范围内。上架还需完成其他适用检查。</p></details>
-    </section>}
   </div>
 }
 

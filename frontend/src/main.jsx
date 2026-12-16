@@ -545,10 +545,8 @@ function App() {
           ) : nav === 'technical' ? (
             <TechnicalSupport status={modelLabel} onConnect={() => show(hosted ? 'guide' : 'settings')} navigate={selectNav} />
           ) : nav === 'support' || nav === 'questions' ? (
-            <div className="portal-content-stack">
-              {merchant && <PolicyHelp key={token} hosted={hosted} token={token} submissionIds={submissionIds} />}
-            <SupportDesk key={nav} merchant={merchant} tickets={tickets} onChange={updateTickets} />
-            </div>
+            merchant ? <PolicyHelp key={token} hosted={hosted} token={token} submissionIds={submissionIds}
+              tickets={tickets} onChange={updateTickets} /> : <SupportDesk tickets={tickets} onChange={updateTickets} />
           ) : nav === 'logs' ? (
             <section className="portal-panel">
               <h2>选择审核案件</h2>
@@ -570,7 +568,7 @@ function App() {
               <ReviewDeskGuide onSample={viewPreview} />
             </div>
           ) : home ? (
-            <MerchantHome onCreate={create} onExample={viewPreview} navigate={selectNav} />
+            <MerchantHome onCreate={create} onExample={viewPreview} />
           ) : nav === 'overview' ? (
             <>
               <Hero data={data} busy={busy} onDemo={() => submit()} />
