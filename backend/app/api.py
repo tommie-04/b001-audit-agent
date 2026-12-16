@@ -248,6 +248,8 @@ def get_events(run_id: str, access: Access, last_event_id: Annotated[int, Header
 
 @app.post("/api/support/ask")
 def support_ask(draft: Ask, access: Access):
+    if draft.run_id and draft.version:
+        raise HTTPException(422, "case_version_is_fixed")
     run = read_run(draft.run_id) if draft.run_id else None
     if run and (run["state"] != "completed" or not run["result"]):
         raise HTTPException(409, "audit_not_complete")

@@ -112,7 +112,9 @@ npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort
 
 ### 商家规则咨询
 
-本地工作台的「咨询客服」支持选择两种来源，追问携带上一轮问题，切换来源清空会话。公开 Pages 仅展示入口和浏览器工单。
+在商家中心打开「咨询客服」，选择范围后输入问题，按 Enter 发送。点击回答中的引用编号展开原文。追问携带上一轮问题，切换范围或点击「新话题」可清空对话。下方保留人工工单。公开 Pages 提供本地工作台入口和浏览器工单，知识库请求仅在本地工作台执行。
+
+- **B001 练习规则**支持无订单查询。选择 3.1，输入「B001.2 对附签有什么要求？」，展开引用核对 80 毫米。切换到 3.0 重问，条款阈值为 100 毫米。明确指定的条款编号优先按版本查找，其他条款按相同策略摘要检索。
 
 - **我的申报**按当前工作区读取已完成的审核记录，按版本和策略摘要核对 B001，优先显示命中条款，再检索补充说明。沿用工作区令牌和浏览器申报列表，尚无独立商家账号权限。
 - **TikTok Shop 美国站**收录电子产品、类目资质、商品发布、限售品、危险品、商品质量六篇公开政策。按标题分段，长段按换行、句末和 650 字符上限切分，保留来源、章节、采集日期、内容摘要和父段或相邻片段。Qdrant 使用独立集合和别名，BM25 词项索引与 multilingual-e5-small 向量各召回最多 20 条，RRF 融合后返回最多 4 条原文。该库只供咨询，不参与 B001 判定。
@@ -129,10 +131,31 @@ backend/.venv/bin/python evals/support.py
 
 可选 PDF 导入脚本 [support_pdf.py](scripts/support_pdf.py) 接收本地 PDF 路径、标题和美国站原文 URL，依赖 pdfplumber。按页读取文本与有边框表格，无文本和表格时调用本地 Vision OCR。导入后重新建索引。合成双页样本检查见 [check_support_pdf.py](scripts/check_support_pdf.py)，另需 ReportLab 和本地 Vision 可执行文件。
 
-默认返回原文。后端显式配置 `SUPPORT_LLM=bailian` 和 `DASHSCOPE_API_KEY` 可启用中文解读，默认模型为 `qwen4-35b-a3b`。问题、上轮问题、结论摘要及引用片段会发送到百炼。调用失败或引用序号无效时退回原文。
+具备本地 BGE 模型、资料包和已建库环境时，可用 `bash scripts/start_support.sh "$HOME/Downloads/O2_AI商品审核官_资料包"` 单独启动查询演示（不启动审核 Worker，请勿在该模式提交新审核）。运行完整工作台时无需额外启动此脚本。选择 TikTok Shop 美国站，询问「电子产品经销商的进货发票要提供哪些信息？」，追问「多久以内开具的才可以？」，核对 Electronic Products Requirements 中的 Purchase Invoice 章节。
 
-[客服检索小样本](evals/support.py) 在六篇网页、136 个片段上按来源和章节核对 20 道自拟中文问题。带词典扩展的 BM25、E5、混合检索 Hit@4 分别为 9/20、19/20、20/20，MRR@4 为 0.333、0.887、0.887。仅衡量目标章节命中，不评估最终回答。网页可能更新，样本与上方审核检索集分开统计。
+默认使用本地检索。部分常见主题在对应原文包含所需内容时提供预编中文要点，其余展示候选原文。后端显式配置 `SUPPORT_LLM=bailian` 和 `DASHSCOPE_API_KEY` 可启用中文解读，默认模型为 `qwen4-35b-a3b`。问题、上轮问题、结论摘要及引用片段会发送到百炼。调用失败或引用序号无效时退回原文。
 
+#### 客服检索评测
+
+[对照脚本](evals/support_benchmark.py) 在六篇网页上固定 E5、词典、BM25、RRF 与 Top 4，比较子块长度。按文档 ID 和章节判定命中。每次独立建评测索引，不切换工作台别名。原文上下文用 E5 分词器计数，未计入提示词或回答，不作为百炼账单用量。
+
+| 子块上限（字符） | 片段数 | 开发集 Hit@4 | MRR@4 | 平均上下文 Token |
+|---|---:|---:|---:|---:|
+| 320 | 255 | 18/20 | 0.7875 | 660.0 |
+| 650 | 136 | 20/20 | 0.8875 | 768.1 |
+| 960 | 105 | 20/20 | 0.8875 | 829.6 |
+
+按命中数、MRR、较少上下文依次选取 650 字符。在同一批网页另选 12 个不同目标章节测试，带词典扩展的 BM25、纯 E5、混合检索分别命中 2/12、12/12、12/12，MRR@4 为 0.1111、0.7153、0.7153。网页内容与采集日期可能变化。[逐题记录](evals/results/support.json) 保存语料摘要、问题、目标和排名。该小样本仅评估目标章节召回。
+
+在仓库根目录复测，需 Qdrant 和两个已构建的本地索引。第二项 [离线回答检查](evals/support_answers.py) 覆盖摘要关键词、来源、版本和范围提示，12/12 通过。百炼生成质量、语义忠实度未计入。
+
+```bash
+export PYTHONPATH=backend AUDIT_QDRANT_URL=http://127.0.0.1:56333
+export AUDIT_RULE_DIR="$HOME/Downloads/O2_AI商品审核官_资料包/01_规则包"
+export AUDIT_EMBEDDING_MODE=local AUDIT_EMBEDDING_DIR="$PWD/local-data/bge-small-zh-v1.5"
+backend/.venv/bin/python evals/support_benchmark.py
+backend/.venv/bin/python evals/support_answers.py
+```
 
 ## 本地运行（准备依赖与示例）
 

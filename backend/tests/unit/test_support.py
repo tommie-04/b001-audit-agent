@@ -54,3 +54,29 @@ def test_generation_rejects_unknown_citations(monkeypatch):
                                   json={"choices":[{"message":{"content":content}}]})
         monkeypatch.setattr(answers.httpx,"post",reply)
         assert answers.generate("问题","",sources)==expected
+
+
+def test_invalid_scope_never_calls_retriever(monkeypatch):
+    monkeypatch.setattr(answers,"retrieve",lambda _: 1/0)
+    for q,version in [("B001.2",None),("B001.99","3.0"),("3.1 的附签","3.0"),("TikTok","3.1")]:
+        result=answers.answer(answers.Ask(question=q,version=version),None)
+        assert not result["sources"] and result["mode"]=="clarify"
+
+
+def test_explicit_clause_is_scoped(monkeypatch):
+    monkeypatch.setenv("AUDIT_RULE_DIR","test")
+    monkeypatch.delenv("SUPPORT_LLM",raising=False)
+    def row(i,v):
+        return dict(rule_version=v,policy_sha256=v,clause_id=f"B001.{i}",text=v,source="rule",source_sha256="a")
+    monkeypatch.setattr(answers,"documents",lambda _: [[row(2,"3.0")],[row(1,"3.1"),row(2,"3.1")]])
+    monkeypatch.setattr(answers,"search_rules",lambda sha,query: [row(1,sha)])
+    result=answers.answer(answers.Ask(question="B001.2",previous="B001.1",version="3.1"),None)
+    assert result["sources"][0]["section"]=="B001.2"
+    assert all(s["context"]=="3.1" for s in result["sources"])
+
+
+def test_no_note_if_supporting_text_is_missing(monkeypatch):
+    monkeypatch.delenv("SUPPORT_LLM",raising=False)
+    monkeypatch.setattr(answers,"retrieve",lambda _: [dict(section="Purchase Invoice",context="invoice")])
+    result=answers.answer(answers.Ask(question="电子产品发票"),None)
+    assert result["mode"]=="references" and "365" not in result["answer"]

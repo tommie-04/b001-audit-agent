@@ -45,6 +45,8 @@ def encode(texts, query=False):
 
 
 def split(text, size=650):
+    if size < 2:
+        raise ValueError("invalid_chunk_size")
     while len(text) > size:
         end = max(text.rfind(sep, size//2, size) for sep in ("\n", ". ", "。"))
         end = end+1 if end >= 0 else size
@@ -54,7 +56,7 @@ def split(text, size=650):
         yield text
 
 
-def chunks(doc):
+def chunks(doc, size=650):
     section, parts, page = "Overview", [], None
     sha = hashlib.sha256(json.dumps(doc["blocks"], ensure_ascii=False).encode()).hexdigest()
     for i, (kind, text) in enumerate([*doc["blocks"], ("heading", "")]):
@@ -64,7 +66,7 @@ def chunks(doc):
         body = "\n".join(parts).strip()
         if body:
             parent = f"{doc['id']}:{i}"
-            children = list(split(body))
+            children = list(split(body, size))
             for j, child in enumerate(children):
                 yield dict(source=doc["id"], title=doc["title"], url=doc["url"], page=page,
                            retrieved=doc["retrieved"], sha256=sha, section=section, parent=parent,
@@ -77,14 +79,14 @@ def chunks(doc):
             section = text
 
 
-def build():
+def build(size=650, *, publish=True):
     docs = [json.loads(p.read_text()) for p in sorted((ROOT/"articles").glob("*.json"))]
-    rows = [r for d in docs for r in chunks(d)]
+    rows = [r for d in docs for r in chunks(d, size)]
     if not rows:
         raise ValueError("no_support_articles")
     texts = [f"{r['title'][:100]} / {r['section'][:100]}\n{r['text']}" for r in rows]
     digest = hashlib.sha256(json.dumps(rows,sort_keys=True).encode()).hexdigest()[:16]
-    name = f"{ALIAS}_{digest}"
+    name = f"{ALIAS}_{digest}" if publish else f"{ALIAS}_eval_{digest}"
     db = client()
     if not db.collection_exists(name):
         db.create_collection(name, vectors_config={"dense":m.VectorParams(size=384,distance=m.Distance.COSINE)},
@@ -96,6 +98,8 @@ def build():
             vector={"dense":v,"bm25":weights[start+j]},payload=rows[start+j]) for j,v in enumerate(dense)],wait=True)
     if db.count(name, exact=True).count != len(rows):
         raise ValueError("support_index_incomplete")
+    if not publish:
+        return name, len(rows)
     aliases = {a.alias_name:a.collection_name for a in db.get_aliases().aliases}
     if aliases.get(ALIAS) != name:
         ops = [m.DeleteAliasOperation(delete_alias=m.DeleteAlias(alias_name=ALIAS))] if ALIAS in aliases else []
@@ -109,7 +113,7 @@ GLOSSARY = {"发票":"purchase invoice","经销商":"reseller","电子产品":"e
             "商品描述":"product description","禁售":"prohibited","限售":"restricted"}
 
 
-def retrieve(query, method="hybrid", limit=4):
+def retrieve(query, method="hybrid", limit=4, *, collection=ALIAS):
     branches = []
     if method in ("dense","hybrid"):
         branches.append(("dense",encode([query],query=True)[0]))
@@ -124,7 +128,7 @@ def retrieve(query, method="hybrid", limit=4):
     if len(branches)>1:
         params = dict(prefetch=[m.Prefetch(query=v,using=n,limit=20) for n,v in branches],
                       query=m.FusionQuery(fusion=m.Fusion.RRF))
-    hits = client().query_points(collection_name=ALIAS,limit=20,with_payload=True,**params).points
+    hits = client().query_points(collection_name=collection,limit=20,with_payload=True,**params).points
     parents = {}
     for hit in hits:
         row = hit.payload

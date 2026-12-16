@@ -2,7 +2,8 @@ import json
 import os
 import re
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
+from time import perf_counter
 
 import httpx
 from pydantic import BaseModel, Field, StringConstraints
@@ -10,14 +11,28 @@ from pydantic import BaseModel, Field, StringConstraints
 from app.retrieval.corpus import documents
 from app.retrieval.search import search_rules
 from app.support.index import retrieve
+from app.support.excerpts import excerpt
 
 Question = Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,max_length=160)]
 
 
 class Ask(BaseModel):
     question: Question
+    version: Literal["3.0","3.1"] | None = None
     previous: Question | None = None
     run_id: str | None = Field(default=None,min_length=1,max_length=128)
+
+
+def rules(version, query):
+    group = next(g for g in documents(Path(os.environ["AUDIT_RULE_DIR"]))
+                 if g[0]["rule_version"] == version)
+    hits = search_rules(group[0]["policy_sha256"], query)
+    # An explicit clause ID is a direct lookup within the selected version.
+    requested = re.findall(r"(?<![A-Za-z0-9])B001\.(?:scope|[1-6])(?![0-9])", query.splitlines()[-1], re.I)
+    direct = [r for r in group if r["clause_id"].lower() in {i.lower() for i in requested}]
+    ordered = {r["clause_id"]:r for r in direct + hits}
+    return [dict(title=r["source"],section=r["clause_id"],context=r["text"],sha256=r["source_sha256"])
+            for r in list(ordered.values())[:4]]
 
 
 def case_sources(run, query):
@@ -61,7 +76,25 @@ def generate(query, facts, sources):
     return None
 
 
+def scope_error(question, version):
+    if not version:
+        if re.search(r"B001|练习市场",question,re.I):
+            return "请先在咨询范围中选择 B001 3.0 或 3.1，再查询练习规则。"
+        return ""
+    if re.search(r"TikTok|美国站",question,re.I):
+        return "查询 TikTok Shop 政策请切换至美国站公开政策。"
+    if re.search(r"B001\.(?![1-6](?![0-9])|scope)\d+",question,re.I):
+        return "该版本仅收录 B001.1 至 B001.6 和适用范围，请核对条款编号。"
+    if any(v != version for v in re.findall(r"(?<![0-9])3\.[01](?![0-9])",question)):
+        return f"当前选择的是 B001 {version}，请切换到问题对应的版本后再查询。"
+    return ""
+
+
 def answer(draft,run):
+    start = perf_counter()
+    error = scope_error(draft.question, run["version"] if run else draft.version)
+    if error:
+        return dict(mode="clarify", facts="", answer=error, sources=[])
     query = draft.question
     if draft.previous:
         query = draft.previous+"\n"+query
@@ -73,9 +106,22 @@ def answer(draft,run):
             label = "本规则不适用"
         facts = f"B001 {run['version']} · {label} · {result['reason']}"
         sources = case_sources(run,query)
+    elif draft.version:
+        sources = rules(draft.version, query)
     else:
         sources = retrieve(query)
+    elapsed = round((perf_counter()-start)*1000,1)
     response = generate(query,facts,sources) if sources else None
-    return dict(mode="generated" if response else "references", facts=facts,
-                answer=response or ("以下是相关原文，展开可核对具体要求。" if sources else "未找到参考资料。"),
+    mode = "generated" if response else "references"
+    if not response and sources:
+        if draft.version or run:
+            response = ("命中条款" if sources[0].get("matched") else "相关条款原文")+" · "+sources[0]["section"]+" [1]\n"+sources[0]["context"]
+        else:
+            response = excerpt(query,sources)
+            if response:
+                mode = "note"
+            else:
+                response = "以下是检索到的候选原文，请核对是否适用。\n"+sources[0]["context"][:280]+"… [1]"
+    return dict(mode=mode, facts=facts, retrieval_ms=elapsed,
+                answer=response or "未找到参考资料，请补充商品类型或提交人工咨询。",
                 sources=sources)

@@ -1,0 +1,2597 @@
+{
+  "corpus_sha256": "34a137e2b3a997528cdf27fb996edabd8e09917cf4f85b92176dacc60d86d078",
+  "dev": {
+    "320": {
+      "collection": "merchant_us_e5_v1_eval_b0a1dcafaa598b38",
+      "chunks": 255,
+      "n": 20,
+      "hits": 18,
+      "mrr": 0.7875,
+      "context_tokens": 660.0,
+      "traces": [
+        {
+          "question": "电子产品经销商的进货发票要提供哪些信息？",
+          "gold": [
+            "1418345612003114",
+            "Purchase Invoice"
+          ],
+          "rank": 4,
+          "top": [
+            [
+              "1418345612003114",
+              "FCC ID"
+            ],
+            [
+              "1707918207813422",
+              "Purchase Invoice"
+            ],
+            [
+              "1418345612003114",
+              "Resellers"
+            ],
+            [
+              "1418345612003114",
+              "Purchase Invoice"
+            ]
+          ],
+          "context_tokens": 384,
+          "ms": 10.79
+        },
+        {
+          "question": "儿童电子产品还要提供什么证明？",
+          "gold": [
+            "1418345612003114",
+            "Requirements to Sell Electronic Children's Products"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "Requirements to Sell Electronic Children's Products"
+            ],
+            [
+              "1418345612003114",
+              "Requirements to Sell Electronic Products"
+            ],
+            [
+              "1418345612003114",
+              "Overview"
+            ],
+            [
+              "1418345612003114",
+              "FCC ID"
+            ]
+          ],
+          "context_tokens": 558,
+          "ms": 5.15
+        },
+        {
+          "question": "如何申报 FCC 合规信息？",
+          "gold": [
+            "1418345612003114",
+            "How to Declare FCC Compliance"
+          ],
+          "rank": 2,
+          "top": [
+            [
+              "1418345612003114",
+              "FCC ID"
+            ],
+            [
+              "1418345612003114",
+              "How to Declare FCC Compliance"
+            ],
+            [
+              "1418345612003114",
+              "Supplier’s Declaration of Conformity (SDoC)"
+            ],
+            [
+              "1418345612003114",
+              "Radio Frequency (RF) Emitting Devices Compliance Requirements"
+            ]
+          ],
+          "context_tokens": 887,
+          "ms": 4.67
+        },
+        {
+          "question": "FCC ID 在哪里找？",
+          "gold": [
+            "1418345612003114",
+            "FCC ID"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "FCC ID"
+            ],
+            [
+              "1418345612003114",
+              "Radio Frequency (RF) Emitting Devices Compliance Requirements"
+            ],
+            [
+              "1418345612003114",
+              "How to Declare FCC Compliance"
+            ],
+            [
+              "1418345612003114",
+              "Supplier’s Declaration of Conformity (SDoC)"
+            ]
+          ],
+          "context_tokens": 887,
+          "ms": 4.22
+        },
+        {
+          "question": "能不能宣称有电气安全认证？",
+          "gold": [
+            "1418345612003114",
+            "Electrical Safety Claims"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "Electrical Safety Claims"
+            ],
+            [
+              "1418345612003114",
+              "Product or Packaging Image"
+            ],
+            [
+              "1418345612003114",
+              "Product or Packaging Image"
+            ],
+            [
+              "1418345612003114",
+              "FCC ID"
+            ]
+          ],
+          "context_tokens": 571,
+          "ms": 4.55
+        },
+        {
+          "question": "商品标题怎么写？",
+          "gold": [
+            "3196690250417921",
+            "Product Title"
+          ],
+          "rank": 2,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "3196690250417921",
+              "Product Title"
+            ],
+            [
+              "3196690250417921",
+              "Product Claims and Accuracy"
+            ],
+            [
+              "3196690250417921",
+              "Best Practices Checklist"
+            ]
+          ],
+          "context_tokens": 749,
+          "ms": 4.95
+        },
+        {
+          "question": "商品主图和视频有什么限制？",
+          "gold": [
+            "3196690250417921",
+            "Images and Videos"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ],
+            [
+              "3196690250417921",
+              "Best Practices Checklist"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ]
+          ],
+          "context_tokens": 705,
+          "ms": 4.88
+        },
+        {
+          "question": "商品描述里需要包含什么？",
+          "gold": [
+            "3196690250417921",
+            "Product Description"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "1418345612003114",
+              "How to Declare FCC Compliance"
+            ]
+          ],
+          "context_tokens": 715,
+          "ms": 4.12
+        },
+        {
+          "question": "包裹重量和尺寸如何填写？",
+          "gold": [
+            "3196690250417921",
+            "Package Weight and Dimension"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Package Weight and Dimension"
+            ],
+            [
+              "3196690250417921",
+              "Product Sizing"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "1418345612003114",
+              "FCC ID"
+            ]
+          ],
+          "context_tokens": 458,
+          "ms": 4.03
+        },
+        {
+          "question": "多件装和套装怎么上架？",
+          "gold": [
+            "3196690250417921",
+            "Bundles and Multipacks"
+          ],
+          "rank": 0,
+          "top": [
+            [
+              "1418345612003114",
+              "FCC ID"
+            ],
+            [
+              "5203348292765486",
+              "Enforcement Actions"
+            ],
+            [
+              "3196690250417921",
+              "\"What's in The Box\""
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ]
+          ],
+          "context_tokens": 624,
+          "ms": 4.6
+        },
+        {
+          "question": "同一商品不同规格如何发布？",
+          "gold": [
+            "3196690250417921",
+            "Product Variations"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Variations"
+            ],
+            [
+              "3196690250417921",
+              "Prohibited Product Listing Behavior"
+            ],
+            [
+              "1707918207813422",
+              "Frequently Asked Questions"
+            ],
+            [
+              "1418345612003114",
+              "FCC ID"
+            ]
+          ],
+          "context_tokens": 824,
+          "ms": 4.05
+        },
+        {
+          "question": "类目资质申请被拒绝怎么办？",
+          "gold": [
+            "1707918207813422",
+            "If Your Application Is Rejected"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1707918207813422",
+              "If Your Application Is Rejected"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "1707918207813422",
+              "How to Apply"
+            ],
+            [
+              "1707918207813422",
+              "Which Products Need Category Qualification?"
+            ]
+          ],
+          "context_tokens": 592,
+          "ms": 4.77
+        },
+        {
+          "question": "如何申请类目资质？",
+          "gold": [
+            "1707918207813422",
+            "How to Apply"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1707918207813422",
+              "How to Apply"
+            ],
+            [
+              "1707918207813422",
+              "If Your Application Is Rejected"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ]
+          ],
+          "context_tokens": 678,
+          "ms": 4.03
+        },
+        {
+          "question": "申请资质时产品照片需要展示什么？",
+          "gold": [
+            "1707918207813422",
+            "Product Photos"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1707918207813422",
+              "Product Photos"
+            ],
+            [
+              "1707918207813422",
+              "If Your Application Is Rejected"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "1418345612003114",
+              "FCC ID"
+            ]
+          ],
+          "context_tokens": 634,
+          "ms": 4.11
+        },
+        {
+          "question": "产品质量整改计划怎么写？",
+          "gold": [
+            "5203348292765486",
+            "Corrective Action Plan"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "5203348292765486",
+              "Corrective Action Plan"
+            ],
+            [
+              "5203348292765486",
+              "Enforcement Actions"
+            ],
+            [
+              "3196690250417921",
+              "Product Claims and Accuracy"
+            ],
+            [
+              "5203348292765486",
+              "Requirements for Product Quality"
+            ]
+          ],
+          "context_tokens": 655,
+          "ms": 3.94
+        },
+        {
+          "question": "对温度敏感的商品如何管理保质期？",
+          "gold": [
+            "5203348292765486",
+            "Temperature-Sensitive and Expiration-Dated Products"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "5203348292765486",
+              "Temperature-Sensitive and Expiration-Dated Products"
+            ],
+            [
+              "5203348292765486",
+              "Overview"
+            ],
+            [
+              "5203348292765486",
+              "Enforcement Actions"
+            ],
+            [
+              "5203348292765486",
+              "General Product Quality Requirements"
+            ]
+          ],
+          "context_tokens": 834,
+          "ms": 3.9
+        },
+        {
+          "question": "平台如何做产品检测？",
+          "gold": [
+            "5203348292765486",
+            "Product Inspection and Testing"
+          ],
+          "rank": 0,
+          "top": [
+            [
+              "1418345612003114",
+              "FCC ID"
+            ],
+            [
+              "5203348292765486",
+              "Enforcement Actions"
+            ],
+            [
+              "3196690250417921",
+              "Product Claims and Accuracy"
+            ],
+            [
+              "1418345612003114",
+              "Functional Features Requirements"
+            ]
+          ],
+          "context_tokens": 619,
+          "ms": 3.91
+        },
+        {
+          "question": "危险品有哪些例子？",
+          "gold": [
+            "2297870046414638",
+            "Examples of Dangerous Goods"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "2297870046414638",
+              "Examples of Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Requirements to Sell Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Dangerous Goods (Hazmat)"
+            ],
+            [
+              "2297870046414638",
+              "Additional Resources on Dangerous Goods"
+            ]
+          ],
+          "context_tokens": 777,
+          "ms": 4.19
+        },
+        {
+          "question": "如何判断我的商品是不是危险品？",
+          "gold": [
+            "2297870046414638",
+            "Determining if Your Product Is a Dangerous Good"
+          ],
+          "rank": 2,
+          "top": [
+            [
+              "2297870046414638",
+              "Requirements to Sell Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Determining if Your Product Is a Dangerous Good"
+            ],
+            [
+              "2297870046414638",
+              "Determining if Your Product Is a Dangerous Good"
+            ],
+            [
+              "2297870046414638",
+              "Dangerous Goods (Hazmat)"
+            ]
+          ],
+          "context_tokens": 469,
+          "ms": 4.05
+        },
+        {
+          "question": "什么商品只允许受邀商家销售？",
+          "gold": [
+            "3238037484275457",
+            "Invite-Only Approval"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ],
+            [
+              "3196690250417921",
+              "Prohibited Product Listing Behavior"
+            ],
+            [
+              "5203348292765486",
+              "Enforcement Actions"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ]
+          ],
+          "context_tokens": 581,
+          "ms": 4.34
+        }
+      ]
+    },
+    "650": {
+      "collection": "merchant_us_e5_v1_eval_c1a232c03fd046b9",
+      "chunks": 136,
+      "n": 20,
+      "hits": 20,
+      "mrr": 0.8875,
+      "context_tokens": 768.1,
+      "traces": [
+        {
+          "question": "电子产品经销商的进货发票要提供哪些信息？",
+          "gold": [
+            "1418345612003114",
+            "Purchase Invoice"
+          ],
+          "rank": 4,
+          "top": [
+            [
+              "1418345612003114",
+              "Resellers"
+            ],
+            [
+              "1418345612003114",
+              "Manufacturers, Importers, And Repackers"
+            ],
+            [
+              "1707918207813422",
+              "Purchase Invoice"
+            ],
+            [
+              "1418345612003114",
+              "Purchase Invoice"
+            ]
+          ],
+          "context_tokens": 210,
+          "ms": 10.88
+        },
+        {
+          "question": "儿童电子产品还要提供什么证明？",
+          "gold": [
+            "1418345612003114",
+            "Requirements to Sell Electronic Children's Products"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "Requirements to Sell Electronic Children's Products"
+            ],
+            [
+              "1418345612003114",
+              "Requirements to Sell Electronic Products"
+            ],
+            [
+              "1418345612003114",
+              "Overview"
+            ],
+            [
+              "3238037484275457",
+              "Products Requiring Qualification"
+            ]
+          ],
+          "context_tokens": 784,
+          "ms": 5.14
+        },
+        {
+          "question": "如何申报 FCC 合规信息？",
+          "gold": [
+            "1418345612003114",
+            "How to Declare FCC Compliance"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "How to Declare FCC Compliance"
+            ],
+            [
+              "1418345612003114",
+              "FCC ID"
+            ],
+            [
+              "1418345612003114",
+              "Supplier’s Declaration of Conformity (SDoC)"
+            ],
+            [
+              "1418345612003114",
+              "Radio Frequency (RF) Emitting Devices Compliance Requirements"
+            ]
+          ],
+          "context_tokens": 887,
+          "ms": 6.32
+        },
+        {
+          "question": "FCC ID 在哪里找？",
+          "gold": [
+            "1418345612003114",
+            "FCC ID"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "FCC ID"
+            ],
+            [
+              "1418345612003114",
+              "How to Declare FCC Compliance"
+            ],
+            [
+              "1418345612003114",
+              "Radio Frequency (RF) Emitting Devices Compliance Requirements"
+            ],
+            [
+              "1418345612003114",
+              "Supplier’s Declaration of Conformity (SDoC)"
+            ]
+          ],
+          "context_tokens": 887,
+          "ms": 5.47
+        },
+        {
+          "question": "能不能宣称有电气安全认证？",
+          "gold": [
+            "1418345612003114",
+            "Electrical Safety Claims"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "Electrical Safety Claims"
+            ],
+            [
+              "1418345612003114",
+              "Product or Packaging Image"
+            ],
+            [
+              "1418345612003114",
+              "Product or Packaging Image"
+            ],
+            [
+              "1707918207813422",
+              "Certificate of Compliance"
+            ]
+          ],
+          "context_tokens": 446,
+          "ms": 8.53
+        },
+        {
+          "question": "商品标题怎么写？",
+          "gold": [
+            "3196690250417921",
+            "Product Title"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Title"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "3196690250417921",
+              "Product Claims and Accuracy"
+            ]
+          ],
+          "context_tokens": 1021,
+          "ms": 5.98
+        },
+        {
+          "question": "商品主图和视频有什么限制？",
+          "gold": [
+            "3196690250417921",
+            "Images and Videos"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ],
+            [
+              "3196690250417921",
+              "Best Practices Checklist"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ]
+          ],
+          "context_tokens": 1148,
+          "ms": 5.21
+        },
+        {
+          "question": "商品描述里需要包含什么？",
+          "gold": [
+            "3196690250417921",
+            "Product Description"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "3196690250417921",
+              "\"What's in The Box\""
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ]
+          ],
+          "context_tokens": 817,
+          "ms": 5.37
+        },
+        {
+          "question": "包裹重量和尺寸如何填写？",
+          "gold": [
+            "3196690250417921",
+            "Package Weight and Dimension"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Package Weight and Dimension"
+            ],
+            [
+              "3196690250417921",
+              "Product Sizing"
+            ],
+            [
+              "3196690250417921",
+              "Best Practices Checklist"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ]
+          ],
+          "context_tokens": 478,
+          "ms": 4.35
+        },
+        {
+          "question": "多件装和套装怎么上架？",
+          "gold": [
+            "3196690250417921",
+            "Bundles and Multipacks"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Bundles and Multipacks"
+            ],
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ],
+            [
+              "2297870046414638",
+              "Requirements to Sell Dangerous Goods"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ]
+          ],
+          "context_tokens": 919,
+          "ms": 4.88
+        },
+        {
+          "question": "同一商品不同规格如何发布？",
+          "gold": [
+            "3196690250417921",
+            "Product Variations"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Variations"
+            ],
+            [
+              "3196690250417921",
+              "Prohibited Product Listing Behavior"
+            ],
+            [
+              "3196690250417921",
+              "Bundles and Multipacks"
+            ],
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ]
+          ],
+          "context_tokens": 1010,
+          "ms": 7.62
+        },
+        {
+          "question": "类目资质申请被拒绝怎么办？",
+          "gold": [
+            "1707918207813422",
+            "If Your Application Is Rejected"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1707918207813422",
+              "If Your Application Is Rejected"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "1707918207813422",
+              "How to Apply"
+            ],
+            [
+              "1707918207813422",
+              "Common Documentation"
+            ]
+          ],
+          "context_tokens": 552,
+          "ms": 5.19
+        },
+        {
+          "question": "如何申请类目资质？",
+          "gold": [
+            "1707918207813422",
+            "How to Apply"
+          ],
+          "rank": 2,
+          "top": [
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "1707918207813422",
+              "How to Apply"
+            ],
+            [
+              "1707918207813422",
+              "If Your Application Is Rejected"
+            ],
+            [
+              "1707918207813422",
+              "Food and Drug Administration (FDA) Documentation"
+            ]
+          ],
+          "context_tokens": 610,
+          "ms": 4.16
+        },
+        {
+          "question": "申请资质时产品照片需要展示什么？",
+          "gold": [
+            "1707918207813422",
+            "Product Photos"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1707918207813422",
+              "Product Photos"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ],
+            [
+              "1707918207813422",
+              "If Your Application Is Rejected"
+            ]
+          ],
+          "context_tokens": 824,
+          "ms": 4.62
+        },
+        {
+          "question": "产品质量整改计划怎么写？",
+          "gold": [
+            "5203348292765486",
+            "Corrective Action Plan"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "5203348292765486",
+              "Corrective Action Plan"
+            ],
+            [
+              "1707918207813422",
+              "If Your Application Is Rejected"
+            ],
+            [
+              "5203348292765486",
+              "Appealing Product Quality Violations"
+            ],
+            [
+              "5203348292765486",
+              "Compliance Documentation"
+            ]
+          ],
+          "context_tokens": 828,
+          "ms": 3.98
+        },
+        {
+          "question": "对温度敏感的商品如何管理保质期？",
+          "gold": [
+            "5203348292765486",
+            "Temperature-Sensitive and Expiration-Dated Products"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "5203348292765486",
+              "Temperature-Sensitive and Expiration-Dated Products"
+            ],
+            [
+              "5203348292765486",
+              "Overview"
+            ],
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ],
+            [
+              "3196690250417921",
+              "Product Claims and Accuracy"
+            ]
+          ],
+          "context_tokens": 742,
+          "ms": 4.64
+        },
+        {
+          "question": "平台如何做产品检测？",
+          "gold": [
+            "5203348292765486",
+            "Product Inspection and Testing"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "5203348292765486",
+              "Product Inspection and Testing"
+            ],
+            [
+              "1418345612003114",
+              "Functional Features Requirements"
+            ],
+            [
+              "3196690250417921",
+              "Product Claims and Accuracy"
+            ],
+            [
+              "1418345612003114",
+              "Electronic Products"
+            ]
+          ],
+          "context_tokens": 773,
+          "ms": 4.53
+        },
+        {
+          "question": "危险品有哪些例子？",
+          "gold": [
+            "2297870046414638",
+            "Examples of Dangerous Goods"
+          ],
+          "rank": 2,
+          "top": [
+            [
+              "2297870046414638",
+              "Requirements to Sell Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Examples of Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Dangerous Goods (Hazmat)"
+            ],
+            [
+              "2297870046414638",
+              "Determining if Your Product Is a Dangerous Good"
+            ]
+          ],
+          "context_tokens": 846,
+          "ms": 6.27
+        },
+        {
+          "question": "如何判断我的商品是不是危险品？",
+          "gold": [
+            "2297870046414638",
+            "Determining if Your Product Is a Dangerous Good"
+          ],
+          "rank": 2,
+          "top": [
+            [
+              "2297870046414638",
+              "Requirements to Sell Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Determining if Your Product Is a Dangerous Good"
+            ],
+            [
+              "2297870046414638",
+              "Determining if Your Product Is a Dangerous Good"
+            ],
+            [
+              "2297870046414638",
+              "Dangerous Goods (Hazmat)"
+            ]
+          ],
+          "context_tokens": 692,
+          "ms": 4.24
+        },
+        {
+          "question": "什么商品只允许受邀商家销售？",
+          "gold": [
+            "3238037484275457",
+            "Invite-Only Approval"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "3238037484275457",
+              "Products Requiring Qualification"
+            ],
+            [
+              "3196690250417921",
+              "Prohibited Product Listing Behavior"
+            ]
+          ],
+          "context_tokens": 889,
+          "ms": 4.98
+        }
+      ]
+    },
+    "960": {
+      "collection": "merchant_us_e5_v1_eval_120c78fc7281fb89",
+      "chunks": 105,
+      "n": 20,
+      "hits": 20,
+      "mrr": 0.8875,
+      "context_tokens": 829.6,
+      "traces": [
+        {
+          "question": "电子产品经销商的进货发票要提供哪些信息？",
+          "gold": [
+            "1418345612003114",
+            "Purchase Invoice"
+          ],
+          "rank": 4,
+          "top": [
+            [
+              "1418345612003114",
+              "Overview"
+            ],
+            [
+              "1707918207813422",
+              "Purchase Invoice"
+            ],
+            [
+              "1418345612003114",
+              "Resellers"
+            ],
+            [
+              "1418345612003114",
+              "Purchase Invoice"
+            ]
+          ],
+          "context_tokens": 380,
+          "ms": 30.66
+        },
+        {
+          "question": "儿童电子产品还要提供什么证明？",
+          "gold": [
+            "1418345612003114",
+            "Requirements to Sell Electronic Children's Products"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "Requirements to Sell Electronic Children's Products"
+            ],
+            [
+              "1418345612003114",
+              "Requirements to Sell Electronic Products"
+            ],
+            [
+              "1418345612003114",
+              "Overview"
+            ],
+            [
+              "1418345612003114",
+              "Electronic Products"
+            ]
+          ],
+          "context_tokens": 635,
+          "ms": 7.83
+        },
+        {
+          "question": "如何申报 FCC 合规信息？",
+          "gold": [
+            "1418345612003114",
+            "How to Declare FCC Compliance"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "How to Declare FCC Compliance"
+            ],
+            [
+              "1418345612003114",
+              "FCC ID"
+            ],
+            [
+              "1418345612003114",
+              "Supplier’s Declaration of Conformity (SDoC)"
+            ],
+            [
+              "1418345612003114",
+              "Radio Frequency (RF) Emitting Devices Compliance Requirements"
+            ]
+          ],
+          "context_tokens": 887,
+          "ms": 9.16
+        },
+        {
+          "question": "FCC ID 在哪里找？",
+          "gold": [
+            "1418345612003114",
+            "FCC ID"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "FCC ID"
+            ],
+            [
+              "1418345612003114",
+              "Radio Frequency (RF) Emitting Devices Compliance Requirements"
+            ],
+            [
+              "1418345612003114",
+              "How to Declare FCC Compliance"
+            ],
+            [
+              "1418345612003114",
+              "Supplier’s Declaration of Conformity (SDoC)"
+            ]
+          ],
+          "context_tokens": 887,
+          "ms": 6.53
+        },
+        {
+          "question": "能不能宣称有电气安全认证？",
+          "gold": [
+            "1418345612003114",
+            "Electrical Safety Claims"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "Electrical Safety Claims"
+            ],
+            [
+              "1418345612003114",
+              "Product or Packaging Image"
+            ],
+            [
+              "1418345612003114",
+              "Product or Packaging Image"
+            ],
+            [
+              "1707918207813422",
+              "Certificate of Compliance"
+            ]
+          ],
+          "context_tokens": 446,
+          "ms": 5.54
+        },
+        {
+          "question": "商品标题怎么写？",
+          "gold": [
+            "3196690250417921",
+            "Product Title"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Title"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "3196690250417921",
+              "Best Practices Checklist"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ]
+          ],
+          "context_tokens": 1090,
+          "ms": 4.93
+        },
+        {
+          "question": "商品主图和视频有什么限制？",
+          "gold": [
+            "3196690250417921",
+            "Images and Videos"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ],
+            [
+              "3196690250417921",
+              "Best Practices Checklist"
+            ],
+            [
+              "3238037484275457",
+              "Products Requiring Qualification"
+            ]
+          ],
+          "context_tokens": 1357,
+          "ms": 4.89
+        },
+        {
+          "question": "商品描述里需要包含什么？",
+          "gold": [
+            "3196690250417921",
+            "Product Description"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "3196690250417921",
+              "\"What's in The Box\""
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "1707918207813422",
+              "Which Products Need Category Qualification?"
+            ]
+          ],
+          "context_tokens": 869,
+          "ms": 5.8
+        },
+        {
+          "question": "包裹重量和尺寸如何填写？",
+          "gold": [
+            "3196690250417921",
+            "Package Weight and Dimension"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Package Weight and Dimension"
+            ],
+            [
+              "3196690250417921",
+              "Product Sizing"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "3196690250417921",
+              "Best Practices Checklist"
+            ]
+          ],
+          "context_tokens": 501,
+          "ms": 4.93
+        },
+        {
+          "question": "多件装和套装怎么上架？",
+          "gold": [
+            "3196690250417921",
+            "Bundles and Multipacks"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Bundles and Multipacks"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ],
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ],
+            [
+              "3238037484275457",
+              "Products Requiring Qualification"
+            ]
+          ],
+          "context_tokens": 1112,
+          "ms": 6.6
+        },
+        {
+          "question": "同一商品不同规格如何发布？",
+          "gold": [
+            "3196690250417921",
+            "Product Variations"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Variations"
+            ],
+            [
+              "3196690250417921",
+              "Product Sizing"
+            ],
+            [
+              "3196690250417921",
+              "Bundles and Multipacks"
+            ],
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ]
+          ],
+          "context_tokens": 656,
+          "ms": 4.66
+        },
+        {
+          "question": "类目资质申请被拒绝怎么办？",
+          "gold": [
+            "1707918207813422",
+            "If Your Application Is Rejected"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1707918207813422",
+              "If Your Application Is Rejected"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "1707918207813422",
+              "How to Apply"
+            ],
+            [
+              "1707918207813422",
+              "Which Products Need Category Qualification?"
+            ]
+          ],
+          "context_tokens": 592,
+          "ms": 4.45
+        },
+        {
+          "question": "如何申请类目资质？",
+          "gold": [
+            "1707918207813422",
+            "How to Apply"
+          ],
+          "rank": 2,
+          "top": [
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "1707918207813422",
+              "How to Apply"
+            ],
+            [
+              "1707918207813422",
+              "Which Products Need Category Qualification?"
+            ],
+            [
+              "1707918207813422",
+              "If Your Application Is Rejected"
+            ]
+          ],
+          "context_tokens": 592,
+          "ms": 4.45
+        },
+        {
+          "question": "申请资质时产品照片需要展示什么？",
+          "gold": [
+            "1707918207813422",
+            "Product Photos"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1707918207813422",
+              "Product Photos"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "1707918207813422",
+              "Which Products Need Category Qualification?"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ]
+          ],
+          "context_tokens": 757,
+          "ms": 5.59
+        },
+        {
+          "question": "产品质量整改计划怎么写？",
+          "gold": [
+            "5203348292765486",
+            "Corrective Action Plan"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "5203348292765486",
+              "Corrective Action Plan"
+            ],
+            [
+              "5203348292765486",
+              "General Product Quality Requirements"
+            ],
+            [
+              "5203348292765486",
+              "Compliance Documentation"
+            ],
+            [
+              "5203348292765486",
+              "Appealing Product Quality Violations"
+            ]
+          ],
+          "context_tokens": 992,
+          "ms": 5.26
+        },
+        {
+          "question": "对温度敏感的商品如何管理保质期？",
+          "gold": [
+            "5203348292765486",
+            "Temperature-Sensitive and Expiration-Dated Products"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "5203348292765486",
+              "Temperature-Sensitive and Expiration-Dated Products"
+            ],
+            [
+              "5203348292765486",
+              "Overview"
+            ],
+            [
+              "3238037484275457",
+              "Products Requiring Qualification"
+            ],
+            [
+              "3238037484275457",
+              "Products Requiring Qualification"
+            ]
+          ],
+          "context_tokens": 1297,
+          "ms": 4.42
+        },
+        {
+          "question": "平台如何做产品检测？",
+          "gold": [
+            "5203348292765486",
+            "Product Inspection and Testing"
+          ],
+          "rank": 2,
+          "top": [
+            [
+              "1418345612003114",
+              "Functional Features Requirements"
+            ],
+            [
+              "5203348292765486",
+              "Product Inspection and Testing"
+            ],
+            [
+              "3196690250417921",
+              "Product Claims and Accuracy"
+            ],
+            [
+              "5203348292765486",
+              "Corrective Action Plan"
+            ]
+          ],
+          "context_tokens": 723,
+          "ms": 4.05
+        },
+        {
+          "question": "危险品有哪些例子？",
+          "gold": [
+            "2297870046414638",
+            "Examples of Dangerous Goods"
+          ],
+          "rank": 2,
+          "top": [
+            [
+              "2297870046414638",
+              "Requirements to Sell Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Examples of Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Dangerous Goods (Hazmat)"
+            ],
+            [
+              "2297870046414638",
+              "Determining if Your Product Is a Dangerous Good"
+            ]
+          ],
+          "context_tokens": 879,
+          "ms": 4.68
+        },
+        {
+          "question": "如何判断我的商品是不是危险品？",
+          "gold": [
+            "2297870046414638",
+            "Determining if Your Product Is a Dangerous Good"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "2297870046414638",
+              "Determining if Your Product Is a Dangerous Good"
+            ],
+            [
+              "2297870046414638",
+              "Requirements to Sell Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Determining if Your Product Is a Dangerous Good"
+            ],
+            [
+              "2297870046414638",
+              "Dangerous Goods (Hazmat)"
+            ]
+          ],
+          "context_tokens": 905,
+          "ms": 4.4
+        },
+        {
+          "question": "什么商品只允许受邀商家销售？",
+          "gold": [
+            "3238037484275457",
+            "Invite-Only Approval"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ],
+            [
+              "3196690250417921",
+              "Prohibited Product Listing Behavior"
+            ],
+            [
+              "3238037484275457",
+              "Products Requiring Qualification"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ]
+          ],
+          "context_tokens": 1036,
+          "ms": 4.48
+        }
+      ]
+    }
+  },
+  "selected": 650,
+  "test": {
+    "bm25": {
+      "n": 12,
+      "hits": 2,
+      "mrr": 0.1111,
+      "context_tokens": 167.1,
+      "traces": [
+        {
+          "question": "刊登商品应该使用哪种语言？",
+          "gold": [
+            "3196690250417921",
+            "Language"
+          ],
+          "rank": 0,
+          "top": [],
+          "context_tokens": 2,
+          "ms": 2.09
+        },
+        {
+          "question": "商品详情中第三方品牌名称怎么填？",
+          "gold": [
+            "3196690250417921",
+            "Brand"
+          ],
+          "rank": 0,
+          "top": [],
+          "context_tokens": 2,
+          "ms": 1.41
+        },
+        {
+          "question": "服装商品上架要提供哪些尺码信息？",
+          "gold": [
+            "3196690250417921",
+            "Product Sizing"
+          ],
+          "rank": 0,
+          "top": [],
+          "context_tokens": 2,
+          "ms": 1.29
+        },
+        {
+          "question": "如何选择正确的商品类目？",
+          "gold": [
+            "3196690250417921",
+            "Product Category"
+          ],
+          "rank": 0,
+          "top": [],
+          "context_tokens": 2,
+          "ms": 1.35
+        },
+        {
+          "question": "商品价格怎么设置？",
+          "gold": [
+            "3196690250417921",
+            "Product Pricing"
+          ],
+          "rank": 0,
+          "top": [],
+          "context_tokens": 2,
+          "ms": 3.02
+        },
+        {
+          "question": "产品质量投诉申诉的合规文件要用什么格式？",
+          "gold": [
+            "5203348292765486",
+            "Compliance Documentation"
+          ],
+          "rank": 0,
+          "top": [],
+          "context_tokens": 2,
+          "ms": 1.69
+        },
+        {
+          "question": "质量违规会受到什么处罚？",
+          "gold": [
+            "5203348292765486",
+            "Enforcement Actions"
+          ],
+          "rank": 0,
+          "top": [],
+          "context_tokens": 2,
+          "ms": 1.19
+        },
+        {
+          "question": "商品质量问题会怎样被标记？",
+          "gold": [
+            "5203348292765486",
+            "Flagging of Product Quality Issues"
+          ],
+          "rank": 0,
+          "top": [],
+          "context_tokens": 2,
+          "ms": 1.03
+        },
+        {
+          "question": "智能耳机的外包装有何规定？",
+          "gold": [
+            "1418345612003114",
+            "Packaging Requirements"
+          ],
+          "rank": 0,
+          "top": [],
+          "context_tokens": 2,
+          "ms": 0.96
+        },
+        {
+          "question": "电子产品的供应商符合性声明 SDoC 是什么？",
+          "gold": [
+            "1418345612003114",
+            "Supplier’s Declaration of Conformity (SDoC)"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "Supplier’s Declaration of Conformity (SDoC)"
+            ],
+            [
+              "1418345612003114",
+              "How to Declare FCC Compliance"
+            ],
+            [
+              "1418345612003114",
+              "Electronic Products"
+            ],
+            [
+              "1418345612003114",
+              "Requirements to Sell Electronic Products"
+            ]
+          ],
+          "context_tokens": 816,
+          "ms": 1.57
+        },
+        {
+          "question": "哪些商品需要类目资质？",
+          "gold": [
+            "1707918207813422",
+            "Which Products Need Category Qualification?"
+          ],
+          "rank": 3,
+          "top": [
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "1707918207813422",
+              "If Your Application Is Rejected"
+            ],
+            [
+              "1707918207813422",
+              "Which Products Need Category Qualification?"
+            ],
+            [
+              "1707918207813422",
+              "Common Documentation"
+            ]
+          ],
+          "context_tokens": 509,
+          "ms": 1.98
+        },
+        {
+          "question": "危险品违规如何申诉？",
+          "gold": [
+            "2297870046414638",
+            "Enforcement Actions and Appeals"
+          ],
+          "rank": 0,
+          "top": [
+            [
+              "2297870046414638",
+              "Requirements to Sell Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Dangerous Goods (Hazmat)"
+            ],
+            [
+              "2297870046414638",
+              "Determining if Your Product Is a Dangerous Good"
+            ],
+            [
+              "2297870046414638",
+              "Overview"
+            ]
+          ],
+          "context_tokens": 662,
+          "ms": 1.76
+        }
+      ]
+    },
+    "dense": {
+      "n": 12,
+      "hits": 12,
+      "mrr": 0.7153,
+      "context_tokens": 678.6,
+      "traces": [
+        {
+          "question": "刊登商品应该使用哪种语言？",
+          "gold": [
+            "3196690250417921",
+            "Language"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Language"
+            ],
+            [
+              "1418345612003114",
+              "Functional Features Requirements"
+            ],
+            [
+              "1418345612003114",
+              "Listing Requirements"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ]
+          ],
+          "context_tokens": 634,
+          "ms": 4.83
+        },
+        {
+          "question": "商品详情中第三方品牌名称怎么填？",
+          "gold": [
+            "3196690250417921",
+            "Brand"
+          ],
+          "rank": 4,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Detail Page Requirements"
+            ],
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ],
+            [
+              "1418345612003114",
+              "Functional Features Requirements"
+            ],
+            [
+              "3196690250417921",
+              "Brand"
+            ]
+          ],
+          "context_tokens": 720,
+          "ms": 4.64
+        },
+        {
+          "question": "服装商品上架要提供哪些尺码信息？",
+          "gold": [
+            "3196690250417921",
+            "Product Sizing"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Sizing"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ],
+            [
+              "3196690250417921",
+              "Product Claims and Accuracy"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ]
+          ],
+          "context_tokens": 1002,
+          "ms": 8.68
+        },
+        {
+          "question": "如何选择正确的商品类目？",
+          "gold": [
+            "3196690250417921",
+            "Product Category"
+          ],
+          "rank": 3,
+          "top": [
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "3196690250417921",
+              "Product Category"
+            ],
+            [
+              "3238037484275457",
+              "Overview"
+            ]
+          ],
+          "context_tokens": 790,
+          "ms": 4.55
+        },
+        {
+          "question": "商品价格怎么设置？",
+          "gold": [
+            "3196690250417921",
+            "Product Pricing"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Pricing"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "3196690250417921",
+              "Product Sizing"
+            ],
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ]
+          ],
+          "context_tokens": 587,
+          "ms": 4.48
+        },
+        {
+          "question": "产品质量投诉申诉的合规文件要用什么格式？",
+          "gold": [
+            "5203348292765486",
+            "Compliance Documentation"
+          ],
+          "rank": 3,
+          "top": [
+            [
+              "5203348292765486",
+              "Corrective Action Plan"
+            ],
+            [
+              "1707918207813422",
+              "Certificate of Compliance"
+            ],
+            [
+              "5203348292765486",
+              "Compliance Documentation"
+            ],
+            [
+              "5203348292765486",
+              "Documentation Requirements"
+            ]
+          ],
+          "context_tokens": 733,
+          "ms": 8.06
+        },
+        {
+          "question": "质量违规会受到什么处罚？",
+          "gold": [
+            "5203348292765486",
+            "Enforcement Actions"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "5203348292765486",
+              "Enforcement Actions"
+            ],
+            [
+              "5203348292765486",
+              "Flagging of Product Quality Issues"
+            ],
+            [
+              "1418345612003114",
+              "Product Quality Requirements"
+            ],
+            [
+              "5203348292765486",
+              "Appealing Product Quality Violations"
+            ]
+          ],
+          "context_tokens": 445,
+          "ms": 5.12
+        },
+        {
+          "question": "商品质量问题会怎样被标记？",
+          "gold": [
+            "5203348292765486",
+            "Flagging of Product Quality Issues"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "5203348292765486",
+              "Flagging of Product Quality Issues"
+            ],
+            [
+              "5203348292765486",
+              "Product Quality"
+            ],
+            [
+              "5203348292765486",
+              "General Product Quality Requirements"
+            ],
+            [
+              "3196690250417921",
+              "Product Claims and Accuracy"
+            ]
+          ],
+          "context_tokens": 705,
+          "ms": 8.28
+        },
+        {
+          "question": "智能耳机的外包装有何规定？",
+          "gold": [
+            "1418345612003114",
+            "Packaging Requirements"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "Packaging Requirements"
+            ],
+            [
+              "1418345612003114",
+              "Product Quality Requirements"
+            ],
+            [
+              "1418345612003114",
+              "Product or Packaging Image"
+            ],
+            [
+              "1418345612003114",
+              "Product or Packaging Image"
+            ]
+          ],
+          "context_tokens": 508,
+          "ms": 5.46
+        },
+        {
+          "question": "电子产品的供应商符合性声明 SDoC 是什么？",
+          "gold": [
+            "1418345612003114",
+            "Supplier’s Declaration of Conformity (SDoC)"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "Supplier’s Declaration of Conformity (SDoC)"
+            ],
+            [
+              "1418345612003114",
+              "How to Declare FCC Compliance"
+            ],
+            [
+              "1418345612003114",
+              "Certification of Compliance or Conformity (COC)"
+            ],
+            [
+              "1418345612003114",
+              "Product or Packaging Image"
+            ]
+          ],
+          "context_tokens": 699,
+          "ms": 6.07
+        },
+        {
+          "question": "哪些商品需要类目资质？",
+          "gold": [
+            "1707918207813422",
+            "Which Products Need Category Qualification?"
+          ],
+          "rank": 3,
+          "top": [
+            [
+              "3238037484275457",
+              "Products Requiring Qualification"
+            ],
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ],
+            [
+              "1707918207813422",
+              "Which Products Need Category Qualification?"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ]
+          ],
+          "context_tokens": 743,
+          "ms": 4.62
+        },
+        {
+          "question": "危险品违规如何申诉？",
+          "gold": [
+            "2297870046414638",
+            "Enforcement Actions and Appeals"
+          ],
+          "rank": 3,
+          "top": [
+            [
+              "2297870046414638",
+              "Requirements to Sell Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Additional Resources on Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Enforcement Actions and Appeals"
+            ],
+            [
+              "5203348292765486",
+              "Enforcement Actions"
+            ]
+          ],
+          "context_tokens": 577,
+          "ms": 5.54
+        }
+      ]
+    },
+    "hybrid": {
+      "n": 12,
+      "hits": 12,
+      "mrr": 0.7153,
+      "context_tokens": 696.1,
+      "traces": [
+        {
+          "question": "刊登商品应该使用哪种语言？",
+          "gold": [
+            "3196690250417921",
+            "Language"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Language"
+            ],
+            [
+              "1418345612003114",
+              "Functional Features Requirements"
+            ],
+            [
+              "1418345612003114",
+              "Listing Requirements"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ]
+          ],
+          "context_tokens": 634,
+          "ms": 6.24
+        },
+        {
+          "question": "商品详情中第三方品牌名称怎么填？",
+          "gold": [
+            "3196690250417921",
+            "Brand"
+          ],
+          "rank": 4,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Detail Page Requirements"
+            ],
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ],
+            [
+              "1418345612003114",
+              "Functional Features Requirements"
+            ],
+            [
+              "3196690250417921",
+              "Brand"
+            ]
+          ],
+          "context_tokens": 720,
+          "ms": 5.66
+        },
+        {
+          "question": "服装商品上架要提供哪些尺码信息？",
+          "gold": [
+            "3196690250417921",
+            "Product Sizing"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Sizing"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ],
+            [
+              "3196690250417921",
+              "Product Claims and Accuracy"
+            ],
+            [
+              "3196690250417921",
+              "Images and Videos"
+            ]
+          ],
+          "context_tokens": 1002,
+          "ms": 6.89
+        },
+        {
+          "question": "如何选择正确的商品类目？",
+          "gold": [
+            "3196690250417921",
+            "Product Category"
+          ],
+          "rank": 3,
+          "top": [
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ],
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "3196690250417921",
+              "Product Category"
+            ],
+            [
+              "3238037484275457",
+              "Overview"
+            ]
+          ],
+          "context_tokens": 790,
+          "ms": 5.1
+        },
+        {
+          "question": "商品价格怎么设置？",
+          "gold": [
+            "3196690250417921",
+            "Product Pricing"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "3196690250417921",
+              "Product Pricing"
+            ],
+            [
+              "3196690250417921",
+              "Product Description"
+            ],
+            [
+              "3196690250417921",
+              "Product Sizing"
+            ],
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ]
+          ],
+          "context_tokens": 587,
+          "ms": 4.11
+        },
+        {
+          "question": "产品质量投诉申诉的合规文件要用什么格式？",
+          "gold": [
+            "5203348292765486",
+            "Compliance Documentation"
+          ],
+          "rank": 3,
+          "top": [
+            [
+              "5203348292765486",
+              "Corrective Action Plan"
+            ],
+            [
+              "1707918207813422",
+              "Certificate of Compliance"
+            ],
+            [
+              "5203348292765486",
+              "Compliance Documentation"
+            ],
+            [
+              "5203348292765486",
+              "Documentation Requirements"
+            ]
+          ],
+          "context_tokens": 733,
+          "ms": 5.14
+        },
+        {
+          "question": "质量违规会受到什么处罚？",
+          "gold": [
+            "5203348292765486",
+            "Enforcement Actions"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "5203348292765486",
+              "Enforcement Actions"
+            ],
+            [
+              "5203348292765486",
+              "Flagging of Product Quality Issues"
+            ],
+            [
+              "1418345612003114",
+              "Product Quality Requirements"
+            ],
+            [
+              "5203348292765486",
+              "Appealing Product Quality Violations"
+            ]
+          ],
+          "context_tokens": 445,
+          "ms": 4.16
+        },
+        {
+          "question": "商品质量问题会怎样被标记？",
+          "gold": [
+            "5203348292765486",
+            "Flagging of Product Quality Issues"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "5203348292765486",
+              "Flagging of Product Quality Issues"
+            ],
+            [
+              "5203348292765486",
+              "Product Quality"
+            ],
+            [
+              "5203348292765486",
+              "General Product Quality Requirements"
+            ],
+            [
+              "3196690250417921",
+              "Product Claims and Accuracy"
+            ]
+          ],
+          "context_tokens": 705,
+          "ms": 4.67
+        },
+        {
+          "question": "智能耳机的外包装有何规定？",
+          "gold": [
+            "1418345612003114",
+            "Packaging Requirements"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "Packaging Requirements"
+            ],
+            [
+              "1418345612003114",
+              "Product Quality Requirements"
+            ],
+            [
+              "1418345612003114",
+              "Product or Packaging Image"
+            ],
+            [
+              "1418345612003114",
+              "Product or Packaging Image"
+            ]
+          ],
+          "context_tokens": 508,
+          "ms": 4.31
+        },
+        {
+          "question": "电子产品的供应商符合性声明 SDoC 是什么？",
+          "gold": [
+            "1418345612003114",
+            "Supplier’s Declaration of Conformity (SDoC)"
+          ],
+          "rank": 1,
+          "top": [
+            [
+              "1418345612003114",
+              "Supplier’s Declaration of Conformity (SDoC)"
+            ],
+            [
+              "1418345612003114",
+              "How to Declare FCC Compliance"
+            ],
+            [
+              "1418345612003114",
+              "Electronic Products"
+            ],
+            [
+              "1418345612003114",
+              "Certification of Compliance or Conformity (COC)"
+            ]
+          ],
+          "context_tokens": 825,
+          "ms": 5.65
+        },
+        {
+          "question": "哪些商品需要类目资质？",
+          "gold": [
+            "1707918207813422",
+            "Which Products Need Category Qualification?"
+          ],
+          "rank": 3,
+          "top": [
+            [
+              "3238037484275457",
+              "Restricted Products"
+            ],
+            [
+              "3238037484275457",
+              "Products Requiring Qualification"
+            ],
+            [
+              "1707918207813422",
+              "Which Products Need Category Qualification?"
+            ],
+            [
+              "3238037484275457",
+              "Invite-Only Approval"
+            ]
+          ],
+          "context_tokens": 743,
+          "ms": 6.55
+        },
+        {
+          "question": "危险品违规如何申诉？",
+          "gold": [
+            "2297870046414638",
+            "Enforcement Actions and Appeals"
+          ],
+          "rank": 3,
+          "top": [
+            [
+              "2297870046414638",
+              "Requirements to Sell Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Additional Resources on Dangerous Goods"
+            ],
+            [
+              "2297870046414638",
+              "Enforcement Actions and Appeals"
+            ],
+            [
+              "2297870046414638",
+              "Overview"
+            ]
+          ],
+          "context_tokens": 661,
+          "ms": 5.39
+        }
+      ]
+    }
+  }
+}

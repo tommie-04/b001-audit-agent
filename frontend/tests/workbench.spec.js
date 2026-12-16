@@ -350,3 +350,23 @@ test('merchant policy citations and follow-up', async ({ page }) => {
   await expect.poll(()=>queries.length).toBe(2)
   expect(queries[1].previous).toBe('标题')
 })
+
+test('chat binds version, opens inline sources and resets on scope change', async ({page}) => {
+  await page.route('**/health',route=>route.fulfill({json:{model_mode:'scripted'}}))
+  await page.route('**/api/support/ask',route=>{
+    const {version} = route.request().postDataJSON()
+    return route.fulfill({json:{mode:'references',answer:'见条款 [1]',sources:[
+      {title:version,section:'B001.2',context:'包装尺寸要求'}
+    ]}})
+  })
+  await page.goto('/')
+  await nav(page,'咨询客服').click()
+  await page.getByLabel('咨询范围').selectOption('3.1')
+  await page.getByLabel('你的问题').fill('B001.2')
+  await page.getByLabel('你的问题').press('Enter')
+  await page.getByRole('button',{name:'[1]',exact:true}).click()
+  await expect(page.getByText('包装尺寸要求')).toBeVisible()
+  await expect(page.locator('.qa-source')).toContainText('3.1')
+  await page.getByLabel('咨询范围').selectOption('3.0')
+  await expect(page.locator('.qa-turn')).toHaveCount(0)
+})
