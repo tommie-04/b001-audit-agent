@@ -52,7 +52,7 @@ export function Modal({ title, onClose, children }) {
 }
 
 const date = () => new Date().toLocaleDateString('sv-SE')
-export function CaseForm({ token, live, shop, onClose, onCreate, busy, error }) {
+export function CaseForm({ token, canSuggest, shop, onClose, onCreate, busy, error }) {
   const [rows, setRows] = useState([
     { id: crypto.randomUUID(), role: 'package_photos', page: 1, file: null },
   ])
@@ -242,7 +242,7 @@ export function CaseForm({ token, live, shop, onClose, onCreate, busy, error }) 
               )}
             </div>
           ))}
-          {live && files.length > 0 && <Suggestions
+          {canSuggest && files.length > 0 && <Suggestions
             key={revision + ':' + rows.map(r => r.id).join(',')}
             files={files} token={token} form={form} pending={pending} setPending={setPending}/>}
           {files.length > 0 && !rows.some(r => r.file && r.role === 'certificate_pages') &&

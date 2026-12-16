@@ -7,7 +7,7 @@ from fastapi import Header, HTTPException, Request
 @pytest.fixture(autouse=True)
 def fixture_transport(request,monkeypatch):
     if request.module.__name__.split(".")[-1] not in {
-        "test_case_upload","test_intake","test_support","test_history","test_resilience","test_bailian_runtime"
+        "test_case_upload","test_intake","test_support","test_history","test_resilience"
     }:
         yield
         return
@@ -19,8 +19,6 @@ def fixture_transport(request,monkeypatch):
         review = request.module.__name__.endswith("test_resilience") or req.url.path.endswith("/trace")
         return dict(id="fixture",merchant_id=None,role="reviewer" if review else "merchant")
 
-    if request.module.__name__.endswith("test_bailian_runtime"):
-        monkeypatch.setattr(api,"check_case",lambda *_:None)
     api.app.dependency_overrides[accounts.require_access] = fixture_user
     yield
     api.app.dependency_overrides.pop(accounts.require_access)

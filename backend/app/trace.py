@@ -30,7 +30,7 @@ ENUMS = {
                           'observed_text_length', 'material_role', 'bbox_required', 'observed_text_required',
                           'value_not_in_text', 'missing_void_flag', 'state', 'kind', 'value', 'observed_text',
                           'field_contract', 'response_contract'},
-    'provider': {'bailian','openai-compatible','openai'},
+    'provider': {'ollama'},
     'tool': TOOLS, 'label': {'pass', 'reject', 'ambiguous'}, 'applicability': {'applicable','unknown','not_applicable'},
     'model_mode': {'scripted','live'}, 'vision_mode': {'ocr','scripted','live'},
     'embedding_mode': {'scripted','local','live'}, 'focus': {'package','certificate'},

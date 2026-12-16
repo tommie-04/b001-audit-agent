@@ -10,43 +10,17 @@ bundle="$(cd "$1" && pwd)"
 set -a
 source "${AUDIT_ENV_FILE:-.env.example}"
 set +a
+export AUDIT_VISION_MODE=ocr AUDIT_EMBEDDING_MODE=local SUPPORT_LLM=ollama
+export AUDIT_EMBEDDING_DIR="${AUDIT_EMBEDDING_DIR:-$PWD/local-data/bge-small-zh-v1.5}"
 export AUDIT_RULE_DIR="$bundle/01_规则包"
 export PYTHONPATH=backend
-export AUDIT_STREAM=audit.portal.runs AUDIT_PORTAL_ONLY=1
+export AUDIT_STREAM="${AUDIT_STREAM:-audit.portal.runs}" AUDIT_PORTAL_ONLY=1
 python=backend/.venv/bin/python
 
-if [[ -z "${AUDIT_PDF_BIN:-}" && "$OSTYPE" == darwin* ]] && command -v swiftc >/dev/null; then
-  renderer="$PWD/local-data/bin/pdf-pages"
-  source_file=backend/app/tools/native/pages.swift
-  mkdir -p "$(dirname "$renderer")"
-  if [[ -x "$renderer" && "$renderer" -nt "$source_file" ]] || swiftc "$source_file" -o "$renderer"; then
-    export AUDIT_PDF_BIN="$renderer"
-  fi
+if [[ "$AUDIT_MODEL_MODE" == live ]]; then
+  ollama show qwen3:4b >/dev/null || { echo 'Start Ollama and pull qwen3:4b' >&2; exit 2; }
 fi
-
-if [[ "${AUDIT_MODEL_MODE:-scripted}" == "live" ]]; then
-  node --experimental-strip-types --input-type=module - <<'JS'
-import { liveSettings } from "./services/pi-runtime/src/live-model.ts";
-try { liveSettings(process.env) } catch { console.error("pi_model_not_configured"); process.exit(2) }
-JS
-  if [[ -z "${AUDIT_VISION_MODE:-}" ]]; then
-    echo "Set AUDIT_VISION_MODE explicitly (ocr, scripted or live)" >&2; exit 2
-  fi
-fi
-if [[ "${AUDIT_VISION_MODE:-}" == "live" ]]; then
-  "$python" - <<'PY'
-from app.tools.vlm import settings, VisionError
-try:
-    settings()
-except VisionError as exc:
-    raise SystemExit(str(exc))
-PY
-fi
-if [[ "${AUDIT_EMBEDDING_MODE:-${AUDIT_MODEL_MODE:-scripted}}" == "live" ]]; then
-  for key in EMBEDDING_MODEL EMBEDDING_BASE_URL EMBEDDING_API_KEY; do
-    if [[ -z "${!key:-}" ]]; then echo "Missing configuration: $key" >&2; exit 2; fi
-  done
-fi
+curl -fsS --noproxy '*' http://127.0.0.1:58080/health >/dev/null || { echo 'Start the OCR container' >&2; exit 2; }
 "$python" -m alembic -c backend/alembic.ini upgrade head
 "$python" -m app.accounts
 "$python" -m app.retrieval.index --rule-dir "$AUDIT_RULE_DIR"

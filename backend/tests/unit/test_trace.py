@@ -42,3 +42,21 @@ def test_incomplete_token_usage_is_unknown():
     assert trace.summary(events)['total_tokens'] is None
     events.append(observed(4,'model_finished',round=2,stop_reason='error'))
     assert trace.summary(events)['total_tokens'] is None
+
+
+def test_trace_independent_model_totals_and_no_payload():
+    from datetime import datetime, timezone
+    import json
+    from app import trace
+    def event(seq,name,**kw):
+        return trace.event('b'*32,seq,name,{'round':1,'provider':'bailian',**kw},1,datetime.now(timezone.utc))
+    events=[event(1,'model_started'),event(2,'model_finished',model='qwen4-35b-a3b',total_tokens=7),
+            event(3,'vlm_finished',vision_model='qwen4-max',tool_index=1,total_tokens=12,output_tokens=3),
+            event(4,'vision_finished',field_states=[dict(kind='brand',located=True,state='known',value='private')])]
+    report=trace.summary(events)
+    assert report['total_tokens']==19 and report['llm']['usage']['total_tokens']==7
+    assert report['vlm']['usage']['output_tokens']==3 and report['vlm']['usage']['input_tokens'] is None
+    assert events[2]['parent_span_id']=='a1.r1.t1' and 'private' not in json.dumps(events)
+    assert events[3]['field_states']==[dict(kind='brand',located=True,state='known')]
+    events.append(event(5,'vlm_finished',error_code='provider_timeout',retry_count=1))
+    assert trace.summary(events)['total_tokens'] is None

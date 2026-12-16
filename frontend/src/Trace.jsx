@@ -172,7 +172,7 @@ export function TraceOverview({ data, version, token }) {
           </div>
         ))}
       </div>
-      <p className="caption">总耗时包含排队时间。模型请求按调度模型统计，Token 用量包含读图。未记录的指标显示为「—」。</p>
+      <p className="caption">总耗时包含排队时间。模型请求按调度模型统计，本地 OCR 不消耗模型 Token。未记录的指标显示为「—」。</p>
       {run.result && <div className="trace-verdict">
         <strong>初审 · {machine(run)}</strong>
         <span>{explain(run.result.reason)}</span>

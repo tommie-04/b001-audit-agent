@@ -13,7 +13,7 @@ from pydantic import ValidationError
 
 from app import intake, persistence as db, storage, trace
 from app.demo_case import read_demo
-from app.tools import vlm
+from app.tools import ocr
 from app.support.answers import Ask, answer
 from app.png import valid_png, MAX_BYTES as MAX_IMAGE_BYTES
 from app.contracts import Contract, Declaration, MaterialRole, NonEmpty, PageIndex, RuleVersion
@@ -76,14 +76,7 @@ def case_detail(case_id: str, access: Access):
 
 
 def require_upload_vision():
-    if os.getenv('AUDIT_VISION_MODE') == 'live':
-        try:
-            vlm.settings()
-        except vlm.VisionError as exc:
-            raise HTTPException(503, str(exc)) from None
-        return
-    binary = Path(os.getenv('AUDIT_OCR_BIN', ''))
-    if os.getenv('AUDIT_VISION_MODE') != 'ocr' or not binary.is_file() or not os.access(binary, os.X_OK):
+    if os.getenv('AUDIT_VISION_MODE') != 'ocr' or not ocr.available():
         raise HTTPException(503, 'local_ocr_required')
 
 
@@ -181,7 +174,7 @@ def create_run(case_id: str, draft: RunDraft, access: Access, idempotency_key: A
     require(access,"merchant")
     check_case(access, case_id)
     idempotency_key = (access["merchant_id"] or "test")+":"+idempotency_key
-    if db.case_source(case_id) == 'upload' or os.getenv('AUDIT_VISION_MODE') == 'live':
+    if db.case_source(case_id) == 'upload':
         require_upload_vision()
     path = Path(os.environ["AUDIT_RULE_DIR"]) / f"基础规则B001_{draft.rule_version}.json"
     try:
@@ -277,3 +270,22 @@ def support_ask(draft: Ask, access: Access):
     if access["merchant_id"]:
         return portal.save_chat(access,draft,result)
     return result
+
+
+@app.get("/api/evaluations")
+def evaluations(access: Access, response: Response):
+    """Only local, anonymized suite reports. No query-controlled paths."""
+    require(access, "reviewer")
+    response.headers["Cache-Control"] = "no-store"
+    folder = Path(__file__).resolve().parents[2] / "runs/evaluations"
+    reports = []
+    for path in sorted(folder.glob("*.json"), key=lambda f: f.stat().st_mtime, reverse=True)[:10]:
+        if path.is_symlink() or path.stat().st_size > 5_000_000:
+            continue
+        try:
+            result = json.loads(path.read_text())
+            if isinstance(result,dict) and result.get("dataset") == "B001" and {"groups","created","rag"} <= result.keys():
+                reports.append(result)
+        except (OSError,ValueError):
+            continue
+    return reports

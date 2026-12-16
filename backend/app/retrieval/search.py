@@ -6,7 +6,6 @@ import unicodedata
 from collections import Counter
 from functools import lru_cache
 
-import httpx
 from qdrant_client import QdrantClient, models
 
 from app.retrieval import local_model
@@ -29,16 +28,14 @@ def token_id(token):
 
 
 def model_mode():
-    mode = os.getenv("AUDIT_EMBEDDING_MODE") or os.environ.get("AUDIT_MODEL_MODE", "scripted")
-    if mode not in ("scripted", "local", "live"):
+    mode = os.getenv("AUDIT_EMBEDDING_MODE") or "scripted"
+    if mode not in ("scripted", "local"):
         raise ValueError("unsupported embedding mode")
     return mode
 
 
 def model_profile():
     mode = model_mode()
-    if mode == "live":
-        return "live:" + os.environ["EMBEDDING_MODEL"]
     if mode == "local":
         return f"{local_model.MODEL_ID}@{local_model.REVISION}:int8:cls:query-prefix"
     return "scripted:token-hash:128"
@@ -65,16 +62,6 @@ def embed(texts, *, query=False):
                 vector[index % SCRIPTED_DIM] += count if index & 128 else -count
             vectors.append(vector)
         return vectors
-    body = {"model": os.environ["EMBEDDING_MODEL"], "input": texts}
-    result = httpx.post(
-        os.environ["EMBEDDING_BASE_URL"].rstrip("/") + "/embeddings", json=body,
-        headers={"Authorization": f"Bearer {os.environ['EMBEDDING_API_KEY']}"}, timeout=20,
-    )
-    result.raise_for_status()
-    rows = sorted(result.json()["data"], key=lambda item: item["index"])
-    if [row["index"] for row in rows] != list(range(len(texts))):
-        raise ValueError("embedding_count_mismatch")
-    return [row["embedding"] for row in rows]
 
 
 def search_rules(policy_sha256, query, limit=4, *, method="hybrid", timing=None):

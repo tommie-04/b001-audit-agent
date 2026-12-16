@@ -1,24 +1,32 @@
-import pytest
-
 from app.tools.ocr import extract
 
 
-def test_unrecognized_document_title_does_not_support_certificate_values():
-    scene = {"lines": [{"text": "说明书", "bbox": [.1, .1, .3, .13]},
-                       {"text": "材料编号：QLAB-123456", "bbox": [.2, .3, .6, .36]}],
-             "frames": [[.1, .25, .8, .4]], "links": []}
-    assert all(field["state"] == "unreadable" for field in extract(scene, "certificate_pages")["fields"])
+def row(text, x=.1, y=.2, score=.99):
+    return dict(text=text, confidence=score,bbox=[x,y,x+.28,y+.05])
 
 
-def test_tag_connection_requires_a_visible_path():
-    scene = {"lines": [{"text": "包装资料 / 正面", "bbox": [.1, .01, .32, .08]},
-                       {"text": "外包装", "bbox": [.1, .3, .25, .4]},
-                       {"text": "型号：X123", "bbox": [.5, .22, .75, .28]}],
-             "frames": [[.05, .1, .4, .9], [.45, .15, .86, .32]], "links": []}
+def test_no_certificate_from_unrelated_page():
+    fields=extract(dict(lines=[row("说明书"),row("材料编号：QLAB-123456")]),"certificate_pages")["fields"]
+    assert all(f["state"]=="unreadable" for f in fields)
 
-    def connection():
-        return next(f for f in extract(scene, "package_photos")["fields"] if f["kind"] == "tag_connected")
-    assert connection()["state"] == "unreadable"
-    scene["links"] = [[0, 1]]
-    assert connection()["value"] is True
-    assert connection()["bbox"] == pytest.approx([.05, .1, .86, .9])
+
+def test_tag_requires_review_of_physical_link():
+    for lines in ([], [row("型号：X123")]):
+        result=extract(dict(lines=lines),"tag_photos")
+        assert all(x["state"]=="unreadable" for x in result["fields"] if x["kind"]=="tag_connected")
+    result=extract(dict(lines=[row("型号：X123")]),"tag_photos")
+    assert any(f["kind"]=="tag_connected" for f in result["fields"])
+
+
+def test_do_not_stitch_columns_or_infer_absence_from_ocr():
+    fields=extract({"lines":[row("型号：A"),row("材料编号：QLAB-123456",.56,.28)]},"package_photos")["fields"]
+    assert len({f["subject_id"] for f in fields if f["state"]=="known"})==2
+    assert not any(f["state"]=="missing" for f in fields)
+
+
+def test_uncertain_lines_keep_original_box_without_guessing():
+    line=row("型号：A",score=.6)
+    fields=extract({"lines":[line,row("材料编号：QLAB-123456",y=.28)]},"package_photos")["fields"]
+    assert fields[0]["value"] is None and fields[0]["state"]=="unreadable"
+    assert fields[0]["bbox"]==line["bbox"] and fields[0]["confidence"]==.6
+    assert fields[1]["value"]=="QLAB-123456" and fields[1]["subject_id"]==fields[0]["subject_id"]

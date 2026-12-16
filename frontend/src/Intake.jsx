@@ -79,7 +79,7 @@ export function Suggestions({ files, token, form, pending, setPending }) {
   }
   return <details className="intake">
     <summary>从材料提取申报建议</summary>
-    <p className="caption">可拖动框选局部。点击识别会把所选区域或整页发送至视觉模型。建议仅用于填表，正式审核使用原页。</p>
+    <p className="caption">可拖动框选局部。使用本地 PaddleOCR 识别选区或整页。建议仅用于填表，正式审核使用原页。</p>
     <select aria-label="建议来源" value={index} onChange={e => { reset(); select(Number(e.target.value)) }}>
       {files.map((f,i) => <option key={i} value={i}>{i+1} · {f.name}</option>)}
     </select>

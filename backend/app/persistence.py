@@ -6,7 +6,7 @@ from uuid import uuid4
 from sqlalchemy import create_engine, text
 
 from app import trace
-from app.tools import vlm
+from app.tools import ocr
 from app.contracts import AuditInput, Evidence, Fact
 from app.rules.registry import B001Policy
 
@@ -99,7 +99,7 @@ def enqueue(db, run_id, version, sha):
     mode = os.getenv('AUDIT_VISION_MODE') or 'scripted'
     _event(db, run_id, "run_created", {
         "rule_version": version, "policy_sha256": sha, "vision_mode": mode,
-        "vision_profile_sha256": vlm.profile() if mode == 'live' else None,
+        "vision_profile_sha256": trace.digest(ocr.PROFILE) if mode == 'ocr' else None,
         "model_mode": os.getenv("AUDIT_MODEL_MODE", "scripted"),
     })
     _event(db, run_id, "queued", {"rule_version": version, "policy_sha256": sha})

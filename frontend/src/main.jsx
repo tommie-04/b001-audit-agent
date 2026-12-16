@@ -22,7 +22,7 @@ import {
   ScanLine,
   Settings2,
 } from 'lucide-react'
-import { Evaluation } from './Evaluation'
+import { Evaluation, EvaluationCenter } from './Evaluation'
 import { example, preview } from './preview'
 import { createCase, getCase, launch, request, versions } from './client'
 import { CaseList, History, RunPicker } from './History'
@@ -45,7 +45,7 @@ const merchantNav = [
 ]
 const reviewerNav = [
   ...['manual', 'logs', 'questions'].map(key => [key, portalPages[key][0], portalPages[key][2]]),
-  ['evidence', '材料与证据', ScanLine],
+  ['evidence', '材料与证据', ScanLine], ['evaluation','评测中心',ListTree],
 ]
 const sessionKey = 'lensaudit:case'
 const hosted =
@@ -351,14 +351,14 @@ function App({session}) {
   const navigation = merchant ? merchantNav : session ? [
     ['manual','人工复核',ScanLine], ['records','审核记录',Files], ['questions','商家咨询',BookOpen],
     ['merchants','商家管理',LayoutDashboard], ['logs','Agent 日志',ListTree], ['errors','异常任务',Settings2],
-    ['evidence','材料与证据',Box]
+    ['evidence','材料与证据',Box], ['evaluation','评测中心',ListTree]
   ] : reviewerNav
   const business={session,feed,onOpen:openCase}
   const showHeadingActions = merchant
     ? nav === 'overview' && !home
     : ['overview', 'manual', 'events', 'evidence'].includes(nav)
-  const title = (session && nav==='overview' && !home && '申报详情') || (session && navigation.find(n=>n[0]===activeNav)?.[1]) || portalPages[activeNav]?.[0] || (nav === 'evidence' ? '材料与证据' : '商品申报')
-  const subtitle = (session && nav==='overview' && !home && '核对申报信息、适用规则和审核结果。') || ({submissions:'查看店铺提交的商品及其审核进度。',questions:'查看商家消息，回复问题并跟进处理状态。',records:'查看每次机器审核和人工决定。',merchants:'按店铺核对申报、驳回与咨询记录。',errors:'查看运行异常并重新执行。',manual:'核对待复核案件及商家申诉。'})[activeNav] || portalPages[activeNav]?.[1] || (nav === 'evidence'
+  const title = nav==='evaluation' ? '评测中心' : (session && nav==='overview' && !home && '申报详情') || (session && navigation.find(n=>n[0]===activeNav)?.[1]) || portalPages[activeNav]?.[0] || (nav === 'evidence' ? '材料与证据' : '商品申报')
+  const subtitle = nav==='evaluation' ? '对照调度策略，核查原图取证与客服引用。' : (session && nav==='overview' && !home && '核对申报信息、适用规则和审核结果。') || ({submissions:'查看店铺提交的商品及其审核进度。',questions:'查看商家消息，回复问题并跟进处理状态。',records:'查看每次机器审核和人工决定。',merchants:'按店铺核对申报、驳回与咨询记录。',errors:'查看运行异常并重新执行。',manual:'核对待复核案件及商家申诉。'})[activeNav] || portalPages[activeNav]?.[1] || (nav === 'evidence'
     ? '按规则版本核对证据与源页。'
     : '上传商品材料，跟踪合规审核进度。')
   const create = () => {setParent(null);show(hosted ? 'guide' : 'case')}
@@ -377,7 +377,7 @@ function App({session}) {
       : {
           loading: '正在连接',
           scripted: '固定策略',
-          live: '真实推理',
+          live: '本地 Qwen3 4B',
           offline: '服务离线',
         }[health] || '服务在线'
   return (
@@ -529,11 +529,10 @@ function App({session}) {
               {isOffline
                 ? '无法连接 API'
                 : {
-                    ocr: '本地 OCR',
+                    ocr: 'PaddleOCR',
                     scripted: '仅限固定示例',
-                    live: '在线视觉 · 图片将发送至模型服务',
                   }[vision] || '检测中'}
-              <button className="text-button" onClick={() => show('evaluation')}>评测快照</button>
+              {!session && <button className="text-button" onClick={() => show('evaluation')}>评测快照</button>}
               <button
                 className="text-button"
                 onClick={() => setRefresh((n) => n + 1)}
@@ -559,7 +558,7 @@ function App({session}) {
                 ? '案件读取失败，请重新连接或选择其他案件。'
                 : '正在读取历史案件…'}
             </p>
-          ) : nav === 'submissions' ? (
+          ) : !merchant && nav==='evaluation' ? <EvaluationCenter onOpen={openCase} token={session?.token}/> : nav === 'submissions' ? (
             <section className="portal-panel">
               <h2>申报记录</h2>
               {hosted ? <p>公开演示提供已保存的审核示例。真实申报需连接本地服务。</p> :
@@ -729,7 +728,7 @@ function App({session}) {
       {modal === 'evaluation' && <Evaluation onClose={() => setModal(null)} />}
       {modal === 'case' && (
         <CaseForm
-          token={token} live={vision === "live"} shop={session?.user.shop_name}
+          token={token} canSuggest={vision === "ocr"} shop={session?.user.shop_name}
           busy={busy}
           error={error}
           onClose={() => {

@@ -397,3 +397,28 @@ test('automatic search, saved sessions and simplified merchant home', async ({pa
   await page.getByRole('button',{name:/附签可以挂起来/}).click()
   await expect(page.getByText('自动回答')).toBeVisible()
 })
+
+test('local evaluation snapshots support diagnosis, OCR, RAG and export', async ({page})=>{
+  await page.goto('/')
+  await page.getByRole('button', { name:'管理员登录' }).click()
+  await nav(page,'评测中心').click()
+  const center=page.locator('.eval-center')
+  await expect(center).toContainText('15/20')
+  await expect(center).toContainText('72/72')
+  await center.getByLabel('评测筛选').selectOption('issues')
+  await expect(center.locator('article')).toHaveCount(5)
+  await center.locator('summary').first().click()
+  await expect(center.locator('details[open]')).toContainText('取证记录')
+  await center.getByRole('button',{name:'OCR',exact:true}).click()
+  await expect(center).toContainText('104 / 104')
+  await center.getByRole('button',{name:'RAG',exact:true}).click()
+  await expect(center).toContainText('Recall@4 90.0%')
+  for (const format of ['JSON','Markdown']) {
+    const pending=page.waitForEvent('download')
+    await center.getByRole('button',{name:format}).click()
+    const file=await pending
+    const content=readFileSync(await file.path(),'utf8')
+    if(format==='JSON') expect(JSON.parse(content).groups.live.results).toHaveLength(20)
+    else expect(content).toContain('## RAG')
+  }
+})

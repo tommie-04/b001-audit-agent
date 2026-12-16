@@ -16,14 +16,11 @@ from app.contracts import Contract, Evidence
 from app.retrieval.search import search_rules as query_rules
 from app.scope import verify_token
 from app.tools.vision import read_image
-from app.tools import vlm
+from app.tools import ocr
 
 PUBLIC_ERRORS = (
     'scope_forbidden', 'focus_role_mismatch', 'tool_timeout', 'vision_provider_failed', 'tool_call_conflict',
-    'image_egress_disabled', 'vision_not_configured', 'vision_profile_changed', 'local_ocr_required',
-    'vision_invalid_fields', 'vision_invalid_json', 'vision_empty_response', 'vision_truncated',
-    'provider_quota_exhausted', 'provider_auth_failed', 'provider_rate_limited', 'provider_timeout',
-    'provider_unavailable', 'provider_rejected',
+    'vision_profile_changed', 'local_ocr_required',
 )
 
 # Return measurements out of band: Pi forwards them on the same ordered
@@ -140,13 +137,11 @@ def inspect_material(
         observe(run, ctx, 'inspect_material', 'inspection_replayed', replayed=True, source='mcp_cache',
                 evidence_id=previous[0].evidence_id, **page)
         return inspection_output(*previous)
-    # Never send an older OCR job to a newly configured online endpoint.
     mode = os.getenv('AUDIT_VISION_MODE') or 'scripted'
     profile = db.launch_profile(run)
-    if mode == 'live':
-        if profile.get('vision_profile_sha256') != vlm.profile():
-            raise ValueError('image_egress_disabled')
-    elif profile.get('vision_mode') not in (None, mode):
+    if profile.get('vision_mode') not in (None, mode) or (
+        mode == 'ocr' and profile.get('vision_profile_sha256') not in (None, trace.digest(ocr.PROFILE))
+    ):
         raise ValueError('vision_profile_changed')
     elif mode != 'ocr' and db.case_source(run['case_id']) != 'demo':
         raise ValueError('local_ocr_required')
@@ -155,27 +150,18 @@ def inspect_material(
     start = time.perf_counter()
     saved = facts = None
     failure = 'vision_failed'
-    attempts = []
-
-    def record(**meta):
-        attempts.append(meta)
-
     try:
         remaining = deadline - time.time()
         if remaining <= 0:
             failure = 'tool_timeout'
             raise ValueError(failure)
-        reading, facts = read_image(material, data, evidence_id, timeout=min(30, remaining),
-                                    **({'record': record} if mode == 'live' else {}))
+        reading, facts = read_image(material, data, evidence_id, timeout=min(28, remaining))
         evidence = Evidence(
             evidence_id=evidence_id, run_id=run["id"], material_id=material_id, page_index=page_index,
             bbox=reading.bbox, observation=reading.observation,
         )
         saved, facts = db.save_evidence(run, tool_call_id, evidence, facts)
         return inspection_output(saved, facts)
-    except vlm.VisionError as exc:
-        failure = str(exc)
-        raise
     except httpx.TimeoutException as exc:
         failure = 'tool_timeout'
         raise ValueError(failure) from exc
@@ -183,10 +169,7 @@ def inspect_material(
         failure = 'vision_provider_failed'
         raise ValueError(failure) from exc
     finally:
-        for attempt in attempts:
-            observe(run, ctx, 'inspect_material', 'vlm_finished', **page, **attempt, vision_mode='live',
-                    evidence_id=saved.evidence_id if saved and not attempt.get('error_code') else None)
-        observe(run, ctx, 'inspect_material', 'vision_finished', **page, vision_mode=mode,
+        observe(run, ctx, 'inspect_material', 'vision_finished', **page, vision_mode=mode, vision_model=ocr.MODEL if mode=='ocr' else None,
                 elapsed_ms=(time.perf_counter()-start)*1000, evidence_id=saved.evidence_id if saved else None,
                 error_code=failure if saved is None else None,
                 field_states=[{'kind': f.kind, 'state': f.state, 'located': f.bbox is not None} for f in facts or ()],

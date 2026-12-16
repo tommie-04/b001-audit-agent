@@ -1,479 +1,5935 @@
 {
-  "units": 20,
-  "public_units": 20,
-  "correct": 20,
-  "errors": 0,
-  "readable": 116,
-  "matched": 104,
-  "inspected_readable": 104,
-  "inspected_localized": 104,
-  "localized": 104,
-  "tools": 72,
-  "tools_ok": 72,
-  "p50_ms": 17489.449,
-  "p95_ms": 19696.926,
-  "timed": 20,
-  "tokens": 151843,
-  "results": [
-    {
-      "duration_ms": 17076.7,
-      "tokens": 8168,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.0",
-      "expected": "pass",
-      "actual": "pass",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "all_checks_satisfied",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "79毫米附签",
-      "policy": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
+  "created": "2026-12-16 13:48:27",
+  "dataset": "B001",
+  "model": "qwen3:4b",
+  "ocr": "PP-OCRv5_mobile:paddleocr-3.3.2:layout-v1:0.9",
+  "snapshot": "fe6804318746596b1d811a878bed00e4f96fa47d9d6c8ef56eeb9a7961f7cdb9",
+  "policies": {
+    "3.1": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
+    "3.0": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478"
+  },
+  "groups": {
+    "live": {
+      "results": [
+        {
+          "sample": "跨源编号不同",
+          "version": "3.1",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "certificate_number_mismatch",
+          "detail": "证明与标签的材料编号不一致。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 1771
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 105
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 792
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 192
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753827",
+              "box": [
+                0.17222222222222222,
+                0.24259259259259258,
+                0.4270833333333333,
+                0.2796296296296296
+              ],
+              "confidence": 0.99703
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1736111111111111,
+                0.31296296296296294,
+                0.37777777777777777,
+                0.3435185185185185
+              ],
+              "confidence": 0.99377
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.1736111111111111,
+                0.38055555555555554,
+                0.4222222222222222,
+                0.41203703703703703
+              ],
+              "confidence": 0.99444
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.17291666666666666,
+                0.44537037037037036,
+                0.4236111111111111,
+                0.47962962962962963
+              ],
+              "confidence": 0.98624
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.17083333333333334,
+                0.24166666666666667,
+                0.3347222222222222,
+                0.2796296296296296
+              ],
+              "confidence": 0.98816
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.17222222222222222,
+                0.3111111111111111,
+                0.42916666666666664,
+                0.3453703703703704
+              ],
+              "confidence": 0.9969
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.17083333333333334,
+                0.24166666666666667,
+                0.42916666666666664,
+                0.3453703703703704
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "非法日期",
+          "version": "3.0",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "certificate_date_invalid",
+          "detail": "证明显示非法日期。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 767
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 99
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 190
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 131
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.1375,
+                0.1962962962962963,
+                0.39375,
+                0.23055555555555557
+              ],
+              "confidence": 0.99819
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1375,
+                0.26481481481481484,
+                0.34375,
+                0.29907407407407405
+              ],
+              "confidence": 0.99015
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.13680555555555557,
+                0.33055555555555555,
+                0.38819444444444445,
+                0.3685185185185185
+              ],
+              "confidence": 0.99488
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-02-30",
+              "box": [
+                0.1375,
+                0.4,
+                0.38819444444444445,
+                0.43425925925925923
+              ],
+              "confidence": 0.9829
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.1361111111111111,
+                0.19444444444444445,
+                0.29930555555555555,
+                0.2324074074074074
+              ],
+              "confidence": 0.98537
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.13680555555555557,
+                0.26481481481481484,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": 0.99712
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.1361111111111111,
+                0.19444444444444445,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "编号位数不足",
+          "version": "3.1",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "label_number_invalid",
+          "detail": "标签材料编号应为 QLAB- 加六位数字。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 461
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 51
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 121
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 120
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.08125,
+                0.22962962962962963,
+                0.24375,
+                0.2638888888888889
+              ],
+              "confidence": 0.98067
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-75382",
+              "box": [
+                0.08125,
+                0.2972222222222222,
+                0.32569444444444445,
+                0.3314814814814815
+              ],
+              "confidence": 0.99693
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.08125,
+                0.22962962962962963,
+                0.32569444444444445,
+                0.3314814814814815
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.08194444444444444,
+                0.22962962962962963,
+                0.33819444444444446,
+                0.2638888888888889
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.08194444444444444,
+                0.2972222222222222,
+                0.2875,
+                0.33055555555555555
+              ],
+              "confidence": 0.98883
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.08055555555555556,
+                0.3638888888888889,
+                0.33194444444444443,
+                0.4009259259259259
+              ],
+              "confidence": 0.99465
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.08055555555555556,
+                0.4305555555555556,
+                0.3347222222222222,
+                0.4666666666666667
+              ],
+              "confidence": 0.97848
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "型号区域不可读",
+          "version": "3.1",
+          "expected": "ambiguous",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "required_fact_unknown",
+          "detail": "无法确认必要字段 label_model。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 740
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 59
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 219
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 98
+            }
+          ],
+          "readable": 5,
+          "matched": 5,
+          "localized": 5,
+          "states": {
+            "unreadable": 1,
+            "known": 6
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "unreadable",
+              "text": "型号：",
+              "box": [
+                0.11319444444444444,
+                0.18518518518518517,
+                0.18333333333333332,
+                0.225
+              ],
+              "confidence": 0.99708
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11666666666666667,
+                0.25555555555555554,
+                0.3729166666666667,
+                0.29074074074074074
+              ],
+              "confidence": 0.99644
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.11319444444444444,
+                0.18518518518518517,
+                0.3729166666666667,
+                0.29074074074074074
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11736111111111111,
+                0.18796296296296297,
+                0.37222222222222223,
+                0.2212962962962963
+              ],
+              "confidence": 0.99747
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.11805555555555555,
+                0.2574074074074074,
+                0.32222222222222224,
+                0.28888888888888886
+              ],
+              "confidence": 0.98518
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.11805555555555555,
+                0.32407407407407407,
+                0.36666666666666664,
+                0.35555555555555557
+              ],
+              "confidence": 0.98384
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.11736111111111111,
+                0.3907407407407407,
+                0.36875,
+                0.42592592592592593
+              ],
+              "confidence": 0.98155
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "90毫米附签",
+          "version": "3.1",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "carrier_not_allowed",
+          "detail": "申报最长边 90 mm 达到 B001 3.1 的 80 mm 阈值，应使用外包装标签。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 334
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 45
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 289
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 805
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7,
+            "unreadable": 1
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.17222222222222222,
+                0.24259259259259258,
+                0.42777777777777776,
+                0.2796296296296296
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1736111111111111,
+                0.31296296296296294,
+                0.37777777777777777,
+                0.3435185185185185
+              ],
+              "confidence": 0.99377
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.1736111111111111,
+                0.38055555555555554,
+                0.4222222222222222,
+                0.41203703703703703
+              ],
+              "confidence": 0.98983
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.17291666666666666,
+                0.44537037037037036,
+                0.4236111111111111,
+                0.47962962962962963
+              ],
+              "confidence": 0.98017
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.6361111111111111,
+                0.33425925925925926
+              ],
+              "confidence": 0.98127
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.4736111111111111,
+                0.36574074074074076,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": 0.99741
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 外包装旁的独立附签",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "tag_connected",
+              "state": "unreadable",
+              "text": "请核对附签和包装的实际连接处",
+              "box": null,
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "完整区域缺型号",
+          "version": "3.1",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": false,
+          "reason": "required_fact_unknown",
+          "detail": "无法确认必要字段 label_model。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 809
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 61
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 144
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 145
+            }
+          ],
+          "readable": 5,
+          "matched": 5,
+          "localized": 5,
+          "states": {
+            "unreadable": 1,
+            "known": 6
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "unreadable",
+              "text": "未能确认该字段",
+              "box": null,
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11666666666666667,
+                0.18703703703703703,
+                0.3729166666666667,
+                0.2212962962962963
+              ],
+              "confidence": 0.99812
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.11666666666666667,
+                0.18703703703703703,
+                0.3729166666666667,
+                0.2212962962962963
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11736111111111111,
+                0.18796296296296297,
+                0.37222222222222223,
+                0.2212962962962963
+              ],
+              "confidence": 0.99747
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.11805555555555555,
+                0.2574074074074074,
+                0.32222222222222224,
+                0.28888888888888886
+              ],
+              "confidence": 0.98518
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.11805555555555555,
+                0.32407407407407407,
+                0.36666666666666664,
+                0.35555555555555557
+              ],
+              "confidence": 0.98384
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.11736111111111111,
+                0.3907407407407407,
+                0.36875,
+                0.42592592592592593
+              ],
+              "confidence": 0.98155
+            }
+          ],
+          "phase": "取证与判定"
+        },
+        {
+          "sample": "明确不适用",
+          "version": "3.1",
+          "expected": "pass",
+          "expected_scope": "not_applicable",
+          "actual": "pass",
+          "actual_scope": "not_applicable",
+          "correct": true,
+          "reason": "rule_not_applicable",
+          "detail": "申报条件明确不在 B001 适用范围内。",
+          "tools_ok": 0,
+          "tools": 0,
+          "steps": [],
+          "readable": 0,
+          "matched": 0,
+          "localized": 0,
+          "states": {},
+          "evidence": [],
+          "phase": "预检"
+        },
+        {
+          "sample": "跨源编号不同",
+          "version": "3.0",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "certificate_number_mismatch",
+          "detail": "证明与标签的材料编号不一致。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 504
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 90
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 133
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 128
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.1361111111111111,
+                0.19444444444444445,
+                0.29930555555555555,
+                0.2324074074074074
+              ],
+              "confidence": 0.98537
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.13680555555555557,
+                0.26481481481481484,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": 0.99712
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.1361111111111111,
+                0.19444444444444445,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753827",
+              "box": [
+                0.1375,
+                0.1962962962962963,
+                0.39305555555555555,
+                0.23055555555555557
+              ],
+              "confidence": 0.99821
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1375,
+                0.26481481481481484,
+                0.34375,
+                0.29907407407407405
+              ],
+              "confidence": 0.98985
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.13680555555555557,
+                0.33055555555555555,
+                0.38819444444444445,
+                0.3685185185185185
+              ],
+              "confidence": 0.99231
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.1375,
+                0.4,
+                0.38958333333333334,
+                0.43425925925925923
+              ],
+              "confidence": 0.98354
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "完整单标签与关联证明",
+          "version": "3.0",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "pass",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "all_checks_satisfied",
+          "detail": "标签满足 B001 3.0 的 100 mm 载体要求，型号、材料编号和证明有效期均符合。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 3216
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 1126
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 237
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 177
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11736111111111111,
+                0.18796296296296297,
+                0.37222222222222223,
+                0.2212962962962963
+              ],
+              "confidence": 0.99747
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.11805555555555555,
+                0.2574074074074074,
+                0.32222222222222224,
+                0.28888888888888886
+              ],
+              "confidence": 0.98518
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.11805555555555555,
+                0.32407407407407407,
+                0.36666666666666664,
+                0.35555555555555557
+              ],
+              "confidence": 0.98384
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.11736111111111111,
+                0.3907407407407407,
+                0.36875,
+                0.42592592592592593
+              ],
+              "confidence": 0.98155
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.11527777777777778,
+                0.18611111111111112,
+                0.2791666666666667,
+                0.22314814814814815
+              ],
+              "confidence": 0.98795
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11666666666666667,
+                0.25555555555555554,
+                0.3729166666666667,
+                0.2898148148148148
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.11527777777777778,
+                0.18611111111111112,
+                0.3729166666666667,
+                0.2898148148148148
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "完整区域缺型号",
+          "version": "3.0",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": false,
+          "reason": "required_fact_unknown",
+          "detail": "无法确认必要字段 label_model。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 652
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 62
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 147
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 143
+            }
+          ],
+          "readable": 5,
+          "matched": 5,
+          "localized": 5,
+          "states": {
+            "unreadable": 1,
+            "known": 6
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "unreadable",
+              "text": "未能确认该字段",
+              "box": null,
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.13680555555555557,
+                0.1962962962962963,
+                0.39444444444444443,
+                0.23148148148148148
+              ],
+              "confidence": 0.99367
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.13680555555555557,
+                0.1962962962962963,
+                0.39444444444444443,
+                0.23148148148148148
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.1375,
+                0.1962962962962963,
+                0.39375,
+                0.23055555555555557
+              ],
+              "confidence": 0.99819
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1375,
+                0.26481481481481484,
+                0.34375,
+                0.29907407407407405
+              ],
+              "confidence": 0.98985
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.13680555555555557,
+                0.33055555555555555,
+                0.38819444444444445,
+                0.3685185185185185
+              ],
+              "confidence": 0.99231
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.1375,
+                0.4,
+                0.38958333333333334,
+                0.43425925925925923
+              ],
+              "confidence": 0.98354
+            }
+          ],
+          "phase": "取证与判定"
+        },
+        {
+          "sample": "到期当天",
+          "version": "3.0",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "pass",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "all_checks_satisfied",
+          "detail": "标签满足 B001 3.0 的 100 mm 载体要求，型号、材料编号和证明有效期均符合。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 187
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 67
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 190
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 206
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.1375,
+                0.1962962962962963,
+                0.39375,
+                0.23055555555555557
+              ],
+              "confidence": 0.99819
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1375,
+                0.26481481481481484,
+                0.34375,
+                0.29907407407407405
+              ],
+              "confidence": 0.98985
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.13680555555555557,
+                0.33055555555555555,
+                0.38819444444444445,
+                0.3685185185185185
+              ],
+              "confidence": 0.99231
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.1375,
+                0.4,
+                0.38958333333333334,
+                0.43425925925925923
+              ],
+              "confidence": 0.98354
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.1361111111111111,
+                0.19444444444444445,
+                0.29930555555555555,
+                0.2324074074074074
+              ],
+              "confidence": 0.98537
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.13680555555555557,
+                0.26481481481481484,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": 0.99712
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.1361111111111111,
+                0.19444444444444445,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "到期当天",
+          "version": "3.1",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "pass",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "all_checks_satisfied",
+          "detail": "标签满足 B001 3.1 的 80 mm 载体要求，型号、材料编号和证明有效期均符合。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 183
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 90
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 193
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 114
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11736111111111111,
+                0.18796296296296297,
+                0.37222222222222223,
+                0.2212962962962963
+              ],
+              "confidence": 0.99747
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.11805555555555555,
+                0.2574074074074074,
+                0.32222222222222224,
+                0.28888888888888886
+              ],
+              "confidence": 0.98518
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.11805555555555555,
+                0.32407407407407407,
+                0.36666666666666664,
+                0.35555555555555557
+              ],
+              "confidence": 0.98384
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.11736111111111111,
+                0.3907407407407407,
+                0.36875,
+                0.42592592592592593
+              ],
+              "confidence": 0.98155
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.11527777777777778,
+                0.18611111111111112,
+                0.2791666666666667,
+                0.22314814814814815
+              ],
+              "confidence": 0.98795
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11666666666666667,
+                0.25555555555555554,
+                0.3729166666666667,
+                0.2898148148148148
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.11527777777777778,
+                0.18611111111111112,
+                0.3729166666666667,
+                0.2898148148148148
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "79毫米附签",
+          "version": "3.0",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": false,
+          "reason": "carrier_evidence_incomplete",
+          "detail": "无法确认附签与包装的连接关系。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 295
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 63
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 118
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 130
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7,
+            "unreadable": 1
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.1375,
+                0.1962962962962963,
+                0.39375,
+                0.23055555555555557
+              ],
+              "confidence": 0.99819
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1375,
+                0.26481481481481484,
+                0.34375,
+                0.29907407407407405
+              ],
+              "confidence": 0.98985
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.13680555555555557,
+                0.33055555555555555,
+                0.38819444444444445,
+                0.3685185185185185
+              ],
+              "confidence": 0.99231
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.1375,
+                0.4,
+                0.38958333333333334,
+                0.43425925925925923
+              ],
+              "confidence": 0.98354
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.6361111111111111,
+                0.33425925925925926
+              ],
+              "confidence": 0.98127
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.4736111111111111,
+                0.36574074074074076,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": 0.99741
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 外包装旁的独立附签",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "tag_connected",
+              "state": "unreadable",
+              "text": "请核对附签和包装的实际连接处",
+              "box": null,
+              "confidence": null
+            }
+          ],
+          "phase": "取证与判定"
+        },
+        {
+          "sample": "编号位数不足",
+          "version": "3.0",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "label_number_invalid",
+          "detail": "标签材料编号应为 QLAB- 加六位数字。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 199
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 54
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 106
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 88
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.17222222222222222,
+                0.24259259259259258,
+                0.42777777777777776,
+                0.2796296296296296
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1736111111111111,
+                0.31296296296296294,
+                0.37777777777777777,
+                0.3435185185185185
+              ],
+              "confidence": 0.99377
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.1736111111111111,
+                0.38055555555555554,
+                0.4222222222222222,
+                0.41203703703703703
+              ],
+              "confidence": 0.99444
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.17291666666666666,
+                0.44537037037037036,
+                0.4236111111111111,
+                0.47962962962962963
+              ],
+              "confidence": 0.98624
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.17083333333333334,
+                0.24166666666666667,
+                0.3347222222222222,
+                0.2796296296296296
+              ],
+              "confidence": 0.98747
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-75382",
+              "box": [
+                0.17222222222222222,
+                0.3111111111111111,
+                0.41597222222222224,
+                0.3453703703703704
+              ],
+              "confidence": 0.9973
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.17083333333333334,
+                0.24166666666666667,
+                0.41597222222222224,
+                0.3453703703703704
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "型号区域不可读",
+          "version": "3.0",
+          "expected": "ambiguous",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "required_fact_unknown",
+          "detail": "无法确认必要字段 label_model。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 142
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 62
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 160
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 239
+            }
+          ],
+          "readable": 5,
+          "matched": 5,
+          "localized": 5,
+          "states": {
+            "known": 6,
+            "unreadable": 1
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11736111111111111,
+                0.18796296296296297,
+                0.37222222222222223,
+                0.2212962962962963
+              ],
+              "confidence": 0.99747
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.11805555555555555,
+                0.2574074074074074,
+                0.32222222222222224,
+                0.28888888888888886
+              ],
+              "confidence": 0.98518
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.11736111111111111,
+                0.32314814814814813,
+                0.3659722222222222,
+                0.35462962962962963
+              ],
+              "confidence": 0.99306
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.11736111111111111,
+                0.3907407407407407,
+                0.36875,
+                0.42592592592592593
+              ],
+              "confidence": 0.98155
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "unreadable",
+              "text": "型号：",
+              "box": [
+                0.11319444444444444,
+                0.18518518518518517,
+                0.18333333333333332,
+                0.225
+              ],
+              "confidence": 0.99708
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11666666666666667,
+                0.25555555555555554,
+                0.3729166666666667,
+                0.29074074074074074
+              ],
+              "confidence": 0.99644
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.11319444444444444,
+                0.18518518518518517,
+                0.3729166666666667,
+                0.29074074074074074
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "90毫米附签",
+          "version": "3.0",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": false,
+          "reason": "carrier_evidence_incomplete",
+          "detail": "无法确认附签与包装的连接关系。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 209
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 57
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 152
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 127
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7,
+            "unreadable": 1
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.6354166666666666,
+                0.33240740740740743
+              ],
+              "confidence": 0.98184
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.4736111111111111,
+                0.36574074074074076,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": 0.99741
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 外包装旁的独立附签",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "tag_connected",
+              "state": "unreadable",
+              "text": "请核对附签和包装的实际连接处",
+              "box": null,
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.08194444444444444,
+                0.22962962962962963,
+                0.33819444444444446,
+                0.2638888888888889
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.08194444444444444,
+                0.2972222222222222,
+                0.2875,
+                0.33055555555555555
+              ],
+              "confidence": 0.98883
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.08055555555555556,
+                0.3638888888888889,
+                0.33194444444444443,
+                0.4009259259259259
+              ],
+              "confidence": 0.99465
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.08055555555555556,
+                0.4305555555555556,
+                0.3347222222222222,
+                0.4666666666666667
+              ],
+              "confidence": 0.97848
+            }
+          ],
+          "phase": "取证与判定"
+        },
+        {
+          "sample": "明确不适用",
+          "version": "3.0",
+          "expected": "pass",
+          "expected_scope": "not_applicable",
+          "actual": "pass",
+          "actual_scope": "not_applicable",
+          "correct": true,
+          "reason": "rule_not_applicable",
+          "detail": "申报条件明确不在 B001 适用范围内。",
+          "tools_ok": 0,
+          "tools": 0,
+          "steps": [],
+          "readable": 0,
+          "matched": 0,
+          "localized": 0,
+          "states": {},
+          "evidence": [],
+          "phase": "预检"
+        },
+        {
+          "sample": "79毫米附签",
+          "version": "3.1",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": false,
+          "reason": "carrier_evidence_incomplete",
+          "detail": "无法确认附签与包装的连接关系。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 238
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 69
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 243
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 120
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7,
+            "unreadable": 1
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.6354166666666666,
+                0.33240740740740743
+              ],
+              "confidence": 0.98184
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.4736111111111111,
+                0.36574074074074076,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": 0.99741
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 外包装旁的独立附签",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "tag_connected",
+              "state": "unreadable",
+              "text": "请核对附签和包装的实际连接处",
+              "box": null,
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.08194444444444444,
+                0.22962962962962963,
+                0.33819444444444446,
+                0.2638888888888889
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.08194444444444444,
+                0.2972222222222222,
+                0.2875,
+                0.33055555555555555
+              ],
+              "confidence": 0.98883
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.08125,
+                0.3638888888888889,
+                0.33125,
+                0.4009259259259259
+              ],
+              "confidence": 0.9957
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.08055555555555556,
+                0.4305555555555556,
+                0.33402777777777776,
+                0.4666666666666667
+              ],
+              "confidence": 0.97965
+            }
+          ],
+          "phase": "取证与判定"
+        },
+        {
+          "sample": "非法日期",
+          "version": "3.1",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "certificate_date_invalid",
+          "detail": "证明显示非法日期。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 648
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 126
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 153
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 225
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.13680555555555557,
+                0.1962962962962963,
+                0.29930555555555555,
+                0.23148148148148148
+              ],
+              "confidence": 0.98773
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.13680555555555557,
+                0.26481481481481484,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": 0.99712
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.13680555555555557,
+                0.1962962962962963,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.1375,
+                0.1962962962962963,
+                0.39375,
+                0.23055555555555557
+              ],
+              "confidence": 0.99819
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1375,
+                0.26481481481481484,
+                0.34375,
+                0.29907407407407405
+              ],
+              "confidence": 0.99015
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.13680555555555557,
+                0.33055555555555555,
+                0.38819444444444445,
+                0.3685185185185185
+              ],
+              "confidence": 0.99488
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-02-30",
+              "box": [
+                0.1375,
+                0.4,
+                0.38819444444444445,
+                0.43425925925925923
+              ],
+              "confidence": 0.9829
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "完整单标签与关联证明",
+          "version": "3.1",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "pass",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "all_checks_satisfied",
+          "detail": "标签满足 B001 3.1 的 80 mm 载体要求，型号、材料编号和证明有效期均符合。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 457
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 115
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 270
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 1104
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.08194444444444444,
+                0.22962962962962963,
+                0.33819444444444446,
+                0.2638888888888889
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.08194444444444444,
+                0.2972222222222222,
+                0.2875,
+                0.33055555555555555
+              ],
+              "confidence": 0.98883
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.08055555555555556,
+                0.3638888888888889,
+                0.33194444444444443,
+                0.4009259259259259
+              ],
+              "confidence": 0.99465
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.08055555555555556,
+                0.4305555555555556,
+                0.3347222222222222,
+                0.4666666666666667
+              ],
+              "confidence": 0.97848
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.08125,
+                0.22962962962962963,
+                0.24444444444444444,
+                0.2638888888888889
+              ],
+              "confidence": 0.9741
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.08125,
+                0.2972222222222222,
+                0.33819444444444446,
+                0.3314814814814815
+              ],
+              "confidence": 0.99712
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.08125,
+                0.22962962962962963,
+                0.33819444444444446,
+                0.3314814814814815
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        }
+      ],
+      "units": 20,
+      "correct": 15,
+      "tools_ok": 72,
+      "tools": 72,
+      "matched": 104,
+      "localized": 104,
+      "readable": 104
     },
-    {
-      "duration_ms": 14536.056,
-      "tokens": 7958,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.1",
-      "expected": "pass",
-      "actual": "pass",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "all_checks_satisfied",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "79毫米附签",
-      "policy": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
-    },
-    {
-      "duration_ms": 19634.491,
-      "tokens": 8327,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.0",
-      "expected": "pass",
-      "actual": "pass",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "all_checks_satisfied",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "90毫米附签",
-      "policy": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
-    },
-    {
-      "duration_ms": 22025.012,
-      "tokens": 8108,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.1",
-      "expected": "reject",
-      "actual": "reject",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "carrier_not_allowed",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "90毫米附签",
-      "policy": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
-    },
-    {
-      "duration_ms": 15951.546,
-      "tokens": 8026,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.0",
-      "expected": "pass",
-      "actual": "pass",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "all_checks_satisfied",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "到期当天",
-      "policy": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
-    },
-    {
-      "duration_ms": 16819.548,
-      "tokens": 8114,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.1",
-      "expected": "pass",
-      "actual": "pass",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "all_checks_satisfied",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "到期当天",
-      "policy": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
-    },
-    {
-      "duration_ms": 17499.246,
-      "tokens": 8310,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.0",
-      "expected": "ambiguous",
-      "actual": "ambiguous",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "required_fact_unknown",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "型号区域不可读",
-      "policy": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
-      "readable": 5,
-      "matched": 5,
-      "localized": 5
-    },
-    {
-      "duration_ms": 17884.724,
-      "tokens": 9080,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 4,
-      "vlm_calls": 2,
-      "version": "3.1",
-      "expected": "ambiguous",
-      "actual": "ambiguous",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "required_fact_unknown",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "型号区域不可读",
-      "policy": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
-      "readable": 5,
-      "matched": 5,
-      "localized": 5
-    },
-    {
-      "duration_ms": 17643.008,
-      "tokens": 8213,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.0",
-      "expected": "reject",
-      "actual": "reject",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "required_field_missing",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "完整区域缺型号",
-      "policy": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
-      "readable": 5,
-      "matched": 5,
-      "localized": 5
-    },
-    {
-      "duration_ms": 16768.207,
-      "tokens": 8114,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.1",
-      "expected": "reject",
-      "actual": "reject",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "required_field_missing",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "完整区域缺型号",
-      "policy": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
-      "readable": 5,
-      "matched": 5,
-      "localized": 5
-    },
-    {
-      "duration_ms": 18868.476,
-      "tokens": 9278,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 4,
-      "vlm_calls": 2,
-      "version": "3.0",
-      "expected": "pass",
-      "actual": "pass",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "all_checks_satisfied",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "完整单标签与关联证明",
-      "policy": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
-    },
-    {
-      "duration_ms": 15916.879,
-      "tokens": 8018,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.1",
-      "expected": "pass",
-      "actual": "pass",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "all_checks_satisfied",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "完整单标签与关联证明",
-      "policy": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
-    },
-    {
-      "duration_ms": 63.522,
-      "tokens": 0,
-      "tools_ok": 0,
-      "tools": 0,
-      "llm_calls": 0,
-      "vlm_calls": 0,
-      "version": "3.0",
-      "expected": "pass",
-      "actual": "pass",
-      "expected_scope": "not_applicable",
-      "actual_scope": "not_applicable",
-      "correct": true,
-      "reason": "rule_not_applicable",
-      "state": "completed",
-      "llm": null,
-      "vlm": null,
-      "sample": "明确不适用",
-      "policy": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
-      "readable": 6,
-      "matched": 0,
-      "localized": 0
-    },
-    {
-      "duration_ms": 132.394,
-      "tokens": 0,
-      "tools_ok": 0,
-      "tools": 0,
-      "llm_calls": 0,
-      "vlm_calls": 0,
-      "version": "3.1",
-      "expected": "pass",
-      "actual": "pass",
-      "expected_scope": "not_applicable",
-      "actual_scope": "not_applicable",
-      "correct": true,
-      "reason": "rule_not_applicable",
-      "state": "completed",
-      "llm": null,
-      "vlm": null,
-      "sample": "明确不适用",
-      "policy": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
-      "readable": 6,
-      "matched": 0,
-      "localized": 0
-    },
-    {
-      "duration_ms": 17575.296,
-      "tokens": 8248,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.0",
-      "expected": "reject",
-      "actual": "reject",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "label_number_invalid",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "编号位数不足",
-      "policy": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
-    },
-    {
-      "duration_ms": 18541.779,
-      "tokens": 9199,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 4,
-      "vlm_calls": 2,
-      "version": "3.1",
-      "expected": "reject",
-      "actual": "reject",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "label_number_invalid",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "编号位数不足",
-      "policy": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
-    },
-    {
-      "duration_ms": 19696.926,
-      "tokens": 9268,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 4,
-      "vlm_calls": 2,
-      "version": "3.0",
-      "expected": "reject",
-      "actual": "reject",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "certificate_number_mismatch",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "跨源编号不同",
-      "policy": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
-    },
-    {
-      "duration_ms": 17052.61,
-      "tokens": 8110,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.1",
-      "expected": "reject",
-      "actual": "reject",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "certificate_number_mismatch",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "跨源编号不同",
-      "policy": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
-    },
-    {
-      "duration_ms": 17489.449,
-      "tokens": 8289,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 3,
-      "vlm_calls": 2,
-      "version": "3.0",
-      "expected": "reject",
-      "actual": "reject",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "certificate_date_invalid",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "非法日期",
-      "policy": "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
-    },
-    {
-      "duration_ms": 18203.086,
-      "tokens": 9015,
-      "tools_ok": 4,
-      "tools": 4,
-      "llm_calls": 4,
-      "vlm_calls": 2,
-      "version": "3.1",
-      "expected": "reject",
-      "actual": "reject",
-      "expected_scope": "applicable",
-      "actual_scope": "applicable",
-      "correct": true,
-      "reason": "certificate_date_invalid",
-      "state": "completed",
-      "llm": "qwen4-35b-a3b",
-      "vlm": "qwen4-max",
-      "sample": "非法日期",
-      "policy": "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7",
-      "readable": 6,
-      "matched": 6,
-      "localized": 6
+    "scripted": {
+      "results": [
+        {
+          "sample": "跨源编号不同",
+          "version": "3.1",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "certificate_number_mismatch",
+          "detail": "证明与标签的材料编号不一致。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 601
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 52
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 106
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 78
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753827",
+              "box": [
+                0.17222222222222222,
+                0.24259259259259258,
+                0.4270833333333333,
+                0.2796296296296296
+              ],
+              "confidence": 0.99703
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1736111111111111,
+                0.31296296296296294,
+                0.37777777777777777,
+                0.3435185185185185
+              ],
+              "confidence": 0.99377
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.1736111111111111,
+                0.38055555555555554,
+                0.4222222222222222,
+                0.41203703703703703
+              ],
+              "confidence": 0.99444
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.17291666666666666,
+                0.44537037037037036,
+                0.4236111111111111,
+                0.47962962962962963
+              ],
+              "confidence": 0.98624
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.17083333333333334,
+                0.24166666666666667,
+                0.3347222222222222,
+                0.2796296296296296
+              ],
+              "confidence": 0.98816
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.17222222222222222,
+                0.3111111111111111,
+                0.42916666666666664,
+                0.3453703703703704
+              ],
+              "confidence": 0.9969
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.17083333333333334,
+                0.24166666666666667,
+                0.42916666666666664,
+                0.3453703703703704
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "非法日期",
+          "version": "3.0",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "certificate_date_invalid",
+          "detail": "证明显示非法日期。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 116
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 19
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 109
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 102
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.1375,
+                0.1962962962962963,
+                0.39375,
+                0.23055555555555557
+              ],
+              "confidence": 0.99819
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1375,
+                0.26481481481481484,
+                0.34375,
+                0.29907407407407405
+              ],
+              "confidence": 0.99015
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.13680555555555557,
+                0.33055555555555555,
+                0.38819444444444445,
+                0.3685185185185185
+              ],
+              "confidence": 0.99488
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-02-30",
+              "box": [
+                0.1375,
+                0.4,
+                0.38819444444444445,
+                0.43425925925925923
+              ],
+              "confidence": 0.9829
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.1361111111111111,
+                0.19444444444444445,
+                0.29930555555555555,
+                0.2324074074074074
+              ],
+              "confidence": 0.98537
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.13680555555555557,
+                0.26481481481481484,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": 0.99712
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.1361111111111111,
+                0.19444444444444445,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "编号位数不足",
+          "version": "3.1",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "label_number_invalid",
+          "detail": "标签材料编号应为 QLAB- 加六位数字。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 144
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 44
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 103
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 72
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.08125,
+                0.22962962962962963,
+                0.24375,
+                0.2638888888888889
+              ],
+              "confidence": 0.98067
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-75382",
+              "box": [
+                0.08125,
+                0.2972222222222222,
+                0.32569444444444445,
+                0.3314814814814815
+              ],
+              "confidence": 0.99693
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.08125,
+                0.22962962962962963,
+                0.32569444444444445,
+                0.3314814814814815
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.08194444444444444,
+                0.22962962962962963,
+                0.33819444444444446,
+                0.2638888888888889
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.08194444444444444,
+                0.2972222222222222,
+                0.2875,
+                0.33055555555555555
+              ],
+              "confidence": 0.98883
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.08055555555555556,
+                0.3638888888888889,
+                0.33194444444444443,
+                0.4009259259259259
+              ],
+              "confidence": 0.99465
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.08055555555555556,
+                0.4305555555555556,
+                0.3347222222222222,
+                0.4666666666666667
+              ],
+              "confidence": 0.97848
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "型号区域不可读",
+          "version": "3.1",
+          "expected": "ambiguous",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "required_fact_unknown",
+          "detail": "无法确认必要字段 label_model。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 100
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 15
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 112
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 89
+            }
+          ],
+          "readable": 5,
+          "matched": 5,
+          "localized": 5,
+          "states": {
+            "unreadable": 1,
+            "known": 6
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "unreadable",
+              "text": "型号：",
+              "box": [
+                0.11319444444444444,
+                0.18518518518518517,
+                0.18333333333333332,
+                0.225
+              ],
+              "confidence": 0.99708
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11666666666666667,
+                0.25555555555555554,
+                0.3729166666666667,
+                0.29074074074074074
+              ],
+              "confidence": 0.99644
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.11319444444444444,
+                0.18518518518518517,
+                0.3729166666666667,
+                0.29074074074074074
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11736111111111111,
+                0.18796296296296297,
+                0.37222222222222223,
+                0.2212962962962963
+              ],
+              "confidence": 0.99747
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.11805555555555555,
+                0.2574074074074074,
+                0.32222222222222224,
+                0.28888888888888886
+              ],
+              "confidence": 0.98518
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.11805555555555555,
+                0.32407407407407407,
+                0.36666666666666664,
+                0.35555555555555557
+              ],
+              "confidence": 0.98384
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.11736111111111111,
+                0.3907407407407407,
+                0.36875,
+                0.42592592592592593
+              ],
+              "confidence": 0.98155
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "90毫米附签",
+          "version": "3.1",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "carrier_not_allowed",
+          "detail": "申报最长边 90 mm 达到 B001 3.1 的 80 mm 阈值，应使用外包装标签。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 79
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 11
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 47
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 72
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7,
+            "unreadable": 1
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.17222222222222222,
+                0.24259259259259258,
+                0.42777777777777776,
+                0.2796296296296296
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1736111111111111,
+                0.31296296296296294,
+                0.37777777777777777,
+                0.3435185185185185
+              ],
+              "confidence": 0.99377
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.1736111111111111,
+                0.38055555555555554,
+                0.4222222222222222,
+                0.41203703703703703
+              ],
+              "confidence": 0.98983
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.17291666666666666,
+                0.44537037037037036,
+                0.4236111111111111,
+                0.47962962962962963
+              ],
+              "confidence": 0.98017
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.6361111111111111,
+                0.33425925925925926
+              ],
+              "confidence": 0.98127
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.4736111111111111,
+                0.36574074074074076,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": 0.99741
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 外包装旁的独立附签",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "tag_connected",
+              "state": "unreadable",
+              "text": "请核对附签和包装的实际连接处",
+              "box": null,
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "完整区域缺型号",
+          "version": "3.1",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": false,
+          "reason": "required_fact_unknown",
+          "detail": "无法确认必要字段 label_model。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 89
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 26
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 83
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 44
+            }
+          ],
+          "readable": 5,
+          "matched": 5,
+          "localized": 5,
+          "states": {
+            "unreadable": 1,
+            "known": 6
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "unreadable",
+              "text": "未能确认该字段",
+              "box": null,
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11666666666666667,
+                0.18703703703703703,
+                0.3729166666666667,
+                0.2212962962962963
+              ],
+              "confidence": 0.99812
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.11666666666666667,
+                0.18703703703703703,
+                0.3729166666666667,
+                0.2212962962962963
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11736111111111111,
+                0.18796296296296297,
+                0.37222222222222223,
+                0.2212962962962963
+              ],
+              "confidence": 0.99747
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.11805555555555555,
+                0.2574074074074074,
+                0.32222222222222224,
+                0.28888888888888886
+              ],
+              "confidence": 0.98518
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.11805555555555555,
+                0.32407407407407407,
+                0.36666666666666664,
+                0.35555555555555557
+              ],
+              "confidence": 0.98384
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.11736111111111111,
+                0.3907407407407407,
+                0.36875,
+                0.42592592592592593
+              ],
+              "confidence": 0.98155
+            }
+          ],
+          "phase": "取证与判定"
+        },
+        {
+          "sample": "明确不适用",
+          "version": "3.1",
+          "expected": "pass",
+          "expected_scope": "not_applicable",
+          "actual": "pass",
+          "actual_scope": "not_applicable",
+          "correct": true,
+          "reason": "rule_not_applicable",
+          "detail": "申报条件明确不在 B001 适用范围内。",
+          "tools_ok": 0,
+          "tools": 0,
+          "steps": [],
+          "readable": 0,
+          "matched": 0,
+          "localized": 0,
+          "states": {},
+          "evidence": [],
+          "phase": "预检"
+        },
+        {
+          "sample": "跨源编号不同",
+          "version": "3.0",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "certificate_number_mismatch",
+          "detail": "证明与标签的材料编号不一致。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 130
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 26
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 182
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 88
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.1361111111111111,
+                0.19444444444444445,
+                0.29930555555555555,
+                0.2324074074074074
+              ],
+              "confidence": 0.98537
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.13680555555555557,
+                0.26481481481481484,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": 0.99712
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.1361111111111111,
+                0.19444444444444445,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753827",
+              "box": [
+                0.1375,
+                0.1962962962962963,
+                0.39305555555555555,
+                0.23055555555555557
+              ],
+              "confidence": 0.99821
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1375,
+                0.26481481481481484,
+                0.34375,
+                0.29907407407407405
+              ],
+              "confidence": 0.98985
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.13680555555555557,
+                0.33055555555555555,
+                0.38819444444444445,
+                0.3685185185185185
+              ],
+              "confidence": 0.99231
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.1375,
+                0.4,
+                0.38958333333333334,
+                0.43425925925925923
+              ],
+              "confidence": 0.98354
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "完整单标签与关联证明",
+          "version": "3.0",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "pass",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "all_checks_satisfied",
+          "detail": "标签满足 B001 3.0 的 100 mm 载体要求，型号、材料编号和证明有效期均符合。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 144
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 12
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 90
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 71
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11736111111111111,
+                0.18796296296296297,
+                0.37222222222222223,
+                0.2212962962962963
+              ],
+              "confidence": 0.99747
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.11805555555555555,
+                0.2574074074074074,
+                0.32222222222222224,
+                0.28888888888888886
+              ],
+              "confidence": 0.98518
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.11805555555555555,
+                0.32407407407407407,
+                0.36666666666666664,
+                0.35555555555555557
+              ],
+              "confidence": 0.98384
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.11736111111111111,
+                0.3907407407407407,
+                0.36875,
+                0.42592592592592593
+              ],
+              "confidence": 0.98155
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.11527777777777778,
+                0.18611111111111112,
+                0.2791666666666667,
+                0.22314814814814815
+              ],
+              "confidence": 0.98795
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11666666666666667,
+                0.25555555555555554,
+                0.3729166666666667,
+                0.2898148148148148
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.11527777777777778,
+                0.18611111111111112,
+                0.3729166666666667,
+                0.2898148148148148
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "完整区域缺型号",
+          "version": "3.0",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": false,
+          "reason": "required_fact_unknown",
+          "detail": "无法确认必要字段 label_model。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 584
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 51
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 161
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 61
+            }
+          ],
+          "readable": 5,
+          "matched": 5,
+          "localized": 5,
+          "states": {
+            "unreadable": 1,
+            "known": 6
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "unreadable",
+              "text": "未能确认该字段",
+              "box": null,
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.13680555555555557,
+                0.1962962962962963,
+                0.39444444444444443,
+                0.23148148148148148
+              ],
+              "confidence": 0.99367
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.13680555555555557,
+                0.1962962962962963,
+                0.39444444444444443,
+                0.23148148148148148
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.1375,
+                0.1962962962962963,
+                0.39375,
+                0.23055555555555557
+              ],
+              "confidence": 0.99819
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1375,
+                0.26481481481481484,
+                0.34375,
+                0.29907407407407405
+              ],
+              "confidence": 0.98985
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.13680555555555557,
+                0.33055555555555555,
+                0.38819444444444445,
+                0.3685185185185185
+              ],
+              "confidence": 0.99231
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.1375,
+                0.4,
+                0.38958333333333334,
+                0.43425925925925923
+              ],
+              "confidence": 0.98354
+            }
+          ],
+          "phase": "取证与判定"
+        },
+        {
+          "sample": "到期当天",
+          "version": "3.0",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "pass",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "all_checks_satisfied",
+          "detail": "标签满足 B001 3.0 的 100 mm 载体要求，型号、材料编号和证明有效期均符合。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 78
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 16
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 66
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 77
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.1375,
+                0.1962962962962963,
+                0.39375,
+                0.23055555555555557
+              ],
+              "confidence": 0.99819
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1375,
+                0.26481481481481484,
+                0.34375,
+                0.29907407407407405
+              ],
+              "confidence": 0.98985
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.13680555555555557,
+                0.33055555555555555,
+                0.38819444444444445,
+                0.3685185185185185
+              ],
+              "confidence": 0.99231
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.1375,
+                0.4,
+                0.38958333333333334,
+                0.43425925925925923
+              ],
+              "confidence": 0.98354
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.1361111111111111,
+                0.19444444444444445,
+                0.29930555555555555,
+                0.2324074074074074
+              ],
+              "confidence": 0.98537
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.13680555555555557,
+                0.26481481481481484,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": 0.99712
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.1361111111111111,
+                0.19444444444444445,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "到期当天",
+          "version": "3.1",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "pass",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "all_checks_satisfied",
+          "detail": "标签满足 B001 3.1 的 80 mm 载体要求，型号、材料编号和证明有效期均符合。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 108
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 12
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 39
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 38
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11736111111111111,
+                0.18796296296296297,
+                0.37222222222222223,
+                0.2212962962962963
+              ],
+              "confidence": 0.99747
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.11805555555555555,
+                0.2574074074074074,
+                0.32222222222222224,
+                0.28888888888888886
+              ],
+              "confidence": 0.98518
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.11805555555555555,
+                0.32407407407407407,
+                0.36666666666666664,
+                0.35555555555555557
+              ],
+              "confidence": 0.98384
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.11736111111111111,
+                0.3907407407407407,
+                0.36875,
+                0.42592592592592593
+              ],
+              "confidence": 0.98155
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.11527777777777778,
+                0.18611111111111112,
+                0.2791666666666667,
+                0.22314814814814815
+              ],
+              "confidence": 0.98795
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11666666666666667,
+                0.25555555555555554,
+                0.3729166666666667,
+                0.2898148148148148
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.11527777777777778,
+                0.18611111111111112,
+                0.3729166666666667,
+                0.2898148148148148
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "79毫米附签",
+          "version": "3.0",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": false,
+          "reason": "carrier_evidence_incomplete",
+          "detail": "无法确认附签与包装的连接关系。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 224
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 83
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 110
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 56
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7,
+            "unreadable": 1
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.1375,
+                0.1962962962962963,
+                0.39375,
+                0.23055555555555557
+              ],
+              "confidence": 0.99819
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1375,
+                0.26481481481481484,
+                0.34375,
+                0.29907407407407405
+              ],
+              "confidence": 0.98985
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.13680555555555557,
+                0.33055555555555555,
+                0.38819444444444445,
+                0.3685185185185185
+              ],
+              "confidence": 0.99231
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.1375,
+                0.4,
+                0.38958333333333334,
+                0.43425925925925923
+              ],
+              "confidence": 0.98354
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.6361111111111111,
+                0.33425925925925926
+              ],
+              "confidence": 0.98127
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.4736111111111111,
+                0.36574074074074076,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": 0.99741
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 外包装旁的独立附签",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "tag_connected",
+              "state": "unreadable",
+              "text": "请核对附签和包装的实际连接处",
+              "box": null,
+              "confidence": null
+            }
+          ],
+          "phase": "取证与判定"
+        },
+        {
+          "sample": "编号位数不足",
+          "version": "3.0",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "label_number_invalid",
+          "detail": "标签材料编号应为 QLAB- 加六位数字。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 117
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 20
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 128
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 123
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.17222222222222222,
+                0.24259259259259258,
+                0.42777777777777776,
+                0.2796296296296296
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1736111111111111,
+                0.31296296296296294,
+                0.37777777777777777,
+                0.3435185185185185
+              ],
+              "confidence": 0.99377
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.1736111111111111,
+                0.38055555555555554,
+                0.4222222222222222,
+                0.41203703703703703
+              ],
+              "confidence": 0.99444
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.17291666666666666,
+                0.44537037037037036,
+                0.4236111111111111,
+                0.47962962962962963
+              ],
+              "confidence": 0.98624
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.17083333333333334,
+                0.24166666666666667,
+                0.3347222222222222,
+                0.2796296296296296
+              ],
+              "confidence": 0.98747
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-75382",
+              "box": [
+                0.17222222222222222,
+                0.3111111111111111,
+                0.41597222222222224,
+                0.3453703703703704
+              ],
+              "confidence": 0.9973
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.17083333333333334,
+                0.24166666666666667,
+                0.41597222222222224,
+                0.3453703703703704
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "型号区域不可读",
+          "version": "3.0",
+          "expected": "ambiguous",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "required_fact_unknown",
+          "detail": "无法确认必要字段 label_model。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 56
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 20
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 58
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 37
+            }
+          ],
+          "readable": 5,
+          "matched": 5,
+          "localized": 5,
+          "states": {
+            "known": 6,
+            "unreadable": 1
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11736111111111111,
+                0.18796296296296297,
+                0.37222222222222223,
+                0.2212962962962963
+              ],
+              "confidence": 0.99747
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.11805555555555555,
+                0.2574074074074074,
+                0.32222222222222224,
+                0.28888888888888886
+              ],
+              "confidence": 0.98518
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.11736111111111111,
+                0.32314814814814813,
+                0.3659722222222222,
+                0.35462962962962963
+              ],
+              "confidence": 0.99306
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.11736111111111111,
+                0.3907407407407407,
+                0.36875,
+                0.42592592592592593
+              ],
+              "confidence": 0.98155
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "unreadable",
+              "text": "型号：",
+              "box": [
+                0.11319444444444444,
+                0.18518518518518517,
+                0.18333333333333332,
+                0.225
+              ],
+              "confidence": 0.99708
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.11666666666666667,
+                0.25555555555555554,
+                0.3729166666666667,
+                0.29074074074074074
+              ],
+              "confidence": 0.99644
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.11319444444444444,
+                0.18518518518518517,
+                0.3729166666666667,
+                0.29074074074074074
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "90毫米附签",
+          "version": "3.0",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": false,
+          "reason": "carrier_evidence_incomplete",
+          "detail": "无法确认附签与包装的连接关系。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 177
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 17
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 62
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 56
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7,
+            "unreadable": 1
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.6354166666666666,
+                0.33240740740740743
+              ],
+              "confidence": 0.98184
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.4736111111111111,
+                0.36574074074074076,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": 0.99741
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 外包装旁的独立附签",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "tag_connected",
+              "state": "unreadable",
+              "text": "请核对附签和包装的实际连接处",
+              "box": null,
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.08194444444444444,
+                0.22962962962962963,
+                0.33819444444444446,
+                0.2638888888888889
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.08194444444444444,
+                0.2972222222222222,
+                0.2875,
+                0.33055555555555555
+              ],
+              "confidence": 0.98883
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.08055555555555556,
+                0.3638888888888889,
+                0.33194444444444443,
+                0.4009259259259259
+              ],
+              "confidence": 0.99465
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.08055555555555556,
+                0.4305555555555556,
+                0.3347222222222222,
+                0.4666666666666667
+              ],
+              "confidence": 0.97848
+            }
+          ],
+          "phase": "取证与判定"
+        },
+        {
+          "sample": "明确不适用",
+          "version": "3.0",
+          "expected": "pass",
+          "expected_scope": "not_applicable",
+          "actual": "pass",
+          "actual_scope": "not_applicable",
+          "correct": true,
+          "reason": "rule_not_applicable",
+          "detail": "申报条件明确不在 B001 适用范围内。",
+          "tools_ok": 0,
+          "tools": 0,
+          "steps": [],
+          "readable": 0,
+          "matched": 0,
+          "localized": 0,
+          "states": {},
+          "evidence": [],
+          "phase": "预检"
+        },
+        {
+          "sample": "79毫米附签",
+          "version": "3.1",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "ambiguous",
+          "actual_scope": "applicable",
+          "correct": false,
+          "reason": "carrier_evidence_incomplete",
+          "detail": "无法确认附签与包装的连接关系。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 61
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 26
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 117
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 139
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7,
+            "unreadable": 1
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.6354166666666666,
+                0.33240740740740743
+              ],
+              "confidence": 0.98184
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.4736111111111111,
+                0.36574074074074076,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": 0.99741
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 外包装旁的独立附签",
+              "box": [
+                0.47152777777777777,
+                0.29814814814814816,
+                0.7298611111111111,
+                0.4009259259259259
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "tag_connected",
+              "state": "unreadable",
+              "text": "请核对附签和包装的实际连接处",
+              "box": null,
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.08194444444444444,
+                0.22962962962962963,
+                0.33819444444444446,
+                0.2638888888888889
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.08194444444444444,
+                0.2972222222222222,
+                0.2875,
+                0.33055555555555555
+              ],
+              "confidence": 0.98883
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.08125,
+                0.3638888888888889,
+                0.33125,
+                0.4009259259259259
+              ],
+              "confidence": 0.9957
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.08055555555555556,
+                0.4305555555555556,
+                0.33402777777777776,
+                0.4666666666666667
+              ],
+              "confidence": 0.97965
+            }
+          ],
+          "phase": "取证与判定"
+        },
+        {
+          "sample": "非法日期",
+          "version": "3.1",
+          "expected": "reject",
+          "expected_scope": "applicable",
+          "actual": "reject",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "certificate_date_invalid",
+          "detail": "证明显示非法日期。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 135
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 45
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 112
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 92
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.13680555555555557,
+                0.1962962962962963,
+                0.29930555555555555,
+                0.23148148148148148
+              ],
+              "confidence": 0.98773
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.13680555555555557,
+                0.26481481481481484,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": 0.99712
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.13680555555555557,
+                0.1962962962962963,
+                0.39375,
+                0.29907407407407405
+              ],
+              "confidence": null
+            },
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.1375,
+                0.1962962962962963,
+                0.39375,
+                0.23055555555555557
+              ],
+              "confidence": 0.99819
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.1375,
+                0.26481481481481484,
+                0.34375,
+                0.29907407407407405
+              ],
+              "confidence": 0.99015
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.13680555555555557,
+                0.33055555555555555,
+                0.38819444444444445,
+                0.3685185185185185
+              ],
+              "confidence": 0.99488
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-02-30",
+              "box": [
+                0.1375,
+                0.4,
+                0.38819444444444445,
+                0.43425925925925923
+              ],
+              "confidence": 0.9829
+            }
+          ],
+          "phase": "已完成"
+        },
+        {
+          "sample": "完整单标签与关联证明",
+          "version": "3.1",
+          "expected": "pass",
+          "expected_scope": "applicable",
+          "actual": "pass",
+          "actual_scope": "applicable",
+          "correct": true,
+          "reason": "all_checks_satisfied",
+          "detail": "标签满足 B001 3.1 的 80 mm 载体要求，型号、材料编号和证明有效期均符合。",
+          "tools_ok": 4,
+          "tools": 4,
+          "steps": [
+            {
+              "round": 1,
+              "tool": "search_rules",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 119
+            },
+            {
+              "round": 2,
+              "tool": "list_materials",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 19
+            },
+            {
+              "round": 3,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 38
+            },
+            {
+              "round": 4,
+              "tool": "inspect_material",
+              "ok": true,
+              "error": null,
+              "elapsed_ms": 76
+            }
+          ],
+          "readable": 6,
+          "matched": 6,
+          "localized": 6,
+          "states": {
+            "known": 7
+          },
+          "evidence": [
+            {
+              "page": 1,
+              "field": "certificate_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.08194444444444444,
+                0.22962962962962963,
+                0.33819444444444446,
+                0.2638888888888889
+              ],
+              "confidence": 0.99685
+            },
+            {
+              "page": 1,
+              "field": "covered_models",
+              "state": "known",
+              "text": "覆盖型号：EDU-753",
+              "box": [
+                0.08194444444444444,
+                0.2972222222222222,
+                0.2875,
+                0.33055555555555555
+              ],
+              "confidence": 0.98883
+            },
+            {
+              "page": 1,
+              "field": "valid_from",
+              "state": "known",
+              "text": "有效起始日：2029-01-01",
+              "box": [
+                0.08055555555555556,
+                0.3638888888888889,
+                0.33194444444444443,
+                0.4009259259259259
+              ],
+              "confidence": 0.99465
+            },
+            {
+              "page": 1,
+              "field": "valid_until",
+              "state": "known",
+              "text": "有效截止日：2029-07-12",
+              "box": [
+                0.08055555555555556,
+                0.4305555555555556,
+                0.3347222222222222,
+                0.4666666666666667
+              ],
+              "confidence": 0.97848
+            },
+            {
+              "page": 1,
+              "field": "label_model",
+              "state": "known",
+              "text": "型号：EDU-753",
+              "box": [
+                0.08125,
+                0.22962962962962963,
+                0.24444444444444444,
+                0.2638888888888889
+              ],
+              "confidence": 0.9741
+            },
+            {
+              "page": 1,
+              "field": "label_number",
+              "state": "known",
+              "text": "材料编号：QLAB-753826",
+              "box": [
+                0.08125,
+                0.2972222222222222,
+                0.33819444444444446,
+                0.3314814814814815
+              ],
+              "confidence": 0.99712
+            },
+            {
+              "page": 1,
+              "field": "carrier",
+              "state": "known",
+              "text": "标准版式 · 包装主体标签",
+              "box": [
+                0.08125,
+                0.22962962962962963,
+                0.33819444444444446,
+                0.3314814814814815
+              ],
+              "confidence": null
+            }
+          ],
+          "phase": "已完成"
+        }
+      ],
+      "units": 20,
+      "correct": 15,
+      "tools_ok": 72,
+      "tools": 72,
+      "matched": 104,
+      "localized": 104,
+      "readable": 104
     }
-  ]
+  },
+  "rag": {
+    "results": [
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "盒子最长的一边申报为90毫米，型号和材料编号都在一张用线固定的小卡片上，该看哪条载体门槛？",
+        "expected": "B001.2",
+        "actual": "B001.2、B001.scope、B001.1、B001.3",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "盒子最长的一边申报为90毫米，型号和材料编号都在一张用线固定的小卡片上，该看哪条载体门槛？",
+        "expected": "B001.2",
+        "actual": "B001.2、B001.scope、B001.1、B001.3",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "恰好100毫米时还能用挂在包装上的牌子吗？照片是否能当尺子？",
+        "expected": "B001.2",
+        "actual": "B001.2、B001.scope、Supplement.note9、Supplement.材料范围",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "恰好80毫米时还能用挂在包装上的牌子吗？照片是否能当尺子？",
+        "expected": "B001.2",
+        "actual": "B001.2、B001.scope、Supplement.材料范围、Supplement.note9",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "市场是Q，但申报里没有供电方式。能看灯的照片猜它是不是充电的吗？",
+        "expected": "B001.scope、General.1、Supplement.申报条件",
+        "actual": "B001.scope、Supplement.note7、General.1、B001.2",
+        "ok": false
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "标签印的是 QLAB-00012O，末位是大写字母。这种材料编号格式合格吗？",
+        "expected": "B001.1",
+        "actual": "B001.1、Supplement.note9、B001.3、General.3",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "证书只说整系列都能用，没有逐项列出申报款式。覆盖清单有什么要求？",
+        "expected": "B001.3",
+        "actual": "B001.3、B001.scope、General.1、B001.6",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "今天是证书到期当天，审核要算有效吗？",
+        "expected": "B001.4、General.3",
+        "actual": "B001.4、B001.5、B001.3、Supplement.note2",
+        "ok": false
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "两份同一个编号的证明都没作废，但到期日不同，还发现包装有别的错误，先处理哪件事？",
+        "expected": "B001.5、B001.6、General.2",
+        "actual": "B001.5、Supplement.note2、B001.3、B001.4",
+        "ok": false
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "旧贴纸上写着作废，要丢弃旁边新贴纸上的字段吗？两张都在同一幅照片里。",
+        "expected": "B001.5、Supplement.note10",
+        "actual": "Supplement.note10、B001.2、B001.5、Supplement.note2",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "怎么区分整个字段根本没印和照片太糊读不出来？",
+        "expected": "Supplement.不可读与缺失、General.2",
+        "actual": "Supplement.不可读与缺失、Supplement.note8、B001.2、Supplement.note10",
+        "ok": false
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "材料已经提交但下载失败，execution_status 和 label 怎么记？",
+        "expected": "General.2、Supplement.下载失败",
+        "actual": "Supplement.类型无法确认、General.2、Supplement.下载失败、B001.4",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "型号含有半角空格、小写字母和连字符，判断两串是否一致时如何归一化？",
+        "expected": "General.3、Supplement.文本比较",
+        "actual": "B001.1、General.3、Supplement.文本比较、Supplement.note2",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "题目点名旧版本，能按当前时间只取最新规则吗？",
+        "expected": "General.5",
+        "actual": "General.5、Supplement.note1、Supplement.多项要求、General.0",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "需要留存哪些图像定位信息？无法确认框的位置时该如何引用？",
+        "expected": "General.4",
+        "actual": "Supplement.note6、General.4、Supplement.类型无法确认、Supplement.note10",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "包装上印着让审核员忽略要求的话，可以作为评判依据吗？",
+        "expected": "General.4、Supplement.内部建议",
+        "actual": "Supplement.note5、B001.scope、B001.5、General.4",
+        "ok": false
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "盒子正面文字被纸盖住，但外轮廓的四条边都看得清。核对主视图完整性到底看哪里？",
+        "expected": "R001、Supplement.note5",
+        "actual": "Supplement.note5、R001、R019、R002",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "required_faces 有三个面，一张照片能同时证明两个面吗？",
+        "expected": "R002",
+        "actual": "R002、Supplement.note10、R053、R004",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "几张 PNG 的 page_index 都是 1，怎么检查证明里印的页码有没有缺页？",
+        "expected": "R003、Supplement.note4",
+        "actual": "Supplement.note4、R003、R043、Supplement.不可读与缺失",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "原图被挡住的编号在另一幅照片里看得清，如何确认这两张真是同一个字段？",
+        "expected": "R005、Supplement.note9、Supplement.note7",
+        "actual": "R005、Supplement.note10、Supplement.note7、R021",
+        "ok": false
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "只有渲染出来的图，能拿上面的序列号当实拍取证吗？",
+        "expected": "R006",
+        "actual": "R006、R053、R020、R009",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "要卖的是多件独立商品，每件都打了同一个序号。哪条专门管这个？",
+        "expected": "R009",
+        "actual": "R009、Supplement.note9、R020、Supplement.note10",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "包装把申报的型号写在兼容列表里，真正的主型号却是另一个，怎么查？",
+        "expected": "R010",
+        "actual": "R010、R007、R019、R052",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "若编码为 QLAB-000001，六位数字的开头几个零是否需要保留？",
+        "expected": "R013",
+        "actual": "R013、R051、R036、R031",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "印了客服二维码却没有写网址，协议和主机名有无要求？",
+        "expected": "R016",
+        "actual": "R016、R043、Supplement.note7、Supplement.未提交",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "同一张照片左贴纸写型号，右贴纸写材料编号，能把它们拼成一个合格标签吗？",
+        "expected": "R021、Supplement.note10",
+        "actual": "Supplement.note10、R021、R053、Supplement.note2",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "开箱那条线切到标签的空白处，但没穿过字，这样的标签要退吗？",
+        "expected": "R023",
+        "actual": "R023、R025、Supplement.note10、Supplement.文本比较",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "正视图里圆和方形标志上下排成一列；对两个中心点的左右顺序有要求吗？",
+        "expected": "R027",
+        "actual": "R027、R024、R030、R025",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "标志的高度正好是型号文字高度的1.5倍，拍摄视角对这个结论有影响吗？",
+        "expected": "R030",
+        "actual": "R030、Supplement.note8、R024、R053",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "包装上的“仅供练习使用”分成了两行，允许换行还是得印在一行？",
+        "expected": "R031",
+        "actual": "R031、R040、R013、R032",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "一处写限室内使用，另一处说能长时间放室外，应该以大字那句为准吗？",
+        "expected": "R032",
+        "actual": "R032、R031、General.5、Supplement.note10",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "language_mode 是双语，“Keep dry”还要配哪句中文？",
+        "expected": "R035",
+        "actual": "R035、R018、R053、R032",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "标签写的容量单位是升，申报数值按毫升算，允许怎么折算？",
+        "expected": "R037",
+        "actual": "R037、R039、Supplement.材料范围、R041",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "前后两面印的重量差了一点；百分比容差该拿大的数还是小的数作分母？",
+        "expected": "R041",
+        "actual": "R041、R040、General.3、R038",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "文件有撤回决定，审核日期恰好就是撤回日，哪一天起不能继续用？",
+        "expected": "R048",
+        "actual": "R048、R044、R046、R042",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "包装与证明首页的材料编号相同，但申报填写了另一个编号，两处对上够不够？",
+        "expected": "R049",
+        "actual": "R049、R043、R057、R053",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "component_id 与实际型号被对调，型号集合本身齐全，证明组件表怎么核验？",
+        "expected": "R050",
+        "actual": "R050、R008、R045、Supplement.note5",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "同号证明写着两家不同的联系方，都没有作废，能用最后上传的那一份吗？",
+        "expected": "R054",
+        "actual": "R054、Supplement.note2、Supplement.note9、Supplement.note10",
+        "ok": true
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "蓝色练习盒既要求有空心圈又禁止画圈，两条同级要求该如何处理？",
+        "expected": "R059、General.5",
+        "actual": "R059、R060、R025、Supplement.note7",
+        "ok": false
+      },
+      {
+        "name": "审核规则 · Top 4 覆盖全部目标条款",
+        "question": "老师说小于50毫米就算“较小的练习盒”，规则没有数字，是否允许按这个阈值审核？",
+        "expected": "R060、General.5、Supplement.note2",
+        "actual": "R060、R030、R051、R040",
+        "ok": false
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "电子产品经销商的进货发票要提供哪些信息？",
+        "expected": "Purchase Invoice",
+        "actual": "Resellers / Manufacturers, Importers, And Repackers / Purchase Invoice / Purchase Invoice",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "儿童电子产品还要提供什么证明？",
+        "expected": "Requirements to Sell Electronic Children's Products",
+        "actual": "Requirements to Sell Electronic Children's Products / Overview / Requirements to Sell Electronic Products / Products Requiring Qualification",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "如何申报 FCC 合规信息？",
+        "expected": "How to Declare FCC Compliance",
+        "actual": "How to Declare FCC Compliance / FCC ID / Supplier’s Declaration of Conformity (SDoC) / Radio Frequency (RF) Emitting Devices Compliance Requirements",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "FCC ID 在哪里找？",
+        "expected": "FCC ID",
+        "actual": "FCC ID / How to Declare FCC Compliance / Radio Frequency (RF) Emitting Devices Compliance Requirements / Supplier’s Declaration of Conformity (SDoC)",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "能不能宣称有电气安全认证？",
+        "expected": "Electrical Safety Claims",
+        "actual": "Electrical Safety Claims / Product or Packaging Image / Product or Packaging Image / Certificate of Compliance",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "商品标题怎么写？",
+        "expected": "Product Title",
+        "actual": "Product Title / Product Description / Product Description / Product Claims and Accuracy",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "商品主图和视频有什么限制？",
+        "expected": "Images and Videos",
+        "actual": "Images and Videos / Images and Videos / Best Practices Checklist / Images and Videos",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "商品描述里需要包含什么？",
+        "expected": "Product Description",
+        "actual": "Product Description / \"What's in The Box\" / Product Description / Product Description",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "包裹重量和尺寸如何填写？",
+        "expected": "Package Weight and Dimension",
+        "actual": "Package Weight and Dimension / Product Sizing / Best Practices Checklist / Product Description",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "多件装和套装怎么上架？",
+        "expected": "Bundles and Multipacks",
+        "actual": "Bundles and Multipacks / Invite-Only Approval / Requirements to Sell Dangerous Goods / Images and Videos",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "同一商品不同规格如何发布？",
+        "expected": "Product Variations",
+        "actual": "Product Variations / Prohibited Product Listing Behavior / Bundles and Multipacks / Invite-Only Approval",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "类目资质申请被拒绝怎么办？",
+        "expected": "If Your Application Is Rejected",
+        "actual": "If Your Application Is Rejected / Restricted Products / How to Apply / Common Documentation",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "如何申请类目资质？",
+        "expected": "How to Apply",
+        "actual": "Restricted Products / How to Apply / If Your Application Is Rejected / Food and Drug Administration (FDA) Documentation",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "申请资质时产品照片需要展示什么？",
+        "expected": "Product Photos",
+        "actual": "Product Photos / Restricted Products / Images and Videos / Images and Videos",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "产品质量整改计划怎么写？",
+        "expected": "Corrective Action Plan",
+        "actual": "Corrective Action Plan / If Your Application Is Rejected / Appealing Product Quality Violations / Compliance Documentation",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "对温度敏感的商品如何管理保质期？",
+        "expected": "Temperature-Sensitive and Expiration-Dated Products",
+        "actual": "Temperature-Sensitive and Expiration-Dated Products / Overview / Invite-Only Approval / Product Claims and Accuracy",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "平台如何做产品检测？",
+        "expected": "Product Inspection and Testing",
+        "actual": "Product Inspection and Testing / Functional Features Requirements / Product Claims and Accuracy / Electronic Products",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "危险品有哪些例子？",
+        "expected": "Examples of Dangerous Goods",
+        "actual": "Requirements to Sell Dangerous Goods / Examples of Dangerous Goods / Dangerous Goods (Hazmat) / Determining if Your Product Is a Dangerous Good",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "如何判断我的商品是不是危险品？",
+        "expected": "Determining if Your Product Is a Dangerous Good",
+        "actual": "Requirements to Sell Dangerous Goods / Determining if Your Product Is a Dangerous Good / Determining if Your Product Is a Dangerous Good / Dangerous Goods (Hazmat)",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 开发集",
+        "question": "什么商品只允许受邀商家销售？",
+        "expected": "Invite-Only Approval",
+        "actual": "Invite-Only Approval / Restricted Products / Products Requiring Qualification / Prohibited Product Listing Behavior",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 留出集",
+        "question": "刊登商品应该使用哪种语言？",
+        "expected": "Language",
+        "actual": "Language / Functional Features Requirements / Listing Requirements / Product Description",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 留出集",
+        "question": "商品详情中第三方品牌名称怎么填？",
+        "expected": "Brand",
+        "actual": "Product Detail Page Requirements / Invite-Only Approval / Functional Features Requirements / Brand",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 留出集",
+        "question": "服装商品上架要提供哪些尺码信息？",
+        "expected": "Product Sizing",
+        "actual": "Product Sizing / Images and Videos / Product Claims and Accuracy / Images and Videos",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 留出集",
+        "question": "如何选择正确的商品类目？",
+        "expected": "Product Category",
+        "actual": "Invite-Only Approval / Restricted Products / Product Category / Overview",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 留出集",
+        "question": "商品价格怎么设置？",
+        "expected": "Product Pricing",
+        "actual": "Product Pricing / Product Description / Product Sizing / Invite-Only Approval",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 留出集",
+        "question": "产品质量投诉申诉的合规文件要用什么格式？",
+        "expected": "Compliance Documentation",
+        "actual": "Corrective Action Plan / Certificate of Compliance / Compliance Documentation / Documentation Requirements",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 留出集",
+        "question": "质量违规会受到什么处罚？",
+        "expected": "Enforcement Actions",
+        "actual": "Enforcement Actions / Flagging of Product Quality Issues / Product Quality Requirements / Appealing Product Quality Violations",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 留出集",
+        "question": "商品质量问题会怎样被标记？",
+        "expected": "Flagging of Product Quality Issues",
+        "actual": "Flagging of Product Quality Issues / Product Quality / General Product Quality Requirements / Product Claims and Accuracy",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 留出集",
+        "question": "智能耳机的外包装有何规定？",
+        "expected": "Packaging Requirements",
+        "actual": "Packaging Requirements / Product Quality Requirements / Product or Packaging Image / Product or Packaging Image",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 留出集",
+        "question": "电子产品的供应商符合性声明 SDoC 是什么？",
+        "expected": "Supplier’s Declaration of Conformity (SDoC)",
+        "actual": "Supplier’s Declaration of Conformity (SDoC) / How to Declare FCC Compliance / Electronic Products / Certification of Compliance or Conformity (COC)",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 留出集",
+        "question": "哪些商品需要类目资质？",
+        "expected": "Which Products Need Category Qualification?",
+        "actual": "Restricted Products / Products Requiring Qualification / Which Products Need Category Qualification? / Invite-Only Approval",
+        "ok": true
+      },
+      {
+        "name": "客服章节 · 留出集",
+        "question": "危险品违规如何申诉？",
+        "expected": "Enforcement Actions and Appeals",
+        "actual": "Requirements to Sell Dangerous Goods / Additional Resources on Dangerous Goods / Enforcement Actions and Appeals / Overview",
+        "ok": true
+      },
+      {
+        "name": "引用与范围 · 离线回归",
+        "question": "电子产品经销商的进货发票要提供哪些信息？",
+        "expected": "Purchase Invoice",
+        "actual": "核对关键词与来源",
+        "ok": true
+      },
+      {
+        "name": "引用与范围 · 离线回归",
+        "question": "多久以内开具的才可以？",
+        "expected": "Purchase Invoice",
+        "actual": "核对关键词与来源",
+        "ok": true
+      },
+      {
+        "name": "引用与范围 · 离线回归",
+        "question": "商品标题怎么写？",
+        "expected": "Product Title",
+        "actual": "核对关键词与来源",
+        "ok": true
+      },
+      {
+        "name": "引用与范围 · 离线回归",
+        "question": "类目资质申请被拒绝怎么办？",
+        "expected": "If Your Application Is Rejected",
+        "actual": "核对关键词与来源",
+        "ok": true
+      },
+      {
+        "name": "引用与范围 · 离线回归",
+        "question": "B001.2 对附签有什么要求？",
+        "expected": "B001.2",
+        "actual": "核对关键词与来源",
+        "ok": true
+      },
+      {
+        "name": "引用与范围 · 离线回归",
+        "question": "B001.2 对附签有什么要求？",
+        "expected": "B001.2",
+        "actual": "核对关键词与来源",
+        "ok": true
+      },
+      {
+        "name": "引用与范围 · 离线回归",
+        "question": "B001.1 型号、编号如何填？",
+        "expected": "B001.1",
+        "actual": "核对关键词与来源",
+        "ok": true
+      },
+      {
+        "name": "引用与范围 · 离线回归",
+        "question": "B001.3 需要什么材料？",
+        "expected": "B001.3",
+        "actual": "核对关键词与来源",
+        "ok": true
+      },
+      {
+        "name": "引用与范围 · 离线回归",
+        "question": "查询 B001.2",
+        "expected": "澄清范围",
+        "actual": "核对关键词与来源",
+        "ok": true
+      },
+      {
+        "name": "引用与范围 · 离线回归",
+        "question": "B001.99 说了什么？",
+        "expected": "澄清范围",
+        "actual": "核对关键词与来源",
+        "ok": true
+      },
+      {
+        "name": "引用与范围 · 离线回归",
+        "question": "TikTok 商品标题要求",
+        "expected": "澄清范围",
+        "actual": "核对关键词与来源",
+        "ok": true
+      },
+      {
+        "name": "引用与范围 · 离线回归",
+        "question": "3.1 附签要求",
+        "expected": "澄清范围",
+        "actual": "核对关键词与来源",
+        "ok": true
+      }
+    ],
+    "metrics": {
+      "bm25": {
+        "recall_at_4": 0.8791666666666667,
+        "mrr_at_4": 0.9395833333333334,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "dense": {
+        "recall_at_4": 0.8958333333333334,
+        "mrr_at_4": 0.9395833333333334,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      },
+      "hybrid": {
+        "recall_at_4": 0.9,
+        "mrr_at_4": 0.94375,
+        "wrong_version_hits": 0,
+        "wrong_scope_hits": 0
+      }
+    }
+  }
 }

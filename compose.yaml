@@ -1,5 +1,13 @@
 name: b001-audit-agent
 services:
+  ocr:
+    build: ./services/ocr
+    ports: ["127.0.0.1:58080:8080"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8080/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
   postgres:
     image: postgres:16.13-alpine
     environment:

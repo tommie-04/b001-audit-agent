@@ -58,6 +58,10 @@ export function runLabel(run) {
 }
 
 const issues = {
+  invalid_tool_arguments:'模型返回的工具参数无效', provider_timeout:'本地模型响应超时',
+  provider_unavailable:'本地 Ollama 服务暂不可用', provider_rejected:'本地模型拒绝请求',
+  model_truncated:'模型响应超出长度限制', vision_provider_failed:'PaddleOCR 服务暂不可用',
+  tool_budget_exceeded:'已达到工具调用次数上限',
   vision_invalid_fields:'识别结果不完整，未能核对材料信息',
   vision_invalid_json:'识别结果格式异常', vision_timeout:'图片识别超时',
   collection_incomplete:'部分材料还没有完成检查', tool_timeout:'检查材料超时',

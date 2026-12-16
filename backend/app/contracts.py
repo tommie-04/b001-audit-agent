@@ -65,6 +65,7 @@ class Fact(Contract):
     state: Literal["known", "missing", "unreadable"]
     evidence_ids: tuple[NonEmpty, ...] = ()
 
+    confidence: Coordinate | None = None
     observed_text: NonEmpty | None = None
     bbox: tuple[Coordinate, Coordinate, Coordinate, Coordinate] | None = None
 

@@ -21,7 +21,7 @@ with TemporaryDirectory() as tmp:
     ImageDraw.Draw(image).text((30,90),"Certification required",fill="black",font=ImageFont.load_default(size=62))
     c.drawImage(ImageReader(image),50,600,width=480,height=144)
     c.save()
-    blocks = list(extract(path,"local-data/bin/vision"))
+    blocks = list(extract(path))
     assert [v for k,v in blocks if k=="page"] == ["1","2"]
     assert any(k=="text" and "requirements" in v for k,v in blocks)
     assert any(k=="row" and "Evidence" in v and "Invoice" in v for k,v in blocks)

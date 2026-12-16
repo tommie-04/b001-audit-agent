@@ -45,13 +45,13 @@ def test_case_bound_to_policy(monkeypatch):
 
 def test_generation_rejects_unknown_citations(monkeypatch):
     import httpx
-    monkeypatch.setenv("SUPPORT_LLM","bailian")
-    monkeypatch.setenv("DASHSCOPE_API_KEY","fixture")
+    monkeypatch.setenv("SUPPORT_LLM","ollama")
+    import json
     sources = [dict(title="Policy",section="Title",context="Example")]
     for content,expected in [("有限制[1]","有限制[1]"),("有限制[9]",None),("没有引用",None)]:
         def reply(url,**kwargs):
             return httpx.Response(200,request=httpx.Request("POST",url),
-                                  json={"choices":[{"message":{"content":content}}]})
+                                  json={"done":True,"message":{"content":json.dumps({"answer":content})}})
         monkeypatch.setattr(answers.httpx,"post",reply)
         assert answers.generate("问题","",sources)==expected
 
@@ -88,7 +88,7 @@ def test_automatic_route(monkeypatch):
     monkeypatch.setattr(answers,"retrieve",lambda q: [dict(section="Invoice",context=q)])
     def ask(q, **fields):
         return answers.answer(answers.Ask(question=q, auto=True, **fields),None)
-    assert ask("B001.2 有什么要求？")["version"] == "3.1"
+    assert ask("B001.2 有什么要求？")["mode"] == "clarify"
     assert ask("附签 3.0")["version"] == "3.0"
     assert ask("可以吗？",previous_version="3.0",previous="附签")["version"]=="3.0"
     assert ask("美国站的发票",previous_version="3.1",previous="附签")["version"] is None

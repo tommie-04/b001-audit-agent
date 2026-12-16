@@ -300,6 +300,7 @@ function ImagePane({ data, evidence, facts, token }) {
         )}
       </div>
       <div className="caption">
+        {selectedFact?.confidence != null && <strong>OCR 置信度 {(selectedFact.confidence * 100).toFixed(1)}%　</strong>}
         {data.preview
           ? '预览使用材料示意图。运行示例后可查看原图及证据区域。'
           : !evidence.evidence_id

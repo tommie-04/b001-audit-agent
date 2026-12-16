@@ -8,11 +8,14 @@ from app.retrieval import local_model, search
 
 def test_profiles_are_separate(monkeypatch):
     collections = set()
-    for mode in ("scripted", "live", "local"):
+    for mode in ("scripted", "local"):
         monkeypatch.setenv("AUDIT_EMBEDDING_MODE", mode)
         monkeypatch.setenv("EMBEDDING_MODEL", "test-model")
         collections.add(search.collection_name())
-    assert len(collections) == 3
+    assert len(collections) == 2
+    monkeypatch.setenv("AUDIT_EMBEDDING_MODE", "live")
+    with pytest.raises(ValueError):
+        search.collection_name()
 
 
 @pytest.mark.skipif(not os.getenv("AUDIT_EMBEDDING_DIR"), reason="requires pinned local ONNX weights")

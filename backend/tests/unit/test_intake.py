@@ -4,7 +4,7 @@ import struct
 import pytest
 from fastapi.testclient import TestClient
 from app import api, intake
-from app.tools import vlm
+from app.tools import ocr
 
 PNG = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=')
 
@@ -16,7 +16,7 @@ def client(monkeypatch):
 
 
 def test_intake_boundary(client, monkeypatch):
-    monkeypatch.setenv('AUDIT_ALLOW_IMAGE_EGRESS', '0')
+    monkeypatch.setattr(ocr, 'recognize', lambda *a: (_ for _ in ()).throw(ValueError()))
     for name in ['suggest', 'pdf']:
         url = '/api/intake/' + name
         assert client.post(url, files={'file': PNG}, headers={'Authorization': ''}).status_code == 401
@@ -25,17 +25,13 @@ def test_intake_boundary(client, monkeypatch):
 
 
 def test_draft_does_not_accept_decisions(client, monkeypatch):
-    draft = dict.fromkeys(intake.FIELDS)
-    draft['category'] = '衣服'
-    monkeypatch.setattr(vlm, 'request_json', lambda a,b,c,validate,**kw: validate(draft))
+    lines = [dict(text=t, confidence=.99) for t in ("品类：衣服","审核结论：通过","型号:A","型号:B")]
+    monkeypatch.setattr(ocr, "recognize", lambda *_: {"lines":lines})
     response = client.post('/api/intake/suggest', files={'file': PNG})
     assert response.json() == {'category': '衣服'}
     assert response.headers['cache-control'] == 'no-store'
-    draft['label'] = 'pass'
-    assert client.post('/api/intake/suggest', files={'file': PNG}).status_code == 503
 
 
-@pytest.mark.skipif(not os.getenv('AUDIT_PDF_BIN'), reason='Requires native renderer')
 def test_pdf(client):
     def pdf(count, rotation=0):
         objects = ['<< /Type /Catalog /Pages 2 0 R >>',

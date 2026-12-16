@@ -45,7 +45,6 @@ def observe(args):
 
 
 def predict_one(args, row, policy):
-    from app.tools.vision import _live
     pages = list(assets(args.pack, row))
     uid = row["audit_unit_id"]
     task = AuditInput(case_id=row["sample_id"], run_id=uid, rule_id="B001", rule_version=policy.version,
@@ -53,17 +52,11 @@ def predict_one(args, row, policy):
                       declaration={k: v for k, v in row["metadata"].items() if k in Declaration.model_fields},
                       materials=[{k: m[k] for k in ("material_id", "page_index", "role")} | {"sha256": digest} for m, _, digest in pages])
     observations, facts = [], []
-    if args.mode == "direct-vlm":
-        from app.tools.vision import direct_decision
-        return direct_decision(row, pages, args.pack, policy, args.timeout)
     for material, data, digest in pages:
-        if args.mode == "vlm-rules":
-            reading = _live(data, material["role"], args.timeout)
-        else:
-            scene = json.loads((args.cache / (digest + ".json")).read_text()
-                               ) if args.cache else ocr.recognize(data, args.timeout)
-            reading = ocr.extract(scene, material["role"], layout=args.mode != "ocr-text", certify_absence=args.mode in (
-                "ocr-completeness", "ocr-rules"), refine=args.mode == "ocr-rules")
+        scene = json.loads((args.cache / (digest + ".json")).read_text()) if args.cache else ocr.recognize(data, args.timeout)
+        if scene.get("model") != ocr.MODEL:
+            raise ValueError("wrong_ocr_model")
+        reading = ocr.extract(scene, material["role"])
         for n, field in enumerate(reading["fields"]):
             eid = f'{material["material_id"]}: {material["page_index"]}: {n}'
             attrs = dict(evidence_id=eid, run_id=uid, material_id=material["material_id"], page_index=material["page_index"],
@@ -148,9 +141,7 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=("observe", "predict", "score", "reference-check"))
     parser.add_argument("--pack", type=Path, required=True)
     parser.add_argument("--cache", type=Path,
-                        help="Apple Vision scenes from observe, indexed by source image hash")
-    parser.add_argument("--mode", choices=("ocr-text", "ocr-layout", "ocr-completeness",
-                                           "ocr-rules", "direct-vlm", "vlm-rules"), default="ocr-rules")
+                        help="PaddleOCR scenes from observe, indexed by source image hash")
     parser.add_argument("--output", type=Path, default=Path("runs/b001.jsonl"))
     parser.add_argument("--timeout", type=float, default=45)
     args = parser.parse_args()

@@ -8,7 +8,7 @@ import './policy.css'
 
 const topics = ['电子产品经销商的进货发票要提供哪些信息？','商品标题怎么写？','类目资质申请被拒绝怎么办？']
 const rules = ['B001.2 对附签有什么要求？','B001.1 材料编号怎么填？','B001.3 证明需要哪些字段？']
-const modes = {clarify:'范围提示',note:'中文要点', generated:'AI 解读', references:'原文检索'}
+const modes = {clarify:'范围提示',rule:'条款核对',note:'中文要点', generated:'AI 解读', references:'原文检索'}
 
 function Response({ item }) {
   const refs = useRef([])
@@ -165,7 +165,7 @@ export default function PolicyHelp({ cases=[], token, hosted, submissionIds, tic
     try {
       const response = await request('/api/support/ask', token, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question, conversation_id:session&&active?active:null, auto: !scope, previous_version: history.at(-1)?.version, previous: history.at(-1)?.mode === 'clarify' ? undefined : history.at(-1)?.question, version: version || null, run_id: runId || null }),
+        body: JSON.stringify({ question, conversation_id:session&&active?active:null, auto: !scope, previous_version: history.at(-1)?.version, previous: history.at(-1)?.question, version: version || null, run_id: runId || null }),
       })
       const result = await response.json()
       save([...history, { question, ...result }])
