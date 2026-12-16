@@ -36,7 +36,8 @@ test('opens both archived verdicts, switches evidence and replays events', async
   await expect(page.getByText('0 / 12 条事件')).toBeVisible()
   await expect(page.locator('.event')).toHaveCount(12, { timeout: 15000 })
   await page.getByText('工具返回', { exact: true }).first().click()
-  await expect(page.locator('.event[open] pre')).toContainText('clause_refs')
+  await expect(page.locator('.event[open]')).toContainText('B001.2 · 标签位置与附签连接')
+  await expect(page.locator('.timeline')).not.toContainText(/clause_refs|span_id|policy_sha256|[a-f0-9]{32}/)
 })
 test('mobile navigation, modal keyboard dismissal and content fit', async ({
   page,
@@ -260,7 +261,8 @@ test('evaluation snapshot shows denominators without launching a run', async ({ 
   await expect(dialog.locator('article')).toHaveCount(20)
   await page.getByLabel('评测筛选').selectOption('3.1')
   await expect(dialog.locator('article')).toHaveCount(10)
-  await expect(dialog).toContainText('carrier_not_allowed')
+  await expect(dialog).toContainText('标签载体不符合包装尺寸要求')
+  await expect(dialog).not.toContainText('carrier_not_allowed')
   expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy()
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)

@@ -73,3 +73,12 @@ test('version comparison distinguishes extraction drift and rule changes', () =>
   b.state = 'collecting'
   assert.equal(note(), '')
 })
+
+import {explain,caseLabel,runLabel,clause} from '../src/display.js'
+test('business copy distinguishes missing evidence from unreadable fields and hides internal IDs',()=>{
+  assert.equal(explain('无法确认必要字段 label_model。'),'无法确认标签上的商品型号。')
+  assert.equal(explain('清晰完整的检查范围内缺少字段 certificate_number。'),'提交的材料中缺少证明文件上的材料编号。')
+  assert.equal(clause('B001.2'),'B001.2 · 标签位置与附签连接')
+  assert.equal(caseLabel({case_id:'internal',shop_name:'青禾家居',declaration:{category:'桌面灯',declared_model:'EDU-753'}}),'青禾家居 · 桌面灯 · EDU-753')
+  assert.equal(runLabel({run_id:'internal',rule_version:'3.1',decision:'pass',label:'reject'}),'B001 3.1 · 人工复核 · 通过')
+})

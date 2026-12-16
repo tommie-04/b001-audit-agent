@@ -1,3 +1,4 @@
+import { caseLabel, explain } from './display'
 import React, { useEffect, useState } from 'react'
 import { getCases, request, runPath } from './client'
 
@@ -62,8 +63,8 @@ export function ReviewQueue({ token, onOpen }) {
     {visible?.map(({ item, run }) => (
       <button type="button" className="archive" key={run.run_id}
         onClick={() => onOpen(item.case_id, run.rule_version)}>
-        <strong>{item.declaration?.declared_model || '未填写型号'} · B001 v{run.rule_version}</strong>
-        <small>{run.result?.reason || '审核执行异常，可在运行记录定位失败步骤。'}</small>
+        <strong>{caseLabel(item)} · B001 v{run.rule_version}</strong>
+        <small>{explain(run.result?.reason) || '审核执行异常，可在运行记录定位失败步骤。'}</small>
       </button>
     ))}
     <div className="actions queue-pagination">

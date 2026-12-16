@@ -75,10 +75,10 @@ def merchants(access: Access):
 
 
 RUNS = """SELECT a.id run_id,a.case_id,a.version,a.policy_sha256,a.state,a.created_at,a.result,
- k.merchant_id,k.declaration->>'declared_model' model,k.parent_run_id,m.shop_name,
- v.origin,v.appeal,v.reviewer_id,v.decision,v.reason,v.decided_at
+ k.merchant_id,k.declaration,k.review_date,k.declaration->>'declared_model' model,k.parent_run_id,m.shop_name,
+ v.origin,v.appeal,v.reviewer_id,u.name reviewer_name,v.decision,v.reason,v.decided_at
  FROM audit_runs a JOIN cases k ON k.id=a.case_id LEFT JOIN merchants m ON m.id=k.merchant_id
- LEFT JOIN manual_reviews v ON v.run_id=a.id WHERE a.workspace=:w AND k.workspace=:w"""
+ LEFT JOIN manual_reviews v ON v.run_id=a.id LEFT JOIN users u ON u.id=v.reviewer_id WHERE a.workspace=:w AND k.workspace=:w"""
 
 
 @router.get("/records")
@@ -223,17 +223,18 @@ def close(tid: str, access: Access):
 @router.get("/threads")
 def threads(access: Access):
     sql = """SELECT v.id,v.title,v.scope,v.run_id,v.updated_at created,v.merchant_id,m.shop_name,
-      v.ticket_id,coalesce(t.case_id,a.case_id) case_id,t.status,t.category,t.created_at,
+      v.ticket_id,coalesce(t.case_id,a.case_id) case_id,t.status,t.category,t.created_at,k.declaration,k.review_date,
       (SELECT coalesce(jsonb_agg(jsonb_build_object('id',l.id,'time',l.created_at,
-        'actor',l.operator_id,'action',l.action) ORDER BY l.id),'[]'::jsonb)
-        FROM operation_logs l WHERE l.target_id=t.id) events,
+        'actor',u.name,'action',l.action) ORDER BY l.id),'[]'::jsonb)
+        FROM operation_logs l LEFT JOIN users u ON u.id=l.operator_id WHERE l.target_id=t.id) events,
       jsonb_agg(jsonb_build_object('id',b.id,'sender',b.sender,'body',b.body,'detail',b.detail,
         'created',b.created_at) ORDER BY b.id) messages
       FROM conversations v JOIN merchants m ON m.id=v.merchant_id JOIN messages b ON b.conversation_id=v.id
-      LEFT JOIN audit_runs a ON a.id=v.run_id LEFT JOIN support_tickets t ON t.id=v.ticket_id WHERE """
+      LEFT JOIN audit_runs a ON a.id=v.run_id LEFT JOIN support_tickets t ON t.id=v.ticket_id
+      LEFT JOIN cases k ON k.id=coalesce(t.case_id,a.case_id) AND k.merchant_id=v.merchant_id WHERE """
     sql += "v.ticket_id IS NOT NULL" if access["role"]=="reviewer" else "v.merchant_id=:m"
     with db.engine().connect() as c:
-        return rows(c,sql+" GROUP BY v.id,m.shop_name,t.id,a.case_id ORDER BY v.updated_at DESC",m=access["merchant_id"])
+        return rows(c,sql+" GROUP BY v.id,m.shop_name,t.id,a.case_id,k.id ORDER BY v.updated_at DESC",m=access["merchant_id"])
 
 
 def save_chat(user, draft, result):
@@ -256,7 +257,14 @@ def save_chat(user, draft, result):
 @router.get("/notifications")
 def notifications(access: Access):
     with db.engine().connect() as c:
-        return rows(c,"SELECT * FROM notifications WHERE user_id=:u ORDER BY id DESC LIMIT 50",u=access["id"])
+        return rows(c, """SELECT n.*, m.shop_name, k.declaration, k.review_date, m.id merchant_id
+          FROM notifications n
+          LEFT JOIN support_tickets t ON n.kind='ticket' AND t.id=n.target_id
+          LEFT JOIN audit_runs a ON n.kind IN ('review','error') AND a.id=n.target_id
+          LEFT JOIN cases k ON k.id=CASE WHEN n.kind IN ('audit','decision') THEN n.target_id
+              ELSE coalesce(t.case_id,a.case_id) END
+          LEFT JOIN merchants m ON m.id=coalesce(t.merchant_id,k.merchant_id)
+          WHERE n.user_id=:u ORDER BY n.id DESC LIMIT 50""",u=access["id"])
 
 
 @router.post("/notifications/{nid}/read")

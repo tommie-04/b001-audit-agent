@@ -1,3 +1,4 @@
+import { decisions, product, explain, clause, machine, outcome, when } from './display'
 import React, {useState,useEffect} from 'react'
 import {Aperture, Bell, LogOut, Store, ShieldCheck} from 'lucide-react'
 import {request, readStream} from './client'
@@ -87,7 +88,7 @@ export function useFeed(session) {
 export function Account({session,feed,onNote}) {
   const [open,setOpen]=useState(false)
   return <div className="account">
-    <span>{session.user.name} · {session.user.merchant_id || session.user.id}</span>
+    <span>{session.user.name} · {session.user.role==='reviewer'?'管理员':'商家'}</span>
     <button className="button" onClick={()=>setOpen(!open)}><Bell size={15}/>通知 {feed.notes.filter(n=>!n.read_at).length}</button>
     <button className="button" onClick={session.logout}><LogOut size={14}/>退出</button>
     {open&&<div className="inbox">
@@ -95,18 +96,13 @@ export function Account({session,feed,onNote}) {
       {feed.notes.map(n=><button key={n.id} onClick={async()=>{
         await api(session.token,'notifications/'+n.id+'/read',{})
         feed.refresh();setOpen(false);onNote(n)
-      }}>{!n.read_at&&'● '}{n.content}<small>{when(n.created_at)}</small></button>)}
+      }}>{!n.read_at&&'● '}<strong>{[n.shop_name,n.declaration&&product(n)].filter(Boolean).join(' · ')}</strong>
+        <div>{n.merchant_id&&n.content.startsWith(n.merchant_id+' · ')?n.content.slice(n.merchant_id.length+3):n.content}</div><small>{when(n.created_at)}</small></button>)}
     </div>}
   </div>
 }
 
-const when=t=>t?new Date(t).toLocaleString('zh-CN'):'历史记录'
-const labels={pass:'通过',reject:'驳回',ambiguous:'待人工复核',supplement:'要求补件',error:'执行失败',queued:'排队中',open:'待回复',answered:'已回复',closed:'已解决'}
-function machine(r){
-  if(r.result?.applicability==='not_applicable')return '不适用'
-  return labels[r.result?.label]||labels[r.state]||r.state
-}
-
+const labels={...decisions,open:'待回复',answered:'已回复',closed:'已解决'}
 export function useList(token,path,stamp) {
   const [rows,setRows]=useState([])
   const [error,setError]=useState('')
@@ -117,6 +113,14 @@ export function useList(token,path,stamp) {
     return ()=>{alive=false}
   },[token,path,stamp])
   return {rows,error}
+}
+
+function reviewHeading(r) {
+  if (r.origin==='appeal') return '申诉前初审'
+  if (r.decision) return '机器初审'
+  if (r.state==='error') return '异常原因'
+  if (r.result?.label==='reject') return '驳回原因'
+  return r.origin?'待核实内容':'初审说明'
 }
 
 export function Records({session,feed,queue='all',onOpen,onResubmit,merchant='',caseId='',runIds=null}) {
@@ -145,17 +149,17 @@ export function Records({session,feed,queue='all',onOpen,onResubmit,merchant='',
       const needs=r.origin&&!r.decision
       const appeal=!admin&&!r.origin&&r.result?.label==='reject'
       return <article key={id}>
-        <div className="business-title"><strong>{r.model||'未填写型号'} · B001 {r.version}</strong>
-          <span>{r.decision?'人工'+labels[r.decision]:needs?'待复核':machine(r)}</span></div>
-        <small>{r.merchant_id||'历史未归属'} {r.shop_name} · {when(r.created_at)} · 案件 {r.case_id}</small>
-        {r.parent_run_id&&<small>补交或重报自 {r.parent_run_id}</small>}
-        <small>运行 {id}</small>
-        <p>机器初审 · {machine(r)}　{r.result?.reason}</p>
+        <div className="business-title"><strong>{r.shop_name||'未关联店铺'} · {product(r)}</strong>
+          <span data-verdict={r.decision||r.result?.label}>{outcome(r)}</span></div>
+        <small>{[r.declaration?.market && r.declaration.market+' 市场',r.declaration?.power_mode,r.declaration?.package_longest_edge_mm && '包装最长边 '+r.declaration.package_longest_edge_mm+' mm',
+          r.parent_run_id && '补件或重新申报',when(r.created_at)||r.review_date].filter(Boolean).join(' · ')}</small>
+        <div className="rule-detail">B001 v{r.version}　{r.result?.clause_ids?.map(clause).join('、')}</div>
+        <p className="review-reason"><b>{reviewHeading(r)}</b>{r.origin==='appeal'||r.decision?machine(r)+' · ':''}{explain(r.result?.reason)||machine(r)}</p>
         {r.appeal&&<p>商家申诉 · {r.appeal}</p>}
-        {r.decision&&<p className="portal-note">复核结果 · {labels[r.decision]}　{r.reason}　{r.reviewer_id} · {when(r.decided_at)}</p>}
+        {r.decision&&<p className="portal-note">复核结果 · {labels[r.decision]}　{r.reason}　{r.reviewer_name||'平台审核员'} · {when(r.decided_at)}</p>}
         {!caseId&&<div className="actions">
           <button className="button" onClick={()=>onOpen(r.case_id,r.version,'overview',id)}>查看案件</button>
-          {admin&&<button className="button" onClick={()=>onOpen(r.case_id,r.version,'events',id)}>查看 Trace</button>}
+          {admin&&<button className="button" onClick={()=>onOpen(r.case_id,r.version,'events',id)}>查看执行记录</button>}
         </div>}
         {(appeal||(admin&&needs))&&<form className="portal-form" onSubmit={e=>send(e,id,admin?'reviews':'appeals')}>
           {admin&&<label>复核决定<select name="decision" required defaultValue=""><option disabled value="">请选择</option>
@@ -193,9 +197,9 @@ export function TicketBoard({session,feed,onOpen,merchant='',focus=''}) {
     </select></label>
     {(issue||error)&&<p role="alert">{issue||error}</p>}
     {shown.map(t=><details key={t.id} open={focus===t.ticket_id||undefined}>
-      <summary><b>{t.merchant_id} · {t.shop_name}　{t.category}</b>　{t.title}　{labels[t.status]}</summary>
-      <small>工单 {t.ticket_id} · {when(t.created_at)}</small>
-      {t.case_id&&<button className="text-button" onClick={()=>onOpen(t.case_id)}>查看案件 {t.case_id}</button>}
+      <summary><b>{t.shop_name}　{t.category}</b>　{t.title}　{labels[t.status]}</summary>
+      <small>提交于 {when(t.created_at)}</small>
+      {t.case_id&&<button className="text-button" onClick={()=>onOpen(t.case_id)}>查看申报 · {product(t)}</button>}
       <Transcript messages={t.messages}/>
       <details><summary>处理事件</summary>
         {t.events.map(event=><small key={event.id}>{when(event.time)} · {event.actor} · {{ticket_open:'创建工单',message:'发送消息',ticket_close:'标记已解决'}[event.action]}</small>)}
@@ -222,7 +226,7 @@ export function Directory(props){
   const [id,select]=useState('')
   return <><section className="portal-panel business"><h2>商家管理</h2>{error&&<p>{error}</p>}
     {rows.map(m=><article key={m.id}>
-      <b>{m.id} · {m.shop_name}</b>　市场 {m.market} · {m.username}
+      <b>{m.shop_name}</b>　市场 {m.market}
       <p>申报 {m.submissions}　机器驳回 {m.rejects}　工单 {m.tickets}</p>
       <button className="button" onClick={()=>select(id===m.id?'':m.id)}>{id===m.id?'收起':'查看记录'}</button>
     </article>)}

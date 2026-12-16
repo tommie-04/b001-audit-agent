@@ -121,7 +121,8 @@ test('real OCR upload and read-only recovery in a fresh browser', async ({
   await next.getByRole('button', { name: '管理员登录' }).click()
   await next.getByText('历史案件').click()
   await next.getByRole('dialog', { name: '历史案件' }).locator('.archive').filter({ hasText: model }).click()
-  await expect(next.locator('.case-id')).toContainText(case_id)
+  await expect(next.locator('.hero h2')).toContainText(model)
+  await expect(next.locator('main')).not.toContainText(case_id)
   await expect(
     next.locator('.verdict button:enabled:not(.trace-link)'),
   ).toHaveCount(2)

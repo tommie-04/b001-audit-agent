@@ -1,10 +1,8 @@
+import { caseLabel,runLabel,outcome,explain } from './display'
 import React, { useEffect, useState } from 'react'
 import { getCase, getCases } from './client'
-import { stateNames } from './Review'
 import { Modal } from './CaseForm'
 
-const when = (time) =>
-  time ? new Date(time).toLocaleString('zh-CN') : '创建时间未知'
 const pageSize = 10
 export function History({ onClose, submissionIds, ...props }) {
   return (
@@ -63,20 +61,16 @@ export function CaseList({ token, onOpen, submissionIds, trace = false }) {
           onClick={() => onOpen(item.case_id)}
         >
           <strong>
-            {item.declaration.declared_model || '未填写型号'} ·{' '}
-            {item.source === 'demo'
-              ? '示例'
-              : item.source === 'upload'
-                ? '自主上传'
-                : '旧案件'}
+            {caseLabel(item)}
           </strong>
-          <small>
-            {when(item.created_at)} · {item.case_id}
-          </small>
+          <small>{[item.source==='demo'?'示例':item.source==='upload'?'自主上传':'历史申报',
+            item.declaration?.market && item.declaration.market+' 市场',item.declaration?.power_mode].filter(Boolean).join(' · ')}</small>
           {trace && <span className="portal-row-action">查看运行日志 →</span>}
           {item.runs
-            .map((r) => `v${r.rule_version} ${stateNames[r.state] || r.state}`)
+            .map((r) => `B001 v${r.rule_version} · ${outcome(r)}`)
             .join('  /  ') || '未启动'}
+          {item.runs.filter(r=>r.reason && ['reject','ambiguous'].includes(r.label) && !r.decision)
+            .map(r=><small key={r.run_id}>v{r.rule_version} · 初审说明　{explain(r.reason)}</small>)}
         </button>
       ))}
       {(page > 1 || result?.has_more) && <div className="actions">
@@ -118,9 +112,9 @@ export function RunPicker({ data, onPick }) {
             >
               {data.history
                 .filter((r) => r.rule_version === v)
-                .map((r) => (
+                .map((r,i) => (
                   <option key={r.run_id} value={r.run_id}>
-                    {when(r.created_at)} · {r.run_id.slice(0, 8)}
+                    {runLabel(r)} · 记录 {i+1}
                   </option>
                 ))}
             </select>

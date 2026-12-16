@@ -1,19 +1,10 @@
+import { apiMessage } from './display.js'
 export const versions = ['3.0', '3.1']
 export const isTerminal = (state) => state === 'completed' || state === 'error'
 
 export class ApiError extends Error {
   constructor(status, detail) {
-    super(
-      detail === 'local_ocr_required'
-        ? '请启用本地 OCR 或显式配置允许图片外发的 VLM 后重试。'
-        : detail === 'invalid_png'
-          ? 'PNG 数据或尺寸无效，请替换图片。'
-          : status === 401 || status === 403
-            ? '访问令牌无效，请打开连接设置更新令牌。'
-            : status >= 500
-              ? `审核服务暂时不可用（${status} · ${detail}）。`
-              : `请求失败（${status} · ${detail}）。`,
-    )
+    super(apiMessage(status,detail))
     this.status = status
   }
 }

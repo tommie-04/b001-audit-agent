@@ -1,3 +1,4 @@
+import { explain, fields, issueText, clause, states, caseLabel } from './display'
 import { comparisonNote } from './compare'
 import React, { useEffect, useState } from 'react'
 import {
@@ -29,15 +30,7 @@ const applicability = {
   not_applicable: '不适用',
   unknown: '待确定',
 }
-export const stateNames = {
-  starting: '启动中',
-  not_started: '启动失败',
-  queued: '排队中',
-  collecting: '正在取证',
-  evidence_ready: '证据已就绪',
-  completed: '已完成',
-  error: '执行失败',
-}
+export const stateNames = states
 function Badge({ result, state }) {
   const [name, Icon] = (state === 'error' ? null : verdicts[result?.label]) || [
     stateNames[state] || '等待运行',
@@ -86,8 +79,8 @@ export function Comparison({ data, onEvidence, onRetry, onTrace, merchant }) {
                 <span className="field-label">判定依据</span>
                 <p>
                   {(!merchant && run.issue) ||
-                    (run.state === 'error' && (merchant ? '审核暂未完成，请稍后查看或重试。' : res?.reason || '执行失败，未产生业务判定。')) ||
-                    res?.reason ||
+                    (run.state === 'error' && (merchant ? '审核暂未完成，请稍后查看或重试。' : explain(res?.reason) || '执行失败，未产生业务判定。')) ||
+                    explain(res?.reason) ||
                     (run.connection === 'retrying'
                       ? '事件流已中断，正在续接…'
                       : '等待服务返回判定与证据。')}
@@ -97,7 +90,7 @@ export function Comparison({ data, onEvidence, onRetry, onTrace, merchant }) {
                 <span className="field-label">决定性条款</span>
                 <div>
                   {res?.clause_ids?.length
-                    ? res.clause_ids.map((x) => <code key={x}>{x}</code>)
+                    ? res.clause_ids.map((x) => <code key={x}>{clause(x)}</code>)
                     : '—'}
                 </div>
               </div>
@@ -133,7 +126,7 @@ export function Comparison({ data, onEvidence, onRetry, onTrace, merchant }) {
                   追溯执行记录 ↗
                 </button>
               )}
-              {!merchant && res?.error_code && <p className="error">{res.error_code}</p>}
+              {!merchant && res?.error_code && <p className="error">{issueText(res.error_code)}</p>}
             </article>
           )
         })}
@@ -165,28 +158,8 @@ function sourceName(data, evidence) {
   )
   return roles[material?.role] || '材料原图'
 }
-const factLabels = {
-  product_name: '商品名称',
-  category: '类别',
-  brand: '品牌',
-  product_model: '商品型号',
-  occluded: '遮挡',
-  glare: '反光',
-  blurred: '模糊',
-  readable: '可读性',
-  carrier: '标签载体',
-  tag_connected: '附签连接',
-  label_model: '标签型号',
-  label_number: '标签编号',
-  certificate_number: '证明编号',
-  covered_models: '覆盖型号',
-  valid_from: '有效起始日',
-  valid_until: '有效截止日',
-  label_void: '标签作废',
-  certificate_void: '证明作废',
-}
 function factValue(fact) {
-  if (fact.observed_text) return fact.observed_text
+  if (fact.observed_text) return explain(fact.observed_text)
   if (fact.state === 'missing') return '缺失'
   if (fact.state === 'unreadable') return '无法辨认'
   if (Array.isArray(fact.value)) return fact.value.join('、')
@@ -284,7 +257,8 @@ function ImagePane({ data, evidence, facts, token }) {
               <option value="-1">整页观测</option>
               {facts.map((fact, i) => (
                 <option key={i} value={i}>
-                  {factLabels[fact.kind] || fact.kind} · {fact.subject_id}
+                  {fields[fact.kind] || '其他信息'}{facts.some((f,j)=>j!==i && f.kind===fact.kind) &&
+                    ' · 第 '+(1+facts.slice(0,i).filter(f=>f.kind===fact.kind).length)+' 处'}
                 </option>
               ))}
             </select>
@@ -361,8 +335,8 @@ export function Evidence({ data, version, onVersion, token, initialChoice }) {
         <div>
           <h2>源页复核</h2>
           <p>
-            选择一条观测，核对材料页与判定引用。
-            {result?.clause_ids?.join(' · ')}
+            {caseLabel(data)}　
+            {result?.clause_ids?.map(clause).join('、')}
           </p>
         </div>
         <VersionSelect
@@ -387,7 +361,7 @@ export function Evidence({ data, version, onVersion, token, initialChoice }) {
                   {sourceName(data, e)}
                   <small>第 {e.page_index} 页</small>
                 </span>
-                <span>{e.observation}</span>
+                <span>{explain(e.observation)}</span>
                 <em>
                   {!e.evidence_id
                     ? '仅原图'
@@ -440,8 +414,8 @@ export function Timeline({ data, version, onVersion, token, onEvidence }) {
     <section>
       <div className="section-title content-title">
         <div>
-          <h2>Trace · 执行时间线</h2>
-          <p>按 SSE 序号查看取证过程与工具返回。</p>
+          <h2>审核执行记录</h2>
+          <p>{caseLabel(data)}</p>
         </div>
         <VersionSelect
           version={version}
@@ -485,6 +459,7 @@ export function Timeline({ data, version, onVersion, token, onEvidence }) {
           </p>
         )}
         <TraceRows
+          materials={data.materials}
           key={run.run_id || version}
           items={items}
           events={events}
@@ -494,21 +469,6 @@ export function Timeline({ data, version, onVersion, token, onEvidence }) {
         />
         {!items.length && <p className="empty">等待事件…</p>}
       </div>
-      {run.result && (
-        <details className="trace">
-          <summary>运行标识与规则摘要</summary>
-          <dl>
-            <dt>Run ID</dt>
-            <dd>{run.run_id}</dd>
-            <dt>Trace ID</dt>
-            <dd>{run.result.trace_id}</dd>
-            <dt>Policy SHA256</dt>
-            <dd>{run.result.policy_sha256}</dd>
-            <dt>Reason code</dt>
-            <dd>{run.result.reason_code}</dd>
-          </dl>
-        </details>
-      )}
     </section>
   )
 }

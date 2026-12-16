@@ -1,3 +1,4 @@
+import { explain,states } from './display'
 import React, { useState } from 'react'
 import { Modal } from './CaseForm'
 import data from './b001-eval.json'
@@ -39,7 +40,7 @@ export function Evaluation({ onClose }) {
       {visible.map(row => <article key={row.sample + row.version}>
         <strong>{row.sample} · v{row.version}</strong>
         <p>预期 {verdict(row.expected,row.expected_scope)}　实际 {verdict(row.actual,row.actual_scope)}</p>
-        <small>{row.correct ? '判定一致' : '判定需检查'} · {row.reason || row.state}</small>
+        <small>{row.correct ? '判定一致' : '判定需检查'} · {explain(row.reason) || states[row.state]}</small>
         <p>定位 {row.localized} / {row.readable}　工具成功 {row.tools_ok} / {row.tools}</p>
         <p className="caption">{row.llm || '未调用调度模型'} · {row.vlm || '未调用视觉模型'}</p>
         <p className="caption">{seconds(row.duration_ms)} · {row.tokens ?? '—'} tokens</p>

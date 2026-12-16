@@ -65,6 +65,7 @@ def test_portal(sandbox,monkeypatch):
     assert not two.get("/api/portal/records?merchant=one").json()
     assert one.get("/api/portal/merchants").status_code==403
     assert len(admin.get("/api/portal/merchants").json())==2
+    assert one.get("/api/cases/c").json()["shop_name"]=="one"
     data=dict(body="核对编号")
     assert two.post("/api/portal/appeals/reject",json=data).status_code==404
     assert one.post("/api/portal/appeals/reject",json=data).is_success
@@ -77,6 +78,9 @@ def test_portal(sandbox,monkeypatch):
         assert admin.post("/api/portal/reviews/"+r,json=body).status_code==409
     assert not admin.get("/api/portal/records?queue=pending").json()
     assert any(x["decision"]=="pass" and x["result"]["label"]=="reject" for x in one.get("/api/portal/records").json())
+    saved=one.get("/api/cases/c").json()["runs"]
+    assert any(r["decision"]=="pass" and r["label"]=="reject" for r in saved)
+    assert one.get("/api/portal/notifications").json()[0]["shop_name"]=="one"
     assert admin.post("/api/portal/retry/error").is_success
     assert admin.post("/api/portal/retry/error").status_code==409
     ticket=dict(data,case_id="c",category="审核结果")
@@ -86,7 +90,9 @@ def test_portal(sandbox,monkeypatch):
     assert two.post(path+"/reply",json=data).status_code==404
     assert admin.post(path+"/reply",json=data).is_success
     assert one.post(path+"/reply",json=data).is_success
-    assert len(admin.get("/api/portal/threads").json()[0]["messages"])==3
+    thread=admin.get("/api/portal/threads").json()[0]
+    assert len(thread["messages"])==3
+    assert thread["shop_name"]=="one" and thread["review_date"]
     assert admin.post(path+"/close").is_success
     assert one.post(path+"/reply",json=data).status_code==409
     assert one.get("/api/portal/threads").json()[0]["status"]=="closed"

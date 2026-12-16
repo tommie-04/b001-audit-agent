@@ -52,7 +52,7 @@ export function Modal({ title, onClose, children }) {
 }
 
 const date = () => new Date().toLocaleDateString('sv-SE')
-export function CaseForm({ token, live, onClose, onCreate, busy, error }) {
+export function CaseForm({ token, live, shop, onClose, onCreate, busy, error }) {
   const [rows, setRows] = useState([
     { id: crypto.randomUUID(), role: 'package_photos', page: 1, file: null },
   ])
@@ -137,10 +137,9 @@ export function CaseForm({ token, live, onClose, onCreate, busy, error }) {
     <Modal title="新建审核案件" onClose={onClose}>
       <form ref={form} onSubmit={submit}>
         <fieldset disabled={busy}>
-          <legend>商品申报</legend>
+          <legend>商品申报{shop && ' · '+shop}</legend>
           <p className="caption">
-            B001 适用于 Q
-            市场的可充电桌面灯。请填写实际申报，缺少适用性信息时可能直接进入待复核。
+            B001 适用于销往 Q 市场的可充电桌面灯。请按商品实际情况填写，信息不全时会转交人工复核。
           </p>
           <div className="form-grid">
             {[
@@ -151,7 +150,7 @@ export function CaseForm({ token, live, onClose, onCreate, busy, error }) {
             ].map(([label, name, placeholder]) => (
               <label key={name}>
                 {label}
-                <input name={name} placeholder={placeholder} />
+                <input name={name} placeholder={'例如 '+placeholder} />
               </label>
             ))}
             <label>
@@ -161,7 +160,7 @@ export function CaseForm({ token, live, onClose, onCreate, busy, error }) {
                 type="number"
                 min="0.000001"
                 step="any"
-                placeholder="90"
+                placeholder="例如 90"
               />
             </label>
             <label>
@@ -272,7 +271,7 @@ export function CaseForm({ token, live, onClose, onCreate, busy, error }) {
           )}
         </fieldset>
         <fieldset disabled={busy}>
-          <legend>运行规则版本</legend>
+          <legend>审核规则版本</legend>
           <div className="checks">
             {versions.map((version) => (
               <label key={version}>

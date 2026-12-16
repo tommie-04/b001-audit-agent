@@ -1,3 +1,4 @@
+import { product, caseLabel, runLabel, explain, clause } from './display'
 import {api,useList,Transcript} from './Business'
 import React, { useEffect, useState, useRef } from 'react'
 import { getCase, request } from './client'
@@ -21,13 +22,13 @@ function Response({ item }) {
   return <article className="qa-turn">
     <div className="qa-user">{item.question}</div>
     <div className="qa-meta">棱审 · {item.mode !== 'clarify' && (item.version ? 'B001 '+item.version+' · ' : 'TikTok Shop · ')}{modes[item.mode]} {item.retrieval_ms != null && ' · 检索 '+item.retrieval_ms+' ms'}</div>
-    {item.facts && <strong>{item.facts}</strong>}
-    <div className="qa-text">{item.answer.split(/(\[\d+\])/).map((part,i) => {
+    {item.facts && <strong>{explain(item.facts)}</strong>}
+    <div className="qa-text">{explain(item.answer).split(/(\[\d+\])/).map((part,i) => {
       const n = Number(part.slice(1,-1))
       return i%2 && item.sources[n-1] ? <button className="qa-cite" key={i} onClick={() => showSource(n)}>{part}</button> : part
     })}</div>
     {item.sources.map((s,j) => <details key={j} ref={el => { refs.current[j] = el }} className="qa-source">
-      <summary><span>[{j+1}] {s.matched && '命中 · '}{s.title} / {s.section} {s.page && '第 '+s.page+' 页'}</span></summary>
+      <summary><span>[{j+1}] {s.matched && '命中 · '}{s.title} / {clause(s.section)} {s.page && '第 '+s.page+' 页'}</span></summary>
       <p lang={s.url ? 'en' : 'zh'}>{s.context}</p>
       {s.url && <a href={s.url} target="_blank" rel="noreferrer">查看官方原文 ↗ · 收录于 {s.retrieved.slice(0,10)}</a>}
     </details>)}
@@ -43,7 +44,11 @@ function readChats() {
   } catch { return [] }
 }
 
-export default function PolicyHelp({ token, hosted, submissionIds, tickets, onChange, session, feed, focus }) {
+export default function PolicyHelp({ cases=[], token, hosted, submissionIds, tickets, onChange, session, feed, focus }) {
+  function title(id,i){
+    const item=cases.find(c=>c.case_id===id)
+    return item ? caseLabel(item) : '申报记录 '+(i+1)
+  }
   const [local, setChats] = useState(session ? [] : readChats)
   const [category,setCategory]=useState('申报与补件')
   const remote=useList(token,session?'threads':null,feed?.stamp)
@@ -166,7 +171,7 @@ export default function PolicyHelp({ token, hosted, submissionIds, tickets, onCh
       save([...history, { question, ...result }])
       setInput('')
     } catch (e) {
-      setError(e.message.includes('support_index_unavailable') ? '知识库暂不可用，请检查本地索引或选择人工客服。' : e.message)
+      setError(e.message)
     } finally { setBusy(false) }
   }
 
@@ -191,10 +196,10 @@ export default function PolicyHelp({ token, hosted, submissionIds, tickets, onCh
           {['申报与补件','审核结果','技术问题','规则咨询'].map(c=><option key={c}>{c}</option>)}
         </select></label>
         <label>关联申报<select value={caseId?scope:''} disabled={busy} onChange={e=>setScope(e.target.value)}>
-          <option value="">不关联</option>{submissionIds.map(id=><option key={id} value={'case:'+id}>{id}</option>)}
+          <option value="">不关联</option>{submissionIds.map((id,i)=><option key={id} value={'case:'+id}>{title(id,i)}</option>)}
         </select></label>
       </>}
-      {human && ticket?.messages && <span>{ticket.category} · {ticket.case_id||'未关联申报'} · {ticket.status==='closed'?'已解决':ticket.reply?'已回复':'待回复'}</span>}
+      {human && ticket?.messages && <span>{ticket.category} · {ticket.case_id?product(ticket):'未关联申报'} · {ticket.status==='closed'?'已解决':ticket.reply?'已回复':'待回复'}</span>}
       {!human && <>
       <BookOpen size={16}/>
       <label>咨询范围<select disabled={busy} value={scope} onChange={e => {
@@ -204,11 +209,11 @@ export default function PolicyHelp({ token, hosted, submissionIds, tickets, onCh
         <option value="public">TikTok Shop 美国站 · 公开政策</option>
         <option value="3.1">B001 3.1 · 商品申报规则</option>
         <option value="3.0">B001 3.0 · 商品申报规则</option>
-        {submissionIds.map(id => <option key={id} value={'case:'+id}>我的申报 · {id}</option>)}
+        {submissionIds.map((id,i) => <option key={id} value={'case:'+id}>我的申报 · {title(id,i)}</option>)}
       </select></label>
       {runs.length > 0 && <label>审核记录<select disabled={busy} value={runId}
         onChange={e => { setRunId(e.target.value); reset() }}>
-        {runs.map(r => <option key={r.run_id} value={r.run_id}>B001 {r.rule_version} · {r.run_id}</option>)}
+        {runs.map(r => <option key={r.run_id} value={r.run_id}>{runLabel(r)}</option>)}
       </select></label>}
       </>}
       <button className="qa-human" type="button" disabled={busy} onClick={() => {

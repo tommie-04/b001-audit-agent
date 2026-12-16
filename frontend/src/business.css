@@ -11,3 +11,13 @@
 .business summary{cursor:pointer;line-height:1.8}.business .button{margin:6px 0}.business p,.portal-ticket p{white-space:pre-wrap}
 .business [role=alert],.login-box [role=alert]{color:#a33719}
 @media(max-width:700px){.account>span{display:none}.account .button{font-size:12px;padding:7px}.account{gap:4px}.portal-shell .topbar{flex-wrap:wrap}}
+.business .rule-detail{font-size:13px;line-height:1.7;color:#426253;margin-top:12px}
+.business-title span[data-verdict=reject]{background:#fff0eb;color:#963919}
+.business-title span[data-verdict=ambiguous],.business-title span[data-verdict=supplement]{background:#fff6dc;color:#795114}
+.business article,.business summary,.inbox button,.portal-case-list .archive{overflow-wrap:anywhere}
+.inbox strong{display:block;color:#184f40;margin-bottom:4px}
+.trace-fields{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
+.trace-fields li{padding:5px 9px;background:#eef4ef;border-radius:6px}
+
+.review-reason b{display:inline-block;margin-right:12px;color:var(--forest);font-size:13px}
+.business .review-reason{font-size:14px;line-height:1.75;margin:8px 0}

@@ -124,7 +124,7 @@ function Hero({ data, busy, onDemo }) {
             {hosted ? '在本机运行' : '运行 90 mm 示例'}
           </button>
         ) : (
-          <span className="case-id">CASE / {data.case_id}</span>
+          <span className="case-id">{data.preview?'示例商品':data.shop_name||'未关联店铺'}</span>
         )}
       </div>
       <div className="hero-diagram">
@@ -266,6 +266,7 @@ function App({session}) {
           ).json()
       const meta = {
         ...(draft || example),
+        shop_name:session?.user.shop_name,
         ...res,
         keys: Object.fromEntries(
           (chosen || versions).map((v) => [v, crypto.randomUUID()]),
@@ -346,7 +347,7 @@ function App({session}) {
   }
   const BookOpenOrSettings = hosted ? BookOpen : Settings2
   const activeVersion = data.runs[version] ? version : Object.keys(data.runs)[0]
-  const activeNav = nav === 'events' ? 'logs' : !merchant && nav === 'overview' ? 'manual' : nav
+  const activeNav = nav === 'events' ? 'logs' : !merchant && nav === 'overview' ? (session && !home?'records':'manual') : nav
   const navigation = merchant ? merchantNav : session ? [
     ['manual','人工复核',ScanLine], ['records','审核记录',Files], ['questions','商家咨询',BookOpen],
     ['merchants','商家管理',LayoutDashboard], ['logs','Agent 日志',ListTree], ['errors','异常任务',Settings2],
@@ -356,8 +357,8 @@ function App({session}) {
   const showHeadingActions = merchant
     ? nav === 'overview' && !home
     : ['overview', 'manual', 'events', 'evidence'].includes(nav)
-  const title = (session && navigation.find(n=>n[0]===activeNav)?.[1]) || portalPages[activeNav]?.[0] || (nav === 'evidence' ? '材料与证据' : '商品申报')
-  const subtitle = ({submissions:'查看店铺提交的商品及其审核进度。',questions:'查看商家消息，回复问题并跟进处理状态。',records:'查看每次机器审核和人工决定。',merchants:'按店铺核对申报、驳回与咨询记录。',errors:'查看运行异常并重新执行。',manual:'核对待复核案件及商家申诉。'})[activeNav] || portalPages[activeNav]?.[1] || (nav === 'evidence'
+  const title = (session && nav==='overview' && !home && '申报详情') || (session && navigation.find(n=>n[0]===activeNav)?.[1]) || portalPages[activeNav]?.[0] || (nav === 'evidence' ? '材料与证据' : '商品申报')
+  const subtitle = (session && nav==='overview' && !home && '核对申报信息、适用规则和审核结果。') || ({submissions:'查看店铺提交的商品及其审核进度。',questions:'查看商家消息，回复问题并跟进处理状态。',records:'查看每次机器审核和人工决定。',merchants:'按店铺核对申报、驳回与咨询记录。',errors:'查看运行异常并重新执行。',manual:'核对待复核案件及商家申诉。'})[activeNav] || portalPages[activeNav]?.[1] || (nav === 'evidence'
     ? '按规则版本核对证据与源页。'
     : '上传商品材料，跟踪合规审核进度。')
   const create = () => {setParent(null);show(hosted ? 'guide' : 'case')}
@@ -578,7 +579,7 @@ function App({session}) {
           ) : nav === 'technical' ? (
             <TechnicalSupport status={modelLabel} onConnect={() => show(hosted ? 'guide' : 'settings')} navigate={selectNav} />
           ) : nav === 'support' || nav === 'questions' ? (
-            merchant ? <PolicyHelp session={session} feed={feed} focus={focus} key={token+focus} hosted={hosted} token={token} submissionIds={submissionIds}
+            merchant ? <PolicyHelp cases={owned.rows.items} session={session} feed={feed} focus={focus} key={token+focus} hosted={hosted} token={token} submissionIds={submissionIds}
               tickets={tickets} onChange={updateTickets} /> : <SupportDesk tickets={tickets} onChange={updateTickets} />
           ) : nav === 'logs' ? (
             <section className="portal-panel">
@@ -728,7 +729,7 @@ function App({session}) {
       {modal === 'evaluation' && <Evaluation onClose={() => setModal(null)} />}
       {modal === 'case' && (
         <CaseForm
-          token={token} live={vision === "live"}
+          token={token} live={vision === "live"} shop={session?.user.shop_name}
           busy={busy}
           error={error}
           onClose={() => {

@@ -136,3 +136,6 @@
     max-width: 45%;
   }
 }
+
+.trace-verdict { display:flex; flex-wrap:wrap; gap:8px 16px; padding:12px 14px; margin-top:12px; border-left:3px solid var(--forest); background:#f4f8f3; font-size:14px; line-height:1.65 }
+.trace-verdict small { flex-basis:100%; color:var(--quiet) }

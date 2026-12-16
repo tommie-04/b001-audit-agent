@@ -85,7 +85,7 @@ export function TechnicalSupport({ status, onConnect, navigate }) {
     <section className="portal-panel">
       <h2>连接诊断</h2>
       <div className="portal-note" role="status"><strong>{status}</strong>
-        <p>真实上传和运行需要本地 FastAPI 服务。遇到连接失败可检查服务地址、启动状态和账号登录状态。</p>
+        <p>请确认审核服务已启动，并检查当前账号是否已登录。</p>
       </div>
       <button className="button primary" onClick={onConnect}>打开连接设置</button>
     </section>
@@ -93,8 +93,8 @@ export function TechnicalSupport({ status, onConnect, navigate }) {
       <h2>常见技术问题</h2>
       {[
         ['图片或 PDF 上传失败', '核对格式与文件大小。PDF 需未加密，使用本机 PDF 转换服务。'],
-        ['审核进度长时间没更新', '重新打开我的申报查看当前状态。正在进行的审核可以按事件序号续读。'],
-        ['审核显示执行失败', '记录案件 ID 和规则版本。管理员可打开 Agent 日志，检查工具超时或模型输出校验错误。'],
+        ['审核进度长时间没更新', '重新打开我的申报查看当前状态。重新连接后会自动更新进度。'],
+        ['审核显示执行失败', '记录商品型号、申报时间和规则版本。管理员可打开 Agent 日志，检查工具超时或模型输出校验错误。'],
       ].map(([q, a]) => <details className="portal-faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}
       <button className="text-button" onClick={() => navigate('support')}>转到咨询客服 <ArrowRight size={16} /></button>
     </section>
@@ -134,7 +134,7 @@ export function SupportDesk({ tickets, onChange }) {
       {shown.length === 0 && <p className="empty">当前没有符合条件的工单。</p>}
       {shown.map(ticket => <article className="portal-ticket" key={ticket.id}>
         <header><strong>{ticket.topic}</strong><span>{ticket.reply ? '已回复' : '待回复'}</span></header>
-        <small>{new Date(ticket.created).toLocaleString('zh-CN')}{ticket.caseId && ' · 案件 ' + ticket.caseId}</small>
+        <small>{new Date(ticket.created).toLocaleString('zh-CN')}{ticket.caseId && ' · 已关联申报'}</small>
         <p>{ticket.text}</p>
         {ticket.reply && <div className="portal-note"><strong>管理员回复</strong><p>{ticket.reply}</p></div>}
         {!ticket.reply && <form className="portal-form" onSubmit={event => reply(event, ticket.id)}>

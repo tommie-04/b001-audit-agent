@@ -42,16 +42,19 @@ def case_history(case_id=None, page=1, size=20, merchant=None):
     params = dict(merchant=merchant, workspace=WORKSPACE, id=case_id, limit=size+1, offset=(page-1)*size)
     with engine().connect() as db:
         rows = db.execute(text('''
-            SELECT id AS case_id, merchant_id, parent_run_id, created_at, review_date, declaration, source
+            SELECT id AS case_id, merchant_id, parent_run_id, created_at, review_date, declaration, source,
+                   (SELECT shop_name FROM merchants WHERE id=cases.merchant_id) AS shop_name
             FROM cases WHERE workspace=:workspace AND (CAST(:merchant AS text) IS NULL OR merchant_id=:merchant) AND (CAST(:id AS text) IS NULL OR id=:id)
             ORDER BY created_at DESC NULLS LAST, id DESC LIMIT :limit OFFSET :offset
         '''), params).mappings().all()
         items = {r['case_id']: dict(r, runs=[]) for r in rows[:size]}
         if items:
             runs = db.execute(text('''
-                SELECT case_id, id AS run_id, version AS rule_version, state, policy_sha256, created_at
-                FROM audit_runs WHERE workspace=:workspace AND case_id=ANY(:ids)
-                ORDER BY version, created_at DESC NULLS LAST, id DESC
+                SELECT case_id, a.id AS run_id, version AS rule_version, state, policy_sha256, a.created_at,
+                       result->>'label' AS label, result->>'applicability' AS applicability,
+                       result->>'reason' AS reason, v.decision, v.origin
+                FROM audit_runs a LEFT JOIN manual_reviews v ON v.run_id=a.id WHERE workspace=:workspace AND case_id=ANY(:ids)
+                ORDER BY version, a.created_at DESC NULLS LAST, a.id DESC
             '''), dict(workspace=WORKSPACE, ids=list(items))).mappings()
             for run in runs:
                 items[run['case_id']]['runs'].append(dict(run))
