@@ -5,7 +5,19 @@ import os
 from collections import Counter
 from pathlib import Path
 
-from live_report import normalized, overlap
+import unicodedata
+
+def overlap(a, b):
+    if not a or not b:
+        return 0
+    def area(x):
+        return max(0, x[2]-x[0]) * max(0, x[3]-x[1])
+    inter = area([max(a[0],b[0]), max(a[1],b[1]), min(a[2],b[2]), min(a[3],b[3])])
+    return inter / (area(a) + area(b) - inter) if inter else 0
+
+
+def normalized(text):
+    return unicodedata.normalize('NFKC', text).strip()
 
 
 def tool_steps(events):

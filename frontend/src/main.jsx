@@ -605,6 +605,7 @@ function App({session}) {
           ) : nav === 'overview' ? (
             <>
               <Hero data={data} busy={busy} onDemo={session&&!merchant?null:()=>submit()} />
+              {data.preview && <p className="caption">规则对照示例已确认附签连接。实际上传时，若只能读出标签文字，3.0 会转人工复核，3.1 可根据 90 mm 的包装尺寸驳回。</p>}
               <RunPicker
                 data={data}
                 onPick={(v, run) =>

@@ -47,3 +47,21 @@ py=backend/.venv/bin/python
 - 审核规则 40 条冻结查询，混合检索的平均 Recall@4 为 90.00%，MRR@4 为 0.956，32/40 条问题在前四项覆盖全部目标。多目标问题可获得部分召回分。
 - 客服按目标文档与章节计分，开发集 Hit@4 为 20/20，留出集为 12/12。分数对应本机网页快照，重新抓取可能改变章节。
 - 引用、范围和追问的离线回归为 12/12，关闭生成模型单独检查。另用真实本机模型测试英文政策咨询和引用，未评估大规模生成忠实度。
+
+## 权限与恢复
+
+单独统计 [MCP 跨单测试](../../backend/tests/integration/test_mcp.py) 的 1 项和[故障恢复测试](../../backend/tests/integration/test_resilience.py) 中的 11 项。2026-12-16 在隔离 PostgreSQL、Redis 消费组及真实 MCP 服务上通过 12/12。
+
+| 检查 | 项数 |
+| --- | --- |
+| 跨单读取材料被拒 | 1 |
+| 签名错误、令牌过期、尝试变化、租约失效、任务已结束 | 5 |
+| 并发领取与旧执行者写入 | 2 |
+| 证据检查点恢复、提交后未确认、重复投递 | 3 |
+| SSE 游标续读 | 1 |
+
+配置独立测试数据库、资料包、Redis 与 MCP 后，在根目录运行以下筛选。另两项匿名访问和 Trace 导出测试归在接口回归。未配置 AUDIT_TEST_BUNDLE 时用例会跳过。
+
+```bash
+backend/.venv/bin/pytest backend/tests/integration/test_mcp.py backend/tests/integration/test_resilience.py -k 'not trace_export and not unauthenticated_replay' -q
+```

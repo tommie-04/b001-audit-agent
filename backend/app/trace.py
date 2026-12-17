@@ -12,13 +12,13 @@ TOKEN_KEYS = ('input_tokens', 'output_tokens', 'total_tokens', 'cache_read_token
 
 TOOLS = {'list_materials', 'inspect_material', 'search_rules'}
 PI_EVENTS = {'agent_started', 'turn_started', 'turn_finished', 'model_started', 'model_finished',
-             'tool_started', 'tool_finished', 'scope_checked', 'retrieval_finished', 'vision_finished', 'vlm_finished',
+             'tool_started', 'tool_finished', 'scope_checked', 'retrieval_finished', 'vision_finished',
              'inspection_replayed', 'materials_listed', 'host_reminder', 'budget_exhausted', 'agent_finished'}
 STAGES = {
     'model': {'model_started', 'model_finished'},
     'agent': {'agent_started', 'agent_finished', 'turn_started', 'turn_finished', 'host_reminder', 'budget_exhausted'},
     'tool': {'tool_started', 'tool_finished', 'scope_checked', 'inspection_replayed', 'materials_listed'},
-    'retrieval': {'retrieval_finished'}, 'vision': {'vision_finished', 'vlm_finished'},
+    'retrieval': {'retrieval_finished'}, 'vision': {'vision_finished'},
     'rule': {'preflight_finished', 'rule_decided'},
 }
 NUMBERS = {'field_index', 'round', 'tool_index', 'budget', 'calls', 'pending_count', 'remaining_pages', 'page_index',
@@ -104,7 +104,7 @@ def safe(data):
 
 def event(run_id, seq, name, data, attempt=None, timestamp=None, total_ms=None):
     meta = safe(data)
-    if name in ('model_finished', 'vlm_finished'):
+    if name == 'model_finished':
         for key in TOKEN_KEYS:
             meta.setdefault(key, None)
     stage = next((k for k, names in STAGES.items() if name in names), 'system')
@@ -157,7 +157,6 @@ def summary(events):
     counts = Counter(e['event_type'] for e in events)
     modern = any(e['schema_version'] == 2 for e in events)
     llm = [e for e in events if e['event_type']=='model_finished']
-    vlm = [e for e in events if e['event_type']=='vlm_finished']
 
     def last(field, rows=events):
         return next((e[field] for e in reversed(rows) if e.get(field) is not None), None)
@@ -176,7 +175,7 @@ def summary(events):
             'model_calls':counts['model_started'] if modern else None,
             'tool_calls':counts['tool_started'], 'failures':sum(e['status']=='error' for e in events),
             'retries':max(0,counts['attempt_started']-1), 'host_reminders':counts['host_reminder'] if modern else None,
-            'llm':metrics(llm, counts['model_started'], 'model'), 'vlm':metrics(vlm, len(vlm), 'vision_model'),
-            'total_tokens':usage(llm + vlm, counts['model_started'] + len(vlm))['total_tokens'],
-            'prompt_sha256':last('prompt_sha256', [e for e in events if e['event_type'] != 'vlm_finished']),
+            'llm':metrics(llm, counts['model_started'], 'model'), 'page_reads':counts['vision_finished'] if modern else None,
+            'total_tokens':usage(llm, counts['model_started'])['total_tokens'],
+            'prompt_sha256':last('prompt_sha256', llm) or last('prompt_sha256'),
             **{k:last(k) for k in ('model_mode','vision_mode','embedding_mode','model','profile_sha256')}}

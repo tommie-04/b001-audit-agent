@@ -29,7 +29,6 @@ const names = {
   inspection_replayed: '复用已保存观测',
   retrieval_finished: '规则检索',
   vision_finished: '材料识别',
-  vlm_finished: '视觉模型响应',
   evidence_ready: '证据已归档',
   completed: '审核完成',
   error: '审核执行失败',
@@ -40,7 +39,7 @@ const tools = {
   inspect_material: '检查材料内容',
 }
 const states = { ok: '成功', running: '开始', error: '失败' }
-const visionModes = {ocr:'本地文字识别',live:'视觉模型识别',scripted:'示例识别结果'}
+const visionModes = {ocr:'本地文字识别',live:'历史取证',scripted:'示例识别结果'}
 const validation = {
   kind:'字段名称不在允许范围内',bbox:'标注区域超出图片范围',bbox_required:'缺少原图位置',
   field_count_or_summary:'识别项数量或概述不符合要求',field_keys:'缺少必要信息',
@@ -101,14 +100,13 @@ function metrics(events) {
   const latest = (key) => events.findLast((e) => e.data[key] != null)?.data[key]
   const known = latest('schema_version') === 2
   const model = total(events, 'model_started')
-  const vlm = total(events, 'vlm_finished')
   const tokens = events.filter(
     (e) =>
-      ['model_finished', 'vlm_finished'].includes(e.event) &&
+      e.event === 'model_finished' &&
       e.data.total_tokens != null,
   )
-  const mode = { scripted: '固定策略', live: '真实模型' }[latest('model_mode')]
-  const vision = { ocr: 'OCR', live: 'VLM', scripted: '固定观测' }[
+  const mode = { scripted: '固定策略', live: latest('model') === 'qwen3:4b' ? '本地 Qwen3 4B' : '模型调度' }[latest('model_mode')]
+  const vision = { ocr: 'PaddleOCR', live: '历史取证', scripted: '固定观测' }[
     latest('vision_mode')
   ]
   return {
@@ -121,11 +119,11 @@ function metrics(events) {
       : '—',
     重试: Math.max(0, total(events, 'attempt_started') - 1),
     'Token 用量':
-      model + vlm && tokens.length === model + vlm
+      model && tokens.length === model
         ? tokens.reduce((n, e) => n + e.data.total_tokens, 0)
         : '—',
     配置: [mode, vision].filter(Boolean).join(' / ') || '未知',
-    ...(vlm ? { 'VLM 请求': vlm } : {}),
+    读图次数: known ? total(events, 'vision_finished') : '—',
   }
 }
 
@@ -172,7 +170,7 @@ export function TraceOverview({ data, version, token }) {
           </div>
         ))}
       </div>
-      <p className="caption">总耗时包含排队时间。模型请求按调度模型统计，本地 OCR 不消耗模型 Token。未记录的指标显示为「—」。</p>
+      <p className="caption">总耗时包含排队时间。模型请求与 Token 用量仅统计调度模型，本地 OCR 不消耗模型 Token。未记录的指标显示为「—」。</p>
       {run.result && <div className="trace-verdict">
         <strong>初审 · {machine(run)}</strong>
         <span>{explain(run.result.reason)}</span>
@@ -315,7 +313,7 @@ export function TraceRows({ materials, items, events, run, onEvidence, preview }
               {d.error_code && <p className="error">{issueText(d.error_code)}</p>}
               {d.validation_reason && (
                 <p className="error">
-                  视觉字段校验失败
+                  识别字段校验失败
                   {d.field_index != null && ` · 第 ${d.field_index} 项`}
                   {fieldNames[d.field_kind] && ' · '+fieldNames[d.field_kind]}
                   {' · '}{validation[d.validation_reason] || '请核对本页材料'}
