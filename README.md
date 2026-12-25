@@ -2,7 +2,7 @@
 
 商家提交可充电桌面灯的申报、包装、附签和证明页。平台按 B001 3.0、3.1 分别审核。审核员可以查看每次取证、回到原图、处理申诉和补件，商家能在原申报中收到反馈。
 
-[打开公开工作台](https://tommie-04.github.io/b001-audit-agent/) · [本机启动](#本机启动) · [本地评测](docs/evaluation/local.md) · [数据库](docs/database.md) · [Pi 与 Ollama](docs/local-pi.md)
+[打开公开工作台](https://tommie-04.github.io/b001-audit-agent/) · [本机启动](#本机启动) · [本地评测](docs/evaluation/local.md) · [客服多轮评测](docs/evaluation/dialogues.md) · [数据库](docs/database.md) · [Pi 与 Ollama](docs/local-pi.md)
 
 [![商家申报工作台](docs/media/merchant-portal.png)](https://tommie-04.github.io/b001-audit-agent/)
 
@@ -79,6 +79,8 @@ backend/.venv/bin/python -m app.support.index
 | 固定调度 | 15/20 | 72/72 | 104/104 |
 
 两组复用同一批 PaddleOCR 文本框。5 个偏差全部转复核，3 个涉及附签连接，2 个涉及能否确认型号缺失。40 条审核查询的混合检索 Recall@4 为 90.00%，MRR@4 为 0.956。客服章节命中和引用回归单独计分。当前指标只覆盖练习样例。
+
+[商家客服多轮回归](docs/evaluation/dialogues.md)使用 12 组三轮合成对话。26 轮检索的混合 Recall@4 为 90.38%，关闭上一问和版本后为 48.08%。按需重试配置下，客服单轮通过 32/36，整组通过 9/12。直接带上文检索一次取得相同召回率，工作台默认使用该策略。
 
 ```bash
 backend/.venv/bin/pytest backend/tests/unit evals/tests -q

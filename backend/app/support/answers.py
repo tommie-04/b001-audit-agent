@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from app.retrieval.corpus import documents
 from app.retrieval.search import search_rules
-from app.support.index import retrieve
+from app.support.index import GLOSSARY, retrieve
 from app.rules.registry import import_b001_policy
 from decimal import Decimal
 from app.support.excerpts import excerpt
@@ -109,6 +109,13 @@ def scope_error(question, version):
 def route(draft):
     """Only route across public corpora. Case context always requires an explicit run."""
     question = draft.question
+    if re.search(r"其他商家|别家店铺|其他店铺|别人店铺", question) and re.search(r"记录|案件|申报|审核|资料", question):
+        return None, None, "无法查询其他商家的审核资料。"
+    if re.search(r"天气|股票行情|写首诗|旅游攻略", question):
+        return None, None, "仅支持商品申报规则与商家政策咨询。"
+    explicit = re.findall(r"(?:版本|v|B001\s+)\s*(\d+\.\d+)(?!\d|\s*(?:mm|毫米))", question, re.I)
+    if re.search(r"B001", question, re.I) and set(explicit) - {"3.0", "3.1"}:
+        return None, None, "当前只收录 B001 3.0 和 3.1，请核对版本。"
     versions = set(re.findall(r"(?<![0-9])3\.[01](?![0-9])", question))
     if len(versions) > 1:
         return None, None, "请一次查询一个版本，方便核对对应条款。"
@@ -116,7 +123,7 @@ def route(draft):
     audit = re.search(r"B001|附签|挂签|材料编号|练习市场|桌面灯|台灯|QLAB|包装最长边|标签挂",question,re.I)
     if public and re.search(r"B001|练习市场", question,re.I):
         return None, None, "请将 TikTok 政策和 B001 练习规则分开提问。"
-    if re.search(r"我的申报|我这单|我的案件|这次审核|这单为什么", question) and not audit:
+    if re.search(r"我的申报|我这单|我的案件|这次审核|这单为什么|这单能通过|这单能过", question):
         return None, None, "请在咨询范围中选择对应申报，以便核对本单记录。"
     if public:
         version = None
@@ -129,6 +136,9 @@ def route(draft):
     else:
         version = draft.previous_version
     previous = draft.previous if bool(version) == bool(draft.previous_version) or (versions and draft.previous and re.search(r"附签|B001",draft.previous,re.I)) else None
+    # An explicit new topic must not inherit stale dimensions or citations.
+    if re.search(r"B001[.](?:[1-6]|scope)|商品标题|商品描述|进货发票|危险品|类目资质|FCC", question, re.I):
+        previous = None
     return version, previous, ""
 
 
@@ -163,6 +173,20 @@ def carrier_answer(query, version, sources):
     return f"若包装最长边为 {size} mm，{conclusion}[{ref}] " + rule
 
 
+def public_sources(question, previous, query, *, retry=True):
+    # Short follow-ups may lack the policy topic. Retry at most once,
+    # only when the leading section misses the previous topic.
+    if not previous or not re.search(r"^(那|它|这个|这些|多久|还需要|可以用|需要包含)", question):
+        return retrieve(query)
+    topics = [v for k, v in GLOSSARY.items() if k in previous and k not in question]
+    if not topics:
+        return retrieve(query)
+    first = retrieve(question)
+    if not retry or (first and any(t in first[0].get("section", "").lower() for t in topics)):
+        return first
+    return retrieve(query) or first
+
+
 def lookup(draft,run):
     start = perf_counter()
     error = scope_error(draft.question, run["version"] if run else draft.version)
@@ -179,6 +203,8 @@ def lookup(draft,run):
                 query = f"{match[0]} {query}"
             elif re.search(r"附签|挂签|包装最长边",context):
                 query = f"B001.2 {query}"
+        if re.search(r"\d+\s*(?:mm|毫米)", query, re.I):
+            context = re.sub(r"\d+(?:[.]\d+)?\s*(?:mm|毫米)", "", context, flags=re.I)
         query = context+"\n"+query
     facts = ""
     if run:
@@ -191,7 +217,10 @@ def lookup(draft,run):
     elif draft.version:
         sources = rules(draft.version, query)
     else:
-        sources = retrieve(query)
+        if os.getenv("SUPPORT_FOLLOWUP_RETRY") == "1":
+            sources = public_sources(draft.question, draft.previous, query)
+        else:
+            sources = retrieve(query)
     elapsed = round((perf_counter()-start)*1000,1)
     response = carrier_answer(query, draft.version, sources) if not run else None
     if response:

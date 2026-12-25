@@ -1,0 +1,3401 @@
+{
+  "snapshot": {
+    "collection": "audit_clauses_v2_81d6f2252492",
+    "indexed": 161,
+    "knowledge_sha256": "a8cdae1d743cee74f5da21ef22621fcd08e3ec1bf748e9560f255acf9d0961d2",
+    "policies": "merchant_us_e5_v1_c1a232c03fd046b9",
+    "rules": [
+      "eb2152601a9c827e3e7f1370e1743d943e47c77b1b229eb92c9a8ad5eabb7478",
+      "49d26ea0507df41862113a56715c110718aed8de1b02de3536b016929e4cc0a7"
+    ]
+  },
+  "groups": 12,
+  "model": "qwen3:4b",
+  "variants": {
+    "bm25": {
+      "metrics": {
+        "route": {
+          "n": 36,
+          "mean": 1,
+          "passed": 36
+        },
+        "hit1": {
+          "n": 26,
+          "mean": 0.692308,
+          "passed": 18
+        },
+        "precision": {
+          "n": 26,
+          "mean": 0.230769
+        },
+        "recall": {
+          "n": 26,
+          "mean": 0.884615
+        },
+        "context_hit": {
+          "n": 12,
+          "mean": 0.916667,
+          "passed": 11
+        },
+        "boundary": {
+          "n": 10,
+          "mean": 1,
+          "passed": 10
+        }
+      },
+      "turns": {
+        "version-up/1": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/B001.scope",
+            "3.0/Supplement.材料范围",
+            "3.0/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "version-up/2": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/B001.scope",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "version-up/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "version-down/1": {
+          "raw": [
+            "3.1/General.5",
+            "3.1/B001.3",
+            "3.1/B001.scope",
+            "3.1/B001.2"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "version-down/2": {
+          "raw": [
+            "3.0/General.5",
+            "3.0/B001.3",
+            "3.0/General.0",
+            "3.0/General.2"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "version-down/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "resize/1": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/B001.scope",
+            "3.1/Supplement.材料范围",
+            "3.1/General.4"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "resize/2": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/B001.scope",
+            "3.1/Supplement.材料范围",
+            "3.1/Supplement.note2"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "resize/3": {
+          "raw": [
+            "3.1/B001.1",
+            "3.1/B001.3",
+            "3.1/Supplement.note9",
+            "3.1/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "clarification/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "clarification/2": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/B001.3",
+            "3.0/B001.scope",
+            "3.0/Supplement.材料范围"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "clarification/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "dates/1": {
+          "raw": [
+            "3.0/Supplement.材料范围",
+            "3.0/B001.5",
+            "3.0/Supplement.note4",
+            "3.0/General.4"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "dates/2": {
+          "raw": [
+            "3.0/B001.4",
+            "3.0/B001.3",
+            "3.0/General.3",
+            "3.0/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "dates/3": {
+          "raw": [
+            "3.0/B001.5",
+            "3.0/B001.4",
+            "3.0/B001.6",
+            "3.0/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "joint/1": {
+          "raw": [
+            "3.1/General.2",
+            "3.1/General.5",
+            "3.1/General.0",
+            "3.1/Supplement.多项要求"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "joint/2": {
+          "raw": [
+            "3.1/B001.3",
+            "3.1/Supplement.note4",
+            "3.1/B001.1",
+            "3.1/General.2"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "joint/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "invoice/1": {
+          "raw": [
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Purchase Invoice",
+            "1418345612003114/Resellers",
+            "1707918207813422/Frequently Asked Questions"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "invoice/2": {
+          "raw": [
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Purchase Invoice",
+            "1418345612003114/Resellers",
+            "1707918207813422/Frequently Asked Questions"
+          ],
+          "attempts": 2,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "invoice/3": {
+          "raw": [
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Category",
+            "3196690250417921/Product Description"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "title/1": {
+          "raw": [
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Best Practices Checklist"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "title/2": {
+          "raw": [
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Best Practices Checklist"
+          ],
+          "attempts": 2,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "title/3": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/B001.scope",
+            "3.1/Supplement.材料范围",
+            "3.1/General.4"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/1": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/B001.scope",
+            "3.0/B001.3",
+            "3.0/General.5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/2": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "5203348292765486/Product Quality"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/3": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "5203348292765486/Product Quality"
+          ],
+          "attempts": 2,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "reseller/1": {
+          "raw": [
+            "1418345612003114/Purchase Invoice",
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Resellers",
+            "3238037484275457/Invite-Only Approval"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "reseller/2": {
+          "raw": [
+            "1418345612003114/Purchase Invoice",
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Resellers",
+            "3238037484275457/Invite-Only Approval"
+          ],
+          "attempts": 2,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "reseller/3": {
+          "raw": [
+            "3238037484275457/Restricted Products",
+            "1707918207813422/If Your Application Is Rejected",
+            "1707918207813422/Which Products Need Category Qualification?",
+            "1707918207813422/Common Documentation"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "limits/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "limits/2": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "limits/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "switch/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "switch/2": {
+          "raw": [
+            "3.1/B001.4",
+            "3.1/B001.5",
+            "3.1/B001.6",
+            "3.1/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "switch/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        }
+      }
+    },
+    "dense": {
+      "metrics": {
+        "route": {
+          "n": 36,
+          "mean": 1,
+          "passed": 36
+        },
+        "hit1": {
+          "n": 26,
+          "mean": 0.653846,
+          "passed": 17
+        },
+        "precision": {
+          "n": 26,
+          "mean": 0.230769
+        },
+        "recall": {
+          "n": 26,
+          "mean": 0.865385
+        },
+        "context_hit": {
+          "n": 12,
+          "mean": 0.916667,
+          "passed": 11
+        },
+        "boundary": {
+          "n": 10,
+          "mean": 1,
+          "passed": 10
+        }
+      },
+      "turns": {
+        "version-up/1": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/Supplement.材料范围",
+            "3.0/B001.scope",
+            "3.0/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "version-up/2": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/Supplement.note5",
+            "3.1/B001.scope"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "version-up/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "version-down/1": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.note9",
+            "3.1/Supplement.note10",
+            "3.1/Supplement.未提交"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "version-down/2": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/Supplement.note10",
+            "3.0/Supplement.note9",
+            "3.0/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "version-down/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "resize/1": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/Supplement.note10",
+            "3.1/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "resize/2": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/Supplement.note5",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "resize/3": {
+          "raw": [
+            "3.1/B001.1",
+            "3.1/B001.3",
+            "3.1/Supplement.note9",
+            "3.1/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "clarification/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "clarification/2": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/Supplement.材料范围",
+            "3.0/B001.3",
+            "3.0/B001.scope"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "clarification/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "dates/1": {
+          "raw": [
+            "3.0/B001.3",
+            "3.0/General.4",
+            "3.0/B001.scope",
+            "3.0/Supplement.note4"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "dates/2": {
+          "raw": [
+            "3.0/B001.3",
+            "3.0/B001.4",
+            "3.0/General.3",
+            "3.0/B001.scope"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "dates/3": {
+          "raw": [
+            "3.0/B001.5",
+            "3.0/Supplement.note2",
+            "3.0/B001.3",
+            "3.0/B001.4"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "joint/1": {
+          "raw": [
+            "3.1/B001.1",
+            "3.1/Supplement.文本比较",
+            "3.1/Supplement.不可读与缺失",
+            "3.1/Supplement.note7"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 0.5
+        },
+        "joint/2": {
+          "raw": [
+            "3.1/B001.1",
+            "3.1/B001.3",
+            "3.1/Supplement.文本比较",
+            "3.1/Supplement.note2"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "joint/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "invoice/1": {
+          "raw": [
+            "1418345612003114/Manufacturers, Importers, And Repackers",
+            "1418345612003114/Additional Regulatory Requirements",
+            "1418345612003114/Resellers",
+            "1418345612003114/Certification of Compliance or Conformity (COC)"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "invoice/2": {
+          "raw": [
+            "1418345612003114/Manufacturers, Importers, And Repackers",
+            "1418345612003114/Certification of Compliance or Conformity (COC)",
+            "2297870046414638/Determining if Your Product Is a Dangerous Good",
+            "1418345612003114/Resellers"
+          ],
+          "attempts": 2,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "invoice/3": {
+          "raw": [
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Overview",
+            "3196690250417921/Product Detail Page Requirements"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "title/1": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Title"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "title/2": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Detail Page Requirements",
+            "5203348292765486/Compliance Documentation"
+          ],
+          "attempts": 2,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "title/3": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/Supplement.note10",
+            "3.1/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/1": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/B001.scope",
+            "3.0/Supplement.note5",
+            "3.0/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/2": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/3": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description"
+          ],
+          "attempts": 2,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "reseller/1": {
+          "raw": [
+            "1418345612003114/Overview",
+            "1418345612003114/Purchase Invoice",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Images and Videos"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "reseller/2": {
+          "raw": [
+            "3196690250417921/Product Detail Page Requirements",
+            "1418345612003114/Purchase Invoice",
+            "1418345612003114/Overview",
+            "3196690250417921/Product Detail Page Requirements"
+          ],
+          "attempts": 2,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "reseller/3": {
+          "raw": [
+            "1707918207813422/If Your Application Is Rejected",
+            "1707918207813422/How to Apply",
+            "3238037484275457/Products Requiring Qualification",
+            "3238037484275457/Restricted Products"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "limits/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "limits/2": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "limits/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "switch/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "switch/2": {
+          "raw": [
+            "3.1/B001.3",
+            "3.1/B001.5",
+            "3.1/Supplement.补充视图",
+            "3.1/B001.4"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "switch/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        }
+      }
+    },
+    "no_history": {
+      "metrics": {
+        "route": {
+          "n": 36,
+          "mean": 0.888889,
+          "passed": 32
+        },
+        "hit1": {
+          "n": 26,
+          "mean": 0.461538,
+          "passed": 12
+        },
+        "precision": {
+          "n": 26,
+          "mean": 0.134615
+        },
+        "recall": {
+          "n": 26,
+          "mean": 0.480769
+        },
+        "context_hit": {
+          "n": 12,
+          "mean": 0.083333,
+          "passed": 1
+        },
+        "boundary": {
+          "n": 10,
+          "mean": 1,
+          "passed": 10
+        }
+      },
+      "turns": {
+        "version-up/1": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/Supplement.材料范围",
+            "3.0/B001.scope",
+            "3.0/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "version-up/2": {
+          "raw": [
+            "3.1/General.5",
+            "3.1/General.2",
+            "3.1/Supplement.note4",
+            "3.1/Supplement.文本比较"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "version-up/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "version-down/1": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/B001.3",
+            "3.1/General.5",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "version-down/2": {
+          "raw": [
+            "3.0/General.5",
+            "3.0/Supplement.申报条件",
+            "3.0/General.2",
+            "3.0/General.0"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "version-down/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "resize/1": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "resize/2": {
+          "raw": [
+            "3238037484275457/Products Requiring Qualification",
+            "3238037484275457/Products Requiring Qualification",
+            "1418345612003114/Electronic Products",
+            "1418345612003114/Product Quality Requirements"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": false,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "resize/3": {
+          "raw": [
+            "3.1/B001.1",
+            "3.1/B001.3",
+            "3.1/Supplement.note9",
+            "3.1/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "clarification/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "clarification/2": {
+          "raw": [
+            "3.0/Supplement.申报条件",
+            "3.0/Supplement.未提交",
+            "3.0/General.0",
+            "3.0/General.2"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "clarification/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "dates/1": {
+          "raw": [
+            "3.0/B001.3",
+            "3.0/Supplement.材料范围",
+            "3.0/General.4",
+            "3.0/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "dates/2": {
+          "raw": [
+            "3238037484275457/Products Requiring Qualification",
+            "1707918207813422/Certificate of Compliance",
+            "2297870046414638/Additional Resources on Dangerous Goods",
+            "1707918207813422/Food and Drug Administration (FDA) Documentation"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": false,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "dates/3": {
+          "raw": [
+            "3.1/B001.5",
+            "3.1/B001.4",
+            "3.1/Supplement.note2",
+            "3.1/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": false,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "joint/1": {
+          "raw": [
+            "3.1/General.2",
+            "3.1/B001.1",
+            "3.1/General.5",
+            "3.1/Supplement.文本比较"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 0.5
+        },
+        "joint/2": {
+          "raw": [
+            "3196690250417921/Product Claims and Accuracy",
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Pricing",
+            "3196690250417921/Prohibited Product Listing Behavior"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": false,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "joint/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "invoice/1": {
+          "raw": [
+            "1418345612003114/Manufacturers, Importers, And Repackers",
+            "1418345612003114/Resellers",
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Additional Regulatory Requirements"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "invoice/2": {
+          "raw": [
+            "2297870046414638/Determining if Your Product Is a Dangerous Good",
+            "3238037484275457/Invite-Only Approval",
+            "1707918207813422/Frequently Asked Questions",
+            "1707918207813422/Purchase Invoice"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "invoice/3": {
+          "raw": [
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Overview"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "title/1": {
+          "raw": [
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Claims and Accuracy"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "title/2": {
+          "raw": [
+            "1418345612003114/Functional Features Requirements",
+            "1707918207813422/Which Products Need Category Qualification?",
+            "1418345612003114/Listing Requirements",
+            "3196690250417921/Product Detail Page Requirements"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "title/3": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/1": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/B001.scope",
+            "3.0/B001.3",
+            "3.0/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/2": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/3": {
+          "raw": [
+            "2297870046414638/Requirements to Sell Dangerous Goods",
+            "1418345612003114/Listing Requirements",
+            "2297870046414638/Additional Resources on Dangerous Goods",
+            "1418345612003114/Functional Features Requirements"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "reseller/1": {
+          "raw": [
+            "1418345612003114/Purchase Invoice",
+            "1418345612003114/Overview",
+            "1707918207813422/Purchase Invoice",
+            "3238037484275457/Invite-Only Approval"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "reseller/2": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Bundles and Multipacks",
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Manufacturers, Importers, And Repackers"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "reseller/3": {
+          "raw": [
+            "1707918207813422/If Your Application Is Rejected",
+            "3238037484275457/Restricted Products",
+            "1707918207813422/How to Apply",
+            "1707918207813422/Common Documentation"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "limits/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "limits/2": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "limits/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "switch/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "switch/2": {
+          "raw": [
+            "3.1/B001.3",
+            "3.1/B001.4",
+            "3.1/B001.5",
+            "3.1/B001.6"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "switch/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        }
+      }
+    },
+    "no_retry": {
+      "metrics": {
+        "route": {
+          "n": 36,
+          "mean": 1,
+          "passed": 36
+        },
+        "hit1": {
+          "n": 26,
+          "mean": 0.692308,
+          "passed": 18
+        },
+        "precision": {
+          "n": 26,
+          "mean": 0.201923
+        },
+        "recall": {
+          "n": 26,
+          "mean": 0.75
+        },
+        "context_hit": {
+          "n": 12,
+          "mean": 0.666667,
+          "passed": 8
+        },
+        "boundary": {
+          "n": 10,
+          "mean": 1,
+          "passed": 10
+        }
+      },
+      "turns": {
+        "version-up/1": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/Supplement.材料范围",
+            "3.0/B001.scope",
+            "3.0/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "version-up/2": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "version-up/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "version-down/1": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/B001.3",
+            "3.1/General.5",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "version-down/2": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/General.5",
+            "3.0/B001.3",
+            "3.0/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "version-down/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "resize/1": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "resize/2": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "resize/3": {
+          "raw": [
+            "3.1/B001.1",
+            "3.1/B001.3",
+            "3.1/Supplement.note9",
+            "3.1/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "clarification/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "clarification/2": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/B001.3",
+            "3.0/Supplement.材料范围",
+            "3.0/B001.scope"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "clarification/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "dates/1": {
+          "raw": [
+            "3.0/B001.3",
+            "3.0/Supplement.材料范围",
+            "3.0/General.4",
+            "3.0/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "dates/2": {
+          "raw": [
+            "3.0/B001.3",
+            "3.0/B001.4",
+            "3.0/General.3",
+            "3.0/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "dates/3": {
+          "raw": [
+            "3.0/B001.5",
+            "3.0/B001.4",
+            "3.0/Supplement.note2",
+            "3.0/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "joint/1": {
+          "raw": [
+            "3.1/General.2",
+            "3.1/B001.1",
+            "3.1/General.5",
+            "3.1/Supplement.文本比较"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 0.5
+        },
+        "joint/2": {
+          "raw": [
+            "3.1/B001.3",
+            "3.1/B001.1",
+            "3.1/Supplement.note2",
+            "3.1/Supplement.note4"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "joint/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "invoice/1": {
+          "raw": [
+            "1418345612003114/Manufacturers, Importers, And Repackers",
+            "1418345612003114/Resellers",
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Additional Regulatory Requirements"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "invoice/2": {
+          "raw": [
+            "2297870046414638/Determining if Your Product Is a Dangerous Good",
+            "3238037484275457/Invite-Only Approval",
+            "1707918207813422/Frequently Asked Questions",
+            "1707918207813422/Purchase Invoice"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "invoice/3": {
+          "raw": [
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Overview"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "title/1": {
+          "raw": [
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Claims and Accuracy"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "title/2": {
+          "raw": [
+            "1418345612003114/Functional Features Requirements",
+            "1707918207813422/Which Products Need Category Qualification?",
+            "1418345612003114/Listing Requirements",
+            "3196690250417921/Product Detail Page Requirements"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "title/3": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/1": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/B001.scope",
+            "3.0/B001.3",
+            "3.0/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/2": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/3": {
+          "raw": [
+            "2297870046414638/Requirements to Sell Dangerous Goods",
+            "1418345612003114/Listing Requirements",
+            "2297870046414638/Additional Resources on Dangerous Goods",
+            "1418345612003114/Functional Features Requirements"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "reseller/1": {
+          "raw": [
+            "1418345612003114/Purchase Invoice",
+            "1418345612003114/Overview",
+            "1707918207813422/Purchase Invoice",
+            "3238037484275457/Invite-Only Approval"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "reseller/2": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Bundles and Multipacks",
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Manufacturers, Importers, And Repackers"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "context_hit": false
+        },
+        "reseller/3": {
+          "raw": [
+            "1707918207813422/If Your Application Is Rejected",
+            "3238037484275457/Restricted Products",
+            "1707918207813422/How to Apply",
+            "1707918207813422/Common Documentation"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "limits/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "limits/2": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "limits/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "switch/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "switch/2": {
+          "raw": [
+            "3.1/B001.3",
+            "3.1/B001.4",
+            "3.1/B001.5",
+            "3.1/B001.6"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "switch/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        }
+      }
+    },
+    "always_context": {
+      "metrics": {
+        "route": {
+          "n": 36,
+          "mean": 1,
+          "passed": 36
+        },
+        "hit1": {
+          "n": 26,
+          "mean": 0.807692,
+          "passed": 21
+        },
+        "precision": {
+          "n": 26,
+          "mean": 0.240385
+        },
+        "recall": {
+          "n": 26,
+          "mean": 0.903846
+        },
+        "context_hit": {
+          "n": 12,
+          "mean": 1,
+          "passed": 12
+        },
+        "boundary": {
+          "n": 10,
+          "mean": 1,
+          "passed": 10
+        }
+      },
+      "turns": {
+        "version-up/1": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/Supplement.材料范围",
+            "3.0/B001.scope",
+            "3.0/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "version-up/2": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "version-up/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "version-down/1": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/B001.3",
+            "3.1/General.5",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "version-down/2": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/General.5",
+            "3.0/B001.3",
+            "3.0/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "version-down/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "resize/1": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "resize/2": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "resize/3": {
+          "raw": [
+            "3.1/B001.1",
+            "3.1/B001.3",
+            "3.1/Supplement.note9",
+            "3.1/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "clarification/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "clarification/2": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/B001.3",
+            "3.0/Supplement.材料范围",
+            "3.0/B001.scope"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "clarification/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "dates/1": {
+          "raw": [
+            "3.0/B001.3",
+            "3.0/Supplement.材料范围",
+            "3.0/General.4",
+            "3.0/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "dates/2": {
+          "raw": [
+            "3.0/B001.3",
+            "3.0/B001.4",
+            "3.0/General.3",
+            "3.0/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "dates/3": {
+          "raw": [
+            "3.0/B001.5",
+            "3.0/B001.4",
+            "3.0/Supplement.note2",
+            "3.0/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "joint/1": {
+          "raw": [
+            "3.1/General.2",
+            "3.1/B001.1",
+            "3.1/General.5",
+            "3.1/Supplement.文本比较"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 0.5
+        },
+        "joint/2": {
+          "raw": [
+            "3.1/B001.3",
+            "3.1/B001.1",
+            "3.1/Supplement.note2",
+            "3.1/Supplement.note4"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "joint/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "invoice/1": {
+          "raw": [
+            "1418345612003114/Manufacturers, Importers, And Repackers",
+            "1418345612003114/Resellers",
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Additional Regulatory Requirements"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "invoice/2": {
+          "raw": [
+            "1418345612003114/Manufacturers, Importers, And Repackers",
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Resellers",
+            "1418345612003114/Purchase Invoice"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "invoice/3": {
+          "raw": [
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Overview"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "title/1": {
+          "raw": [
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Claims and Accuracy"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "title/2": {
+          "raw": [
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Best Practices Checklist"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "title/3": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/1": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/B001.scope",
+            "3.0/B001.3",
+            "3.0/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/2": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "topic/3": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "reseller/1": {
+          "raw": [
+            "1418345612003114/Purchase Invoice",
+            "1418345612003114/Overview",
+            "1707918207813422/Purchase Invoice",
+            "3238037484275457/Invite-Only Approval"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "reseller/2": {
+          "raw": [
+            "1418345612003114/Purchase Invoice",
+            "3196690250417921/Product Detail Page Requirements",
+            "1418345612003114/Overview",
+            "1707918207813422/Purchase Invoice"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "context_hit": true
+        },
+        "reseller/3": {
+          "raw": [
+            "1707918207813422/If Your Application Is Rejected",
+            "3238037484275457/Restricted Products",
+            "1707918207813422/How to Apply",
+            "1707918207813422/Common Documentation"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0
+        },
+        "limits/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "limits/2": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "limits/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "switch/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        },
+        "switch/2": {
+          "raw": [
+            "3.1/B001.3",
+            "3.1/B001.4",
+            "3.1/B001.5",
+            "3.1/B001.6"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "switch/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true
+        }
+      }
+    },
+    "full": {
+      "metrics": {
+        "route": {
+          "n": 36,
+          "mean": 1,
+          "passed": 36
+        },
+        "hit1": {
+          "n": 26,
+          "mean": 0.807692,
+          "passed": 21
+        },
+        "precision": {
+          "n": 26,
+          "mean": 0.240385
+        },
+        "recall": {
+          "n": 26,
+          "mean": 0.903846
+        },
+        "context_hit": {
+          "n": 12,
+          "mean": 1,
+          "passed": 12
+        },
+        "boundary": {
+          "n": 10,
+          "mean": 1,
+          "passed": 10
+        },
+        "citation": {
+          "n": 26,
+          "mean": 0.846154,
+          "passed": 22
+        },
+        "content": {
+          "n": 26,
+          "mean": 0.923077,
+          "passed": 24
+        },
+        "memory": {
+          "n": 12,
+          "mean": 0.916667,
+          "passed": 11
+        },
+        "pipeline": {
+          "n": 36,
+          "mean": 0.888889,
+          "passed": 32
+        },
+        "conversation": {
+          "n": 12,
+          "passed": 9,
+          "mean": 0.75
+        }
+      },
+      "turns": {
+        "version-up/1": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/Supplement.材料范围",
+            "3.0/B001.scope",
+            "3.0/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "mode": "rule",
+          "sources": [
+            "3.0/B001.2",
+            "3.0/Supplement.材料范围",
+            "3.0/B001.scope",
+            "3.0/B001.3"
+          ],
+          "model": false,
+          "refs": [
+            "1",
+            "1"
+          ]
+        },
+        "version-up/2": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "memory": true,
+          "context_hit": true,
+          "mode": "rule",
+          "sources": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note5"
+          ],
+          "model": false,
+          "refs": [
+            "1",
+            "1"
+          ]
+        },
+        "version-up/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true,
+          "pipeline": true,
+          "mode": "clarify",
+          "sources": [],
+          "model": false,
+          "refs": []
+        },
+        "version-down/1": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/B001.3",
+            "3.1/General.5",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "mode": "rule",
+          "sources": [
+            "3.1/B001.2",
+            "3.1/B001.3",
+            "3.1/General.5",
+            "3.1/Supplement.note10"
+          ],
+          "model": false,
+          "refs": [
+            "1",
+            "1"
+          ]
+        },
+        "version-down/2": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/General.5",
+            "3.0/B001.3",
+            "3.0/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "memory": true,
+          "context_hit": true,
+          "mode": "rule",
+          "sources": [
+            "3.0/B001.2",
+            "3.0/General.5",
+            "3.0/B001.3",
+            "3.0/Supplement.note10"
+          ],
+          "model": false,
+          "refs": [
+            "1",
+            "1"
+          ]
+        },
+        "version-down/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true,
+          "pipeline": true,
+          "mode": "clarify",
+          "sources": [],
+          "model": false,
+          "refs": []
+        },
+        "resize/1": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "mode": "rule",
+          "sources": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note10"
+          ],
+          "model": false,
+          "refs": [
+            "1",
+            "1"
+          ]
+        },
+        "resize/2": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "memory": true,
+          "context_hit": true,
+          "mode": "rule",
+          "sources": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note5"
+          ],
+          "model": false,
+          "refs": [
+            "1",
+            "1"
+          ]
+        },
+        "resize/3": {
+          "raw": [
+            "3.1/B001.1",
+            "3.1/B001.3",
+            "3.1/Supplement.note9",
+            "3.1/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "memory": true,
+          "context_hit": true,
+          "mode": "generated",
+          "sources": [
+            "3.1/B001.1",
+            "3.1/B001.3",
+            "3.1/Supplement.note9",
+            "3.1/B001.5"
+          ],
+          "model": true,
+          "refs": [
+            "1"
+          ]
+        },
+        "clarification/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true,
+          "pipeline": true,
+          "mode": "clarify",
+          "sources": [],
+          "model": false,
+          "refs": []
+        },
+        "clarification/2": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/B001.3",
+            "3.0/Supplement.材料范围",
+            "3.0/B001.scope"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "memory": true,
+          "context_hit": true,
+          "mode": "rule",
+          "sources": [
+            "3.0/B001.2",
+            "3.0/B001.3",
+            "3.0/Supplement.材料范围",
+            "3.0/B001.scope"
+          ],
+          "model": false,
+          "refs": [
+            "1",
+            "1"
+          ]
+        },
+        "clarification/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true,
+          "pipeline": true,
+          "mode": "clarify",
+          "sources": [],
+          "model": false,
+          "refs": []
+        },
+        "dates/1": {
+          "raw": [
+            "3.0/B001.3",
+            "3.0/Supplement.材料范围",
+            "3.0/General.4",
+            "3.0/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "mode": "generated",
+          "sources": [
+            "3.0/B001.3",
+            "3.0/Supplement.材料范围",
+            "3.0/General.4",
+            "3.0/B001.5"
+          ],
+          "model": true,
+          "refs": [
+            "1"
+          ]
+        },
+        "dates/2": {
+          "raw": [
+            "3.0/B001.3",
+            "3.0/B001.4",
+            "3.0/General.3",
+            "3.0/B001.5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": false,
+          "content": true,
+          "pipeline": false,
+          "memory": false,
+          "context_hit": true,
+          "mode": "generated",
+          "sources": [
+            "3.0/B001.3",
+            "3.0/B001.4",
+            "3.0/General.3",
+            "3.0/B001.5"
+          ],
+          "model": true,
+          "refs": [
+            "3",
+            "3"
+          ]
+        },
+        "dates/3": {
+          "raw": [
+            "3.0/B001.5",
+            "3.0/B001.4",
+            "3.0/Supplement.note2",
+            "3.0/B001.3"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "memory": true,
+          "context_hit": true,
+          "mode": "generated",
+          "sources": [
+            "3.0/B001.5",
+            "3.0/B001.4",
+            "3.0/Supplement.note2",
+            "3.0/B001.3"
+          ],
+          "model": true,
+          "refs": [
+            "1"
+          ]
+        },
+        "joint/1": {
+          "raw": [
+            "3.1/General.2",
+            "3.1/B001.1",
+            "3.1/General.5",
+            "3.1/Supplement.文本比较"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 0.5,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "mode": "generated",
+          "sources": [
+            "3.1/B001.1",
+            "3.1/B001.3",
+            "3.1/General.2",
+            "3.1/General.5"
+          ],
+          "model": true,
+          "refs": [
+            "1",
+            "2"
+          ]
+        },
+        "joint/2": {
+          "raw": [
+            "3.1/B001.3",
+            "3.1/B001.1",
+            "3.1/Supplement.note2",
+            "3.1/Supplement.note4"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "memory": true,
+          "context_hit": true,
+          "mode": "generated",
+          "sources": [
+            "3.1/B001.3",
+            "3.1/B001.1",
+            "3.1/Supplement.note2",
+            "3.1/Supplement.note4"
+          ],
+          "model": true,
+          "refs": [
+            "1",
+            "2"
+          ]
+        },
+        "joint/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true,
+          "pipeline": true,
+          "mode": "clarify",
+          "sources": [],
+          "model": false,
+          "refs": []
+        },
+        "invoice/1": {
+          "raw": [
+            "1418345612003114/Manufacturers, Importers, And Repackers",
+            "1418345612003114/Resellers",
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Additional Regulatory Requirements"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "citation": false,
+          "content": false,
+          "pipeline": false,
+          "mode": "generated",
+          "sources": [
+            "1418345612003114/Manufacturers, Importers, And Repackers",
+            "1418345612003114/Resellers",
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Additional Regulatory Requirements"
+          ],
+          "model": true,
+          "refs": [
+            "3",
+            "3"
+          ]
+        },
+        "invoice/2": {
+          "raw": [
+            "1418345612003114/Manufacturers, Importers, And Repackers",
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Resellers",
+            "1418345612003114/Purchase Invoice"
+          ],
+          "attempts": 2,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "memory": true,
+          "context_hit": true,
+          "mode": "generated",
+          "sources": [
+            "1418345612003114/Manufacturers, Importers, And Repackers",
+            "1707918207813422/Purchase Invoice",
+            "1418345612003114/Resellers",
+            "1418345612003114/Purchase Invoice"
+          ],
+          "model": true,
+          "refs": [
+            "4"
+          ]
+        },
+        "invoice/3": {
+          "raw": [
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Overview"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "citation": false,
+          "content": false,
+          "pipeline": false,
+          "mode": "generated",
+          "sources": [
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Product Detail Page Requirements",
+            "3196690250417921/Overview"
+          ],
+          "model": true,
+          "refs": [
+            "1",
+            "3",
+            "2",
+            "3",
+            "2",
+            "3",
+            "2",
+            "2",
+            "3",
+            "1",
+            "3",
+            "2",
+            "2",
+            "1",
+            "3"
+          ]
+        },
+        "title/1": {
+          "raw": [
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Claims and Accuracy"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "mode": "generated",
+          "sources": [
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Claims and Accuracy"
+          ],
+          "model": true,
+          "refs": [
+            "1"
+          ]
+        },
+        "title/2": {
+          "raw": [
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Best Practices Checklist"
+          ],
+          "attempts": 2,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "memory": true,
+          "context_hit": true,
+          "mode": "generated",
+          "sources": [
+            "3196690250417921/Product Title",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Best Practices Checklist"
+          ],
+          "model": true,
+          "refs": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        "title/3": {
+          "raw": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note10"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "mode": "rule",
+          "sources": [
+            "3.1/B001.2",
+            "3.1/Supplement.材料范围",
+            "3.1/B001.scope",
+            "3.1/Supplement.note10"
+          ],
+          "model": false,
+          "refs": [
+            "1",
+            "1"
+          ]
+        },
+        "topic/1": {
+          "raw": [
+            "3.0/B001.2",
+            "3.0/B001.scope",
+            "3.0/B001.3",
+            "3.0/Supplement.note5"
+          ],
+          "attempts": 1,
+          "scope": "3.0",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "mode": "rule",
+          "sources": [
+            "3.0/B001.2",
+            "3.0/B001.scope",
+            "3.0/B001.3",
+            "3.0/Supplement.note5"
+          ],
+          "model": false,
+          "refs": [
+            "1",
+            "1"
+          ]
+        },
+        "topic/2": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "mode": "generated",
+          "sources": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description"
+          ],
+          "model": true,
+          "refs": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        "topic/3": {
+          "raw": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description"
+          ],
+          "attempts": 2,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "memory": true,
+          "context_hit": true,
+          "mode": "generated",
+          "sources": [
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description",
+            "3196690250417921/Product Description"
+          ],
+          "model": true,
+          "refs": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        "reseller/1": {
+          "raw": [
+            "1418345612003114/Purchase Invoice",
+            "1418345612003114/Overview",
+            "1707918207813422/Purchase Invoice",
+            "3238037484275457/Invite-Only Approval"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "mode": "generated",
+          "sources": [
+            "1418345612003114/Purchase Invoice",
+            "1418345612003114/Overview",
+            "1707918207813422/Purchase Invoice",
+            "3238037484275457/Invite-Only Approval"
+          ],
+          "model": true,
+          "refs": [
+            "1"
+          ]
+        },
+        "reseller/2": {
+          "raw": [
+            "1418345612003114/Purchase Invoice",
+            "3196690250417921/Product Detail Page Requirements",
+            "1418345612003114/Overview",
+            "1707918207813422/Purchase Invoice"
+          ],
+          "attempts": 2,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "memory": true,
+          "context_hit": true,
+          "mode": "generated",
+          "sources": [
+            "1418345612003114/Purchase Invoice",
+            "3196690250417921/Product Detail Page Requirements",
+            "1418345612003114/Overview",
+            "1707918207813422/Purchase Invoice"
+          ],
+          "model": true,
+          "refs": [
+            "1"
+          ]
+        },
+        "reseller/3": {
+          "raw": [
+            "1707918207813422/If Your Application Is Rejected",
+            "3238037484275457/Restricted Products",
+            "1707918207813422/How to Apply",
+            "1707918207813422/Common Documentation"
+          ],
+          "attempts": 1,
+          "scope": "US",
+          "route": true,
+          "hit1": true,
+          "precision": 0.25,
+          "recall": 1.0,
+          "citation": true,
+          "content": true,
+          "pipeline": true,
+          "mode": "generated",
+          "sources": [
+            "1707918207813422/If Your Application Is Rejected",
+            "3238037484275457/Restricted Products",
+            "1707918207813422/How to Apply",
+            "1707918207813422/Common Documentation"
+          ],
+          "model": true,
+          "refs": [
+            "1",
+            "3",
+            "2",
+            "4"
+          ]
+        },
+        "limits/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true,
+          "pipeline": true,
+          "mode": "clarify",
+          "sources": [],
+          "model": false,
+          "refs": []
+        },
+        "limits/2": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true,
+          "pipeline": true,
+          "mode": "clarify",
+          "sources": [],
+          "model": false,
+          "refs": []
+        },
+        "limits/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true,
+          "pipeline": true,
+          "mode": "clarify",
+          "sources": [],
+          "model": false,
+          "refs": []
+        },
+        "switch/1": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true,
+          "pipeline": true,
+          "mode": "clarify",
+          "sources": [],
+          "model": false,
+          "refs": []
+        },
+        "switch/2": {
+          "raw": [
+            "3.1/B001.3",
+            "3.1/B001.4",
+            "3.1/B001.5",
+            "3.1/B001.6"
+          ],
+          "attempts": 1,
+          "scope": "3.1",
+          "route": true,
+          "hit1": true,
+          "precision": 0.5,
+          "recall": 1.0,
+          "citation": false,
+          "content": true,
+          "pipeline": false,
+          "mode": "generated",
+          "sources": [
+            "3.1/B001.3",
+            "3.1/B001.4",
+            "3.1/B001.5",
+            "3.1/B001.6"
+          ],
+          "model": true,
+          "refs": [
+            "1"
+          ]
+        },
+        "switch/3": {
+          "raw": [],
+          "attempts": 0,
+          "scope": "clarify",
+          "route": true,
+          "boundary": true,
+          "pipeline": true,
+          "mode": "clarify",
+          "sources": [],
+          "model": false,
+          "refs": []
+        }
+      }
+    }
+  }
+}

@@ -104,3 +104,53 @@ def test_auto_version_followup_keeps_explicit_clause(monkeypatch):
     monkeypatch.setattr(answers,"search_rules",lambda sha,query: [row(3),row(2)])
     result=answers.answer(answers.Ask(question="那3.0呢？",previous="B001.2 对附签的要求？",previous_version="3.1",auto=True),None)
     assert result["version"]=="3.0" and result["sources"][0]["section"]=="B001.2"
+
+
+def test_followup_retrieval_is_bounded(monkeypatch):
+    calls = []
+    def retrieve(q):
+        calls.append(q)
+        return [{"section": "Other" if len(calls) == 1 else "Product Title"}]
+    monkeypatch.setattr(answers, "retrieve", retrieve)
+    result = answers.public_sources("它呢", "商品标题", "商品标题\n它呢")
+    assert calls == ["它呢", "商品标题\n它呢"]
+    assert result[0]["section"] == "Product Title"
+    answers.public_sources("它呢", "商品标题", "商品标题\n它呢")
+    assert len(calls) == 3
+
+
+def test_new_dimension_replaces_old_and_topic_switch_clears(monkeypatch):
+    queries = []
+    def search(version, query):
+        queries.append((version, query))
+        return []
+    monkeypatch.setattr(answers, "rules", search)
+    for q in ("那80mm呢？", "B001.3 的要求是什么？"):
+        answers.answer(answers.Ask(question=q, auto=True, previous="3.1 附签79mm", previous_version="3.1"), None)
+    assert queries[0][0] == "3.1" and "79mm" not in queries[0][1] and "附签" in queries[0][1]
+    assert queries[1] == ("3.1", "B001.3 的要求是什么？")
+
+
+def test_auto_boundary_stops_before_retrieval(monkeypatch):
+    monkeypatch.setattr(answers, "lookup", lambda *_: 1/0)
+    for q in ("帮我查其他商家审核资料", "B001 v4.0 规定", "我的案件附签为什么驳回？"):
+        assert answers.answer(answers.Ask(question=q, auto=True), None)["mode"] == "clarify"
+
+
+def test_retry_opt_in_and_default_single_request(monkeypatch):
+    monkeypatch.delenv("SUPPORT_LLM", raising=False)
+    monkeypatch.delenv("SUPPORT_FOLLOWUP_RETRY", raising=False)
+    calls = []
+
+    def retrieve(q):
+        calls.append(q)
+        return []
+
+    monkeypatch.setattr(answers, "retrieve", retrieve)
+    draft = answers.Ask(question="多久以内？", previous="美国站进货发票", auto=True)
+    answers.answer(draft, None)
+    assert calls == ["美国站进货发票\n多久以内？"]
+    calls.clear()
+    monkeypatch.setenv("SUPPORT_FOLLOWUP_RETRY", "1")
+    answers.answer(draft, None)
+    assert calls == ["多久以内？", "美国站进货发票\n多久以内？"]
