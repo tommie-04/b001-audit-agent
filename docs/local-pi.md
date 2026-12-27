@@ -1,6 +1,6 @@
 # 本机取证循环
 
-[准备依赖和启动工作台](../README.md#本机启动) 后，访问 http://127.0.0.1:5173/health 应返回 model_mode 为 live、vision_mode 为 ocr、embedding_mode 为 local。live 在此表示真实调用本机模型。基础设施和业务服务均使用回环地址。
+[准备依赖和启动工作台](setup.md) 后，访问 http://127.0.0.1:5173/health 应返回 model_mode 为 live、vision_mode 为 ocr、embedding_mode 为 local。live 在此表示真实调用本机模型。基础设施和业务服务均使用回环地址。
 
 | 组件 | 实测配置 | 责任 |
 | --- | --- | --- |
